@@ -17,12 +17,17 @@ Sav sadržaj, linkovi, kontakti i SEO podaci isti su kao na sadašnjoj stranici
 | `style.css` | izgled, zajednički za obje stranice |
 | `site.js` | galerija slika CafeOS-a (povećanje slike na klik) |
 | `projekti/` | mapa za snimke zaslona CafeOS-a (upute su u `projekti/README.md`) |
+| `privatnost.html` / `privacy.html` | politika privatnosti (HR / EN), link je u footeru i ispod kontakt obrasca |
+| `fonts/` | fontovi Space Grotesk i JetBrains Mono (OFL licenca), učitavaju se s naše stranice umjesto s Googlea |
 
 
 Logo, ikonica u kartici preglednika, ikona za početni zaslon mobitela i sve ikonice na stranici
 **ugrađene su u same HTML datoteke**. Ne trebaju nikakve slike sa strane.
 Jedina iznimka je slika za pregled linka na Facebooku/WhatsAppu (`og:image`):
 ona mora biti prava datoteka, pa i dalje koristi postojeći `logo.png`.
+
+Stranica ne koristi kolačiće ni analitiku, pa ne treba cookie banner.
+Ako ikad dodaš Google Analytics, Meta Pixel ili sl., treba dodati cookie banner i ažurirati politiku privatnosti.
 
 Gumb **HR | EN** gore desno prebacuje između jezika.
 Kad mijenjaš tekst, promijeni ga u **obje** datoteke (`index.html` i `en.html`).
