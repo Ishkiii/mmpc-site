@@ -28,4 +28,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mmpc.info/cafeos/"/>
     <lastmod>2026-11-18</lastmod>
   </url>
+  <url>
+    <loc>https://mmpc.info/privatnost.html</loc>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://mmpc.info/privatnost.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mmpc.info/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mmpc.info/privatnost.html"/>
+    <lastmod>2026-11-23</lastmod>
+  </url>
+  <url>
+    <loc>https://mmpc.info/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://mmpc.info/privatnost.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mmpc.info/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mmpc.info/privatnost.html"/>
+    <lastmod>2026-11-23</lastmod>
+  </url>
 </urlset>
