@@ -138,12 +138,6 @@ h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; margin: 0 0 12px; l
 
 /* simptomi */
 .split { display: grid; grid-template-columns: .9fr 1.1fr; gap: 24px; align-items: start; }
-.checklist { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 10px; }
-.checklist li {
-  display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 12px;
-  background: var(--panel); border: 1px solid var(--line); font-weight: 500;
-}
-.checklist li::before { content: "!"; flex: none; width: 24px; height: 24px; border-radius: 6px; display: grid; place-items: center; font-family: var(--mono); font-size: 13px; font-weight: 700; color: #1a1205; background: var(--warn); }
 .note { color: var(--muted); font-size: 14px; margin: 12px 0 0; }
 .fix { padding: 20px 20px 20px 22px; }
 .fix::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 3px; border-radius: 3px; background: var(--danger); }
