@@ -1,48 +1,49 @@
 /* CafeOS page - additions to ../style.css (same look as mmpc.info) */
-.brand small { color: var(--laser-text); }
-.shot { margin: 0; padding: 12px; background: linear-gradient(180deg, rgba(14, 20, 36, .8), rgba(6, 8, 14, .94)); border: 1px solid var(--rule-2); transform: perspective(1200px) rotateY(-5deg) rotateX(2deg); box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .9), 0 0 90px -30px rgba(59, 140, 255, .4); }
+.brand small { color: var(--violet-text); }
+.shot { position: relative; margin: 0; padding: 12px; background: linear-gradient(180deg, rgba(30, 18, 52, .75), rgba(10, 7, 18, .92)); border: 1px solid var(--rule-2); border-radius: var(--r); transform: perspective(1200px) rotateY(-5deg) rotateX(2deg); box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .9), 0 0 90px -30px rgba(139, 77, 255, .55); transition: transform .9s var(--ease), box-shadow .5s; }
+.shot:hover { transform: perspective(1200px) rotateY(-2deg) rotateX(1deg); box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .9), 0 0 100px -26px rgba(69, 180, 255, .6); }
 .shot .mock-top { margin: 2px 4px 10px; }
-.shot img { width: 100%; height: auto; }
+.shot img { width: 100%; height: auto; border-radius: 12px; }
 
-/* features: a ruled list in three columns */
-#mogucnosti .grid, #features .grid { gap: 0 44px; margin-top: 34px; }
-#mogucnosti .card, #features .card { padding: 24px 0 28px; background: none; border: 0; border-top: 1px solid var(--rule); }
+/* features: glass cards in three columns */
+#mogucnosti .grid, #features .grid { margin-top: 34px; }
 
 /* 3 steps */
-.steps { counter-reset: s; list-style: none; padding: 0; margin: 34px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
-.steps li { counter-increment: s; position: relative; padding-top: 24px; border-top: 1px solid var(--rule-2); }
-.steps li::before { content: counter(s, decimal-leading-zero); display: block; margin-bottom: 14px; font: 200 52px/1 var(--sans); letter-spacing: .06em; color: var(--laser-text); text-shadow: 0 0 30px rgba(59, 140, 255, .5); }
+.steps { counter-reset: s; list-style: none; padding: 0; margin: 34px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.steps li { counter-increment: s; position: relative; padding: 26px 24px; background: var(--glass); border: 1px solid var(--rule); border-radius: var(--r); transition: border-color .4s, transform .6s var(--ease), box-shadow .5s; }
+.steps li:hover { border-color: rgba(69, 180, 255, .45); transform: translateY(-3px); box-shadow: 0 24px 60px -30px rgba(69, 180, 255, .55); }
+.steps li::before { content: counter(s, decimal-leading-zero); display: block; margin-bottom: 14px; font: 800 48px/1 var(--sans); letter-spacing: -.04em; background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .steps h3 { margin: 0 0 8px; }
 .steps p { margin: 0; color: var(--muted); font-size: 15.5px; }
-.steps .time { display: inline-block; margin-top: 14px; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--laser-text); }
+.steps .time { display: inline-block; margin-top: 14px; padding: 5px 11px; font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--violet-text); border: 1px solid var(--rule-2); border-radius: 999px; }
 
 /* why local */
-.ok-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
-.ok-list li { display: flex; gap: 16px; align-items: flex-start; padding: 18px 0; border-top: 1px solid var(--rule); }
-.ok-list li::before { content: ""; flex: none; width: 12px; height: 1px; margin-top: .8em; background: var(--laser); box-shadow: 0 0 6px var(--laser); }
-.ok-list b { display: block; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 2px; }
+.ok-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.ok-list li { display: flex; gap: 16px; align-items: flex-start; padding: 18px 20px; background: var(--glass); border: 1px solid var(--rule); border-radius: 18px; transition: border-color .4s; }
+.ok-list li:hover { border-color: rgba(69, 180, 255, .45); }
+.ok-list li::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: .45em; border-radius: 50%; background: var(--grad); box-shadow: 0 0 10px rgba(255, 63, 209, .7); }
+.ok-list b { display: block; font-size: 16.5px; font-weight: 700; margin-bottom: 2px; }
 .ok-list span { color: var(--muted); font-size: 15.5px; }
 
 /* trial and subscription */
-.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 34px; }
-.plan { display: flex; flex-direction: column; padding: 32px 30px 30px; background: linear-gradient(180deg, rgba(14, 20, 36, .7), rgba(6, 8, 14, .9)); border: 1px solid var(--rule); }
-.plan.hot { border-color: rgba(59, 140, 255, .7); box-shadow: 0 0 70px -28px rgba(59, 140, 255, .75), inset 0 0 0 1px rgba(59, 140, 255, .2); }
-.plan .big { margin: 18px 0 8px; font: 200 46px/1.1 var(--sans); letter-spacing: .04em; }
-.plan .big small { font: 500 12px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 34px; }
+.plan { display: flex; flex-direction: column; padding: 32px 30px 30px; }
+.plan.hot { border-color: rgba(255, 63, 209, .55); box-shadow: 0 0 70px -28px rgba(255, 63, 209, .7), inset 0 0 0 1px rgba(255, 63, 209, .15); }
+.plan .big { margin: 18px 0 8px; font: 800 44px/1.05 var(--sans); letter-spacing: -.035em; }
+.plan .big small { font: 500 11.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .plan p { margin: 0 0 18px; color: var(--muted); }
-.plan ul { list-style: none; padding: 0; margin: 0 0 26px; display: grid; gap: 9px; font-size: 15px; color: #c6d0e0; }
+.plan ul { list-style: none; padding: 0; margin: 0 0 26px; display: grid; gap: 9px; font-size: 15px; color: var(--ink); }
 .plan ul li { position: relative; padding-left: 22px; }
-.plan ul li::before { content: ""; position: absolute; left: 0; top: .78em; width: 11px; height: 1px; background: var(--laser); box-shadow: 0 0 6px var(--laser); }
+.plan ul li::before { content: ""; position: absolute; left: 0; top: .55em; width: 8px; height: 8px; border-radius: 50%; background: var(--grad); }
 .plan .btn { margin-top: auto; align-self: flex-start; }
 .plan .badge { align-self: flex-start; }
 .req { margin-top: 22px; }
 
-/* contact: the ways sit in a plain list, the form in a dark panel */
+/* contact */
 #kontakt .split, #contact .split { margin-top: 44px; }
-#kontakt .grid, #contact .grid { gap: 0; }
-#kontakt .cform, #contact .cform { background: linear-gradient(180deg, rgba(14, 20, 36, .78), rgba(6, 8, 14, .92)); border: 1px solid var(--rule); }
+#kontakt .grid, #contact .grid { gap: 12px; }
 
 @media (max-width: 960px) {
   .steps, .plans { grid-template-columns: 1fr; }
-  .shot { transform: none; }
+  .shot, .shot:hover { transform: none; }
 }
