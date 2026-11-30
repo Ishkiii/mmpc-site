@@ -17,6 +17,17 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
   update();
 })();
 
+// tablet and phone menu: the button opens the section links under the header
+(function () {
+  var head = document.querySelector('header.top'), btn = head && head.querySelector('.menu');
+  if (!btn) return;
+  function set(open) { head.classList.toggle('open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  btn.addEventListener('click', function () { set(!head.classList.contains('open')); });
+  head.querySelector('.links').addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && head.classList.contains('open')) { set(false); btn.focus(); } });
+  window.addEventListener('resize', function () { if (window.innerWidth > 1080) set(false); });
+})();
+
 // the space scene: a dark planet with circuit traces on its night side, a blue star rising over its rim,
 // a satellite laying a laser trail along its orbit. One WebGL pass; it only runs while the hero is on screen.
 (function () {
@@ -62,6 +73,13 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
     '  col*=mix(.45,1.,smoothstep(.3,.68,dust));',
     // stars in three depths, the near ones move more with the pointer
     '  col+=vec3(.78,.86,1.)*(stars(uv+m*.004,120.,px,.7)+stars(uv+m*.01+7.3,60.,px,1.)+stars(uv+m*.022+3.1,26.,px,1.5));',
+    // a small far moon, lit from the star's side
+    '  vec2 mc=vec2(-min(.62,.5*uRes.x/uRes.y-.1),.25)+m*vec2(.008,.005)+vec2(0.,uScroll*.06); float mr=.026+.016*smoothstep(.6,1.3,uRes.x/uRes.y);',
+    '  vec2 md=(uv-mc)/mr; float mrr=length(md);',
+    '  if(mrr<1.6){ float mz=sqrt(max(0.,1.-mrr*mrr)); vec3 ML=normalize(vec3(normalize(sp-mc),.25));',
+    '    float ml=max(dot(vec3(md,mz),ML),0.); vec3 mcol=vec3(.02,.025,.04)+vec3(.55,.68,.95)*pow(ml,1.6)*(.55+.45*fbm3(md*2.5+5.));',
+    '    float min_=1.-smoothstep(1.-1.5*px/mr,1.+1.5*px/mr,mrr); col=mix(col,mcol,min_);',
+    '    col+=vec3(.2,.4,1.)*exp(-max(mrr-1.,0.)*mr/px*.25)*(1.-min_)*.18; }',
     // planet
     '  vec2 d=(uv-c)/R; float r=length(d); float e=1.4*px/R;',
     '  float inside=1.-smoothstep(1.-e,1.+e,r);',
