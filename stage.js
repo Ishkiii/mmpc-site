@@ -334,7 +334,7 @@ function build() {
   }
   function setHover(i) {
     if (i === hovered) return;
-    hovered = i; canvas.style.cursor = i >= 0 ? 'pointer' : '';
+    hovered = i; canvas.classList.toggle('hot', i >= 0);
     pods.forEach((p, k) => { if (p.tag) p.tag.classList.toggle('on', k === i); });
     if (still) { pods.forEach((p, k) => { p.h = k === i ? 1 : 0; }); frame(performance.now(), true); }
   }
