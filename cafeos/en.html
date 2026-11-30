@@ -44,8 +44,6 @@
 <!-- icons are built in here, no external files -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-cafeos" viewBox="0 0 64 64"><rect x="1.5" y="1.5" width="61" height="61" rx="14" fill="#0a0f1a" stroke="#19e6a4" stroke-width="3"/><path d="M43 22.5a14 14 0 1 0 0 19" fill="none" stroke="#19e6a4" stroke-width="6" stroke-linecap="round"/></symbol>
-  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
@@ -218,9 +216,9 @@
     <p class="sub">Send us a few details about your cafe and we'll get back to you with the installer and instructions.</p>
     <div class="split">
       <div class="grid" style="align-content:start">
-        <a class="card contact-card" href="tel:+38763568492"><span class="emo"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><span><small>Phone</small><b>+387 63 568 492</b></span></a>
-        <a class="card contact-card" href="https://wa.me/38763568492?text=Hi%2C%20I%27m%20interested%20in%20CafeOS." target="_blank" rel="noopener"><span class="emo"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg></span><span><small>WhatsApp</small><b>Quick message</b></span></a>
-        <a class="card contact-card" href="mailto:info@mmpc.info"><span class="emo"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></span><span><small>Email</small><b>info@mmpc.info</b></span></a>
+        <a class="way" href="tel:+38763568492"><b>+387 63 568 492</b><span>Phone</span></a>
+        <a class="way" href="https://wa.me/38763568492?text=Hi%2C%20I%27m%20interested%20in%20CafeOS." target="_blank" rel="noopener"><b>Quick message</b><span>WhatsApp</span></a>
+        <a class="way" href="mailto:info@mmpc.info"><b>info@mmpc.info</b><span>Email</span></a>
       </div>
       <form class="cform" id="cform" action="https://formsubmit.co/ajax/info@mmpc.info" method="post" data-subject="CafeOS – trial request (EN)" data-sending="Sending…" data-ok="Thanks! Your request has been sent, we'll be in touch soon." data-fail="Sending failed. Please try again or call us on +387 63 568 492.">
         <h3>Trial request</h3>
