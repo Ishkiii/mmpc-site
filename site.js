@@ -7,18 +7,21 @@ var finePointer = window.matchMedia && matchMedia('(hover: hover) and (pointer: 
   if (still || !('IntersectionObserver' in window) || !document.body.animate) { puns.forEach(function (p) { p.classList.add('drawn'); }); return; }
   var NS = 'http://www.w3.org/2000/svg';
   function isLine(el) { return el.classList.contains('l') || el.classList.contains('s'); }
-  // a white-hot core (.hot) on the same path as the line before it is cut together with it
-  function twin(lines, i) { var a = lines[i].el, b = i && lines[i - 1].el; return !!b && a.classList.contains('hot') && !!a.getAttribute('d') && a.getAttribute('d') === b.getAttribute('d'); }
+  // a white-hot core (.hot) or offset second pass (.echo) on the same path as the line before it is cut together with it
+  function twin(lines, i) {
+    var a = lines[i].el, b = i && lines[i - 1].el;
+    return !!b && (a.classList.contains('hot') || a.classList.contains('echo')) && !!a.getAttribute('d') && a.getAttribute('d') === b.getAttribute('d');
+  }
 
   function arm(svg) {
-    var lines = [], sparks = [], shapes = [];
+    var lines = [], hatches = [], sparks = [], shapes = [];
     [].forEach.call(svg.querySelectorAll('.c,.d,.w,.k,.y,.m,text,.l,.s'), function (el) {
       if (!isLine(el)) { el.style.opacity = 0; shapes.push(el); return; }
       var n = el.getTotalLength();
       el.style.strokeDasharray = n + ' ' + n; el.style.strokeDashoffset = n;
-      (el.classList.contains('s') ? sparks : lines).push({ el: el, n: n });
+      (el.classList.contains('s') ? sparks : el.classList.contains('hatch') ? hatches : lines).push({ el: el, n: n });
     });
-    svg._parts = { shapes: shapes, lines: lines.concat(sparks) };
+    svg._parts = { shapes: shapes, lines: lines.concat(hatches, sparks) };
     svg.classList.add('armed');
   }
 
@@ -58,7 +61,7 @@ var finePointer = window.matchMedia && matchMedia('(hover: hover) and (pointer: 
 
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); draw(e.target); } });
-  }, { threshold: 0.3 });
+  }, { rootMargin: '0px 0px -15% 0px' });
   puns.forEach(function (p) { arm(p); io.observe(p); });
 })();
 
@@ -72,7 +75,7 @@ var finePointer = window.matchMedia && matchMedia('(hover: hover) and (pointer: 
       setTimeout(function () { el.style.transitionDelay = ''; }, 1200);
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-  [].forEach.call(document.querySelectorAll('.reasons li, .board .piece, .svc-list li, .how-list li, .faq details, .ways li, .gallery figure'), function (el) {
+  [].forEach.call(document.querySelectorAll('.board .piece, .svc-list li, .how-list li, .faq details, .ways li, .gallery figure'), function (el) {
     el.classList.add('rise', 'pre');
     el.style.transitionDelay = ([].indexOf.call(el.parentNode.children, el) % 3) * 90 + 'ms';
     io.observe(el);
@@ -89,7 +92,7 @@ var finePointer = window.matchMedia && matchMedia('(hover: hover) and (pointer: 
       [14, h - 6 + j(4)], ['Q', 5, h - 5, 6 + j(3), h - 16], [5 + j(4), 16], ['Q', 6, 4, 22, 4 + j(2)], [54 + j(10), 2 + j(3)]];
     return p.map(function (q, i) { return q[0] === 'Q' ? 'Q' + q.slice(1).join(' ') : (i ? 'L' : 'M') + q.join(' '); }).join(' ');
   }
-  [].forEach.call(document.querySelectorAll('.sheet, .contact-card'), function (el) {
+  [].forEach.call(document.querySelectorAll('.sheet, .way'), function (el) {
     var svg, path;
     el.addEventListener('mouseenter', function () {
       var w = el.offsetWidth + 18, h = el.offsetHeight + 18;
