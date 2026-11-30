@@ -71,6 +71,79 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
   });
 })();
 
+// sparkle trail: little neon stars fall off the pointer and fade (blue over things you can press);
+// a press throws a small burst. Mouse and pen only, off with reduced motion; it sleeps when nothing sparkles.
+(function () {
+  if (!finePointer || still) return;
+  var cv = document.createElement('canvas'), ctx = cv.getContext && cv.getContext('2d');
+  if (!ctx) return;
+  cv.className = 'sparks'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
+  var dpr = 1, parts = [], running = false, last = 0, lx = null, ly = null, MAX = 160;
+  // one pre-drawn sprite per colour: a soft glow with a white four-point star in it
+  function sprite(rgb) {
+    var s = document.createElement('canvas'); s.width = s.height = 64;
+    var x = s.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32), c = rgb.join(',');
+    g.addColorStop(0, 'rgba(' + c + ',1)'); g.addColorStop(.34, 'rgba(' + c + ',.6)'); g.addColorStop(1, 'rgba(' + c + ',0)');
+    x.fillStyle = g; x.fillRect(0, 0, 64, 64);
+    x.fillStyle = '#fff'; x.beginPath(); x.moveTo(32, 8);
+    x.quadraticCurveTo(34, 30, 56, 32); x.quadraticCurveTo(34, 34, 32, 56); x.quadraticCurveTo(30, 34, 8, 32); x.quadraticCurveTo(30, 30, 32, 8); x.fill();
+    return s;
+  }
+  var neon = [sprite([255, 63, 209]), sprite([176, 75, 255]), sprite([255, 63, 209]), sprite([139, 77, 255])];
+  var cool = [sprite([69, 180, 255]), sprite([120, 160, 255]), sprite([69, 180, 255]), sprite([200, 225, 255])];
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr);
+  }
+  function add(x, y, vx, vy, set, big) {
+    if (parts.length >= MAX) parts.shift();
+    parts.push({ x: x, y: y, vx: vx, vy: vy, t: 0, life: .65 + Math.random() * .6, s: (big ? 16 : 10) + Math.random() * (big ? 18 : 14),
+      r: Math.random() * 6.3, spin: (Math.random() - .5) * 6, img: set[(Math.random() * set.length) | 0], tw: 8 + Math.random() * 14 });
+    if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
+  }
+  function frame(now) {
+    var dt = Math.min(.05, (now - last) / 1000); last = now;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.globalCompositeOperation = 'lighter';
+    for (var i = parts.length - 1; i >= 0; i--) {
+      var p = parts[i]; p.t += dt;
+      if (p.t >= p.life) { parts.splice(i, 1); continue; }
+      p.vx *= .94; p.vy = p.vy * .94 + 28 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.spin * dt;
+      var k = 1 - p.t / p.life, s = p.s * (.35 + .65 * k) * (.8 + .2 * Math.sin(p.t * p.tw)) * dpr;
+      ctx.globalAlpha = k * k;
+      ctx.setTransform(Math.cos(p.r), Math.sin(p.r), -Math.sin(p.r), Math.cos(p.r), p.x * dpr, p.y * dpr);
+      ctx.drawImage(p.img, -s / 2, -s / 2, s, s);
+    }
+    if (parts.length) requestAnimationFrame(frame);
+    else { running = false; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); }
+  }
+  var pressable = 'a, button, summary, .btn, .stage canvas.hot';
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch') return;
+    var x = e.clientX, y = e.clientY;
+    if (lx === null) { lx = x; ly = y; return; }
+    var dx = x - lx, dy = y - ly, d = Math.sqrt(dx * dx + dy * dy);
+    if (d < 6) return;
+    var set = e.target.closest && e.target.closest(pressable) ? cool : neon, n = Math.min(5, Math.floor(d / 10) + 1);
+    for (var i = 0; i < n; i++) {
+      var f = (i + Math.random()) / n;
+      add(lx + dx * f + (Math.random() - .5) * 6, ly + dy * f + (Math.random() - .5) * 6, (Math.random() - .5) * 50 - dx * .4, (Math.random() - .5) * 50 - dy * .4, set, false);
+    }
+    lx = x; ly = y;
+  }, { passive: true });
+  document.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'touch') return;
+    var set = e.target.closest && e.target.closest(pressable) ? cool : neon;
+    for (var i = 0; i < 18; i++) {
+      var a = i / 18 * 6.283 + Math.random() * .4, v = 90 + Math.random() * 150;
+      add(e.clientX, e.clientY, Math.cos(a) * v, Math.sin(a) * v - 30, set, true);
+    }
+  });
+  document.documentElement.addEventListener('pointerleave', function () { lx = null; });
+  window.addEventListener('resize', size);
+  size();
+})();
+
 // scroll reveals: headings settle in, panels rise in turn, the route lights stop by stop
 (function () {
   if (still || !('IntersectionObserver' in window)) return;
