@@ -1,132 +1,220 @@
-var still = !window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches;
-var finePointer = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+// MM PC Servis - page behaviour: the space scene, scroll reveals, gallery, email buttons and the contact form
+var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
 
-// picture puns: when one scrolls into view, its cobalt pieces settle, a laser dot cuts the lines, the red sparks come last
+// header: see-through over the space scene, solid once the page has moved
 (function () {
-  var puns = [].slice.call(document.querySelectorAll('.pun'));
-  if (still || !('IntersectionObserver' in window) || !document.body.animate) { puns.forEach(function (p) { p.classList.add('drawn'); }); return; }
-  var NS = 'http://www.w3.org/2000/svg';
-  function isLine(el) { return el.classList.contains('l') || el.classList.contains('s'); }
-  // a white-hot core (.hot) or offset second pass (.echo) on the same path as the line before it is cut together with it
-  function twin(lines, i) {
-    var a = lines[i].el, b = i && lines[i - 1].el;
-    return !!b && (a.classList.contains('hot') || a.classList.contains('echo')) && !!a.getAttribute('d') && a.getAttribute('d') === b.getAttribute('d');
+  var head = document.querySelector('header.top'), hero = document.querySelector('.cosmos');
+  if (!head || !hero) return;
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var y = window.scrollY || window.pageYOffset, h = hero.offsetHeight || 1;
+    head.classList.toggle('clear', y < 8);
+    hero.style.setProperty('--p', Math.min(1, Math.max(0, y / h)).toFixed(4));
   }
-
-  function arm(svg) {
-    var lines = [], hatches = [], sparks = [], shapes = [];
-    [].forEach.call(svg.querySelectorAll('.c,.d,.w,.k,.y,.m,text,.l,.s'), function (el) {
-      if (!isLine(el)) { el.style.opacity = 0; shapes.push(el); return; }
-      var n = el.getTotalLength();
-      el.style.strokeDasharray = n + ' ' + n; el.style.strokeDashoffset = n;
-      (el.classList.contains('s') ? sparks : el.classList.contains('hatch') ? hatches : lines).push({ el: el, n: n });
-    });
-    svg._parts = { shapes: shapes, lines: lines.concat(hatches, sparks) };
-    svg.classList.add('armed');
-  }
-
-  function draw(svg) {
-    var p = svg._parts, big = svg.classList.contains('pun-hero');
-    var at = +(svg.getAttribute('data-delay') || 0), budget = big ? 2000 : 1100, total = 0, plan = [];
-    p.shapes.forEach(function (el, i) {
-      el.style.opacity = '';
-      el.animate([{ opacity: 0, transform: 'rotate(' + (i % 2 ? 8 : -8) + 'deg) scale(.9)' }, { opacity: 1, transform: 'none' }],
-        { duration: 600, delay: at + i * 60, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
-    });
-    p.lines.forEach(function (l, i) { if (!twin(p.lines, i)) total += l.n; });
-    var t = at + Math.min(300, p.shapes.length * 60);
-    p.lines.forEach(function (l, i) {
-      var tw = twin(p.lines, i), prev = plan[i - 1];
-      var step = { el: l.el, n: l.n, at: tw ? prev.at : t, dur: tw ? prev.dur : Math.max(90, budget * l.n / total), lead: !tw };
-      if (!tw) t += step.dur;
-      plan.push(step);
-      l.el.style.strokeDashoffset = 0;
-      l.el.animate([{ strokeDashoffset: l.n }, { strokeDashoffset: 0 }], { duration: step.dur, delay: step.at, fill: 'backwards' });
-    });
-    var dot = document.createElementNS(NS, 'circle'), t0 = performance.now(), end = t;
-    dot.setAttribute('class', 'dot'); dot.setAttribute('r', big ? 4.5 : 3.2);
-    function tick(now) {
-      var e = now - t0, cur = null;
-      for (var i = 0; i < plan.length; i++) if (plan[i].lead && e >= plan[i].at && e < plan[i].at + plan[i].dur) { cur = plan[i]; break; }
-      if (cur) {
-        if (dot.parentNode !== cur.el.parentNode) cur.el.parentNode.appendChild(dot);
-        var pt = cur.el.getPointAtLength(cur.n * (e - cur.at) / cur.dur);
-        dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y);
-      } else if (dot.parentNode) dot.parentNode.removeChild(dot);
-      if (e < end) requestAnimationFrame(tick);
-      else { if (dot.parentNode) dot.parentNode.removeChild(dot); svg.classList.add('drawn'); }
-    }
-    requestAnimationFrame(tick);
-  }
-
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); draw(e.target); } });
-  }, { rootMargin: '0px 0px -15% 0px' });
-  puns.forEach(function (p) { arm(p); io.observe(p); });
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
 })();
 
-// list items rise and settle as they scroll in
+// the space scene: a dark planet with circuit traces on its night side, a blue star rising over its rim,
+// a satellite laying a laser trail along its orbit. One WebGL pass; it only runs while the hero is on screen.
+(function () {
+  var host = document.querySelector('.cosmos .space');
+  if (!host) return;
+  var cv = host.querySelector('canvas');
+  var gl = cv.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
+  if (!gl) return; // the CSS picture behind the canvas stays
+
+  var FS = [
+    '#ifdef GL_FRAGMENT_PRECISION_HIGH',
+    'precision highp float;',
+    '#else',
+    'precision mediump float;',
+    '#endif',
+    'uniform vec2 uRes; uniform float uTime; uniform vec2 uMouse; uniform float uScroll; uniform float uIntro; uniform vec3 uPlanet; uniform float uSun;',
+    'float hash(vec2 p){ p=fract(p*vec2(443.897,441.423)); p+=dot(p,p.yx+19.19); return fract((p.x+p.y)*p.x); }',
+    'float noise(vec2 p){ vec2 i=floor(p), f=fract(p); vec2 u=f*f*(3.-2.*f);',
+    '  return mix(mix(hash(i),hash(i+vec2(1.,0.)),u.x), mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),u.x), u.y); }',
+    'float fbm(vec2 p){ float v=0., a=.5; for(int i=0;i<5;i++){ v+=a*noise(p); p=mat2(1.6,1.2,-1.2,1.6)*p; a*=.5; } return v; }',
+    'float fbm3(vec2 p){ float v=0., a=.5; for(int i=0;i<3;i++){ v+=a*noise(p); p=mat2(1.6,1.2,-1.2,1.6)*p; a*=.5; } return v; }',
+    'float stars(vec2 p, float dens, float px, float bright){',
+    '  vec2 g=p*dens; vec2 id=floor(g); vec2 f=fract(g)-.5; float h=hash(id);',
+    '  if(h<.9) return 0.;',
+    '  vec2 o=vec2(hash(id+1.7),hash(id+9.1))-.5; float d=length(f-o*.6)/(px*dens);',
+    '  float b=(h-.9)*10.; b*=b;',
+    '  float tw=.7+.3*sin(uTime*(.7+h*2.3)+h*60.);',
+    '  return b*tw*bright*(exp(-d*d*.9)+.25*exp(-d*.9));',
+    '}',
+    'void main(){',
+    '  vec2 uv=(gl_FragCoord.xy-.5*uRes)/uRes.y; float px=1./uRes.y; float t=uTime; vec2 m=uMouse;',
+    '  vec2 c=uPlanet.xy+m*vec2(.02,.012)+vec2(0.,uScroll*.16); float R=uPlanet.z;',
+    '  vec2 sdir=vec2(sin(uSun),cos(uSun)); vec2 sp=c+sdir*R; vec2 dv=uv-sp; float ds=length(dv);',
+    // nebula: domain-warped clouds in cobalt, lit near the star, cut by darker dust lanes
+    '  vec2 np=uv*1.25+m*.03+vec2(t*.004,-uScroll*.25);',
+    '  vec2 q=vec2(fbm(np+vec2(1.7,9.2)), fbm(np+vec2(8.3,2.8)+t*.008));',
+    '  float n=fbm(np+1.9*q); float dust=fbm3(np*2.4+q*1.3+4.);',
+    '  vec3 col=vec3(.004,.006,.013);',
+    '  float lightNeb=.45+1.25*exp(-ds*1.35);',
+    '  col+=vec3(.018,.045,.15)*smoothstep(.36,.82,n)*lightNeb;',
+    '  col+=vec3(.09,.2,.62)*pow(smoothstep(.55,.95,n),2.2)*lightNeb;',
+    '  col+=vec3(.25,.12,.32)*pow(smoothstep(.6,.98,q.y),3.)*.18*lightNeb;',
+    '  col*=mix(.45,1.,smoothstep(.3,.68,dust));',
+    // stars in three depths, the near ones move more with the pointer
+    '  col+=vec3(.78,.86,1.)*(stars(uv+m*.004,120.,px,.7)+stars(uv+m*.01+7.3,60.,px,1.)+stars(uv+m*.022+3.1,26.,px,1.5));',
+    // planet
+    '  vec2 d=(uv-c)/R; float r=length(d); float e=1.4*px/R;',
+    '  float inside=1.-smoothstep(1.-e,1.+e,r);',
+    '  vec2 dn=d/max(r,1e-4); float side=dot(dn,sdir);',
+    '  if(r<1.+e){',
+    '    float z=sqrt(max(0.,1.-r*r)); vec3 nrm=vec3(d,z);',
+    '    vec3 L=normalize(vec3(sdir*.55,-1.)); float lit=max(dot(nrm,L),0.);',
+    '    vec3 tn=vec3(nrm.x,nrm.y*.36-nrm.z*.93,nrm.y*.93+nrm.z*.36);',
+    '    float lon=atan(tn.x,tn.z)+t*.012; float lat=asin(clamp(tn.y,-1.,1.)); vec2 sph=vec2(lon,lat);',
+    '    vec3 pc=vec3(.008,.012,.024)+vec3(.01,.02,.05)*fbm3(sph*3.+11.);',
+    // circuit traces: a grid on the sphere, each cell a run, a turn or a pad; pulses run along the rows and columns
+    '    float K=15.; vec2 gp=sph*K; vec2 id=floor(gp); vec2 f=fract(gp)-.5; float h=hash(id); float w=.075;',
+    '    float hor=smoothstep(w,w*.25,abs(f.y)), ver=smoothstep(w,w*.25,abs(f.x)), tr=0., dirx=1.;',
+    '    if(h<.36) tr=hor; else if(h<.6){ tr=ver; dirx=0.; } else if(h<.72) tr=max(hor*step(f.x,0.),ver*step(0.,f.y)); else if(h<.8){ tr=max(hor*step(0.,f.x),ver*step(f.y,0.)); dirx=0.; }',
+    '    float pad=(smoothstep(.2,.14,length(f))-smoothstep(.11,.06,length(f)))*step(.88,h);',
+    '    vec2 gp2=sph*K*2.7; vec2 f2=fract(gp2)-.5; float h2=hash(floor(gp2)+31.);',
+    '    float tr2=(h2<.34?smoothstep(w,w*.3,abs(f2.y)):(h2<.6?smoothstep(w,w*.3,abs(f2.x)):0.))*.4;',
+    '    float cl=smoothstep(.34,.58,fbm3(sph*1.7+3.));',
+    '    float ph=dirx>.5?hash(vec2(0.,id.y)):hash(vec2(id.x,7.));',
+    '    float pulse=pow(fract((dirx>.5?gp.x:gp.y)*.09-t*.32+ph*9.),14.);',
+    '    float night=smoothstep(.12,-.25,dot(nrm,L))*smoothstep(0.,.1,z);',
+    '    pc+=vec3(.12,.36,1.)*(max(tr,pad)*(.55+3.2*pulse)+tr2*1.3)*cl*night*uIntro;',
+    '    float sl=smoothstep(-.25,.95,side); pc+=vec3(.3,.58,1.)*(exp(-(1.-r)*R/px*.11)*1.3+pow(1.-z,9.)*.35)*sl*(.45+.55*uIntro);',
+    '    pc+=vec3(.85,.93,1.)*pow(lit,6.)*.9*uIntro;',
+    '    col=mix(col,pc,inside);',
+    '  }',
+    // atmosphere outside the rim, strongest toward the star
+    '  float ou=max(r-1.,0.)*R;',
+    '  col+=vec3(.16,.38,1.)*exp(-ou*38.)*(.1+.9*smoothstep(-.5,1.,side))*(.35+.65*uIntro)*(1.-inside);',
+    '  col+=vec3(.6,.8,1.)*exp(-ou*260.)*(.15+.85*smoothstep(-.3,1.,side))*(.4+.6*uIntro)*(1.-inside);',
+    // a satellite on a higher orbit, drawing a laser trail behind it
+    '  float ro=1.15; float orb=exp(-abs(r-ro)*R/px*.75);',
+    '  float ang=atan(d.x,d.y); float head=-1.5+mod(t*.085,3.4);',
+    '  float trail=exp((ang-head)*2.6)*step(ang,head)*smoothstep(-1.55,-1.25,ang)*(1.-inside);',
+    '  col+=vec3(.3,.58,1.)*orb*(.035+trail)*uIntro;',
+    '  vec2 sat=c+vec2(sin(head),cos(head))*ro*R; col+=vec3(.8,.9,1.)*exp(-length(uv-sat)/px*.45)*uIntro*step(head,1.85);',
+    // the star rising over the rim: core, halo, horizontal streak and soft rays
+    '  float I=uIntro*(1.+.05*sin(t*1.6)+.03*sin(t*3.7));',
+    '  col+=vec3(.7,.85,1.)*exp(-ds*22.)*1.2*I;',
+    '  col+=vec3(.2,.45,1.)*exp(-ds*4.2)*.5*I;',
+    '  col+=vec3(.35,.62,1.)*exp(-abs(dv.y)/px*.08)*exp(-abs(dv.x)*1.6)*.8*I;',
+    '  col+=vec3(1.)*exp(-ds/px*.18)*1.5*I;',
+    '  float a=atan(dv.y,dv.x); col+=vec3(.45,.68,1.)*pow(noise(vec2(a*7.,t*.15)),5.)*exp(-ds*6.)*.7*I;',
+    '  col*=1.-.32*dot(uv*vec2(.55,1.),uv*vec2(.55,1.));',
+    '  col=1.-exp(-col*1.6);',
+    '  col+=(hash(gl_FragCoord.xy+fract(t))-.5)/255.;',
+    '  gl_FragColor=vec4(col,1.);',
+    '}'
+  ].join('\n');
+  var VS = 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }';
+
+  function shader(type, src) {
+    var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { if (window.console) console.warn('Scene shader:', gl.getShaderInfoLog(s)); return null; }
+    return s;
+  }
+  var v = shader(gl.VERTEX_SHADER, VS), f = shader(gl.FRAGMENT_SHADER, FS);
+  if (!v || !f) return;
+  var prog = gl.createProgram(); gl.attachShader(prog, v); gl.attachShader(prog, f); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); // one triangle covers the screen
+  var loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  var U = {}; ['uRes', 'uTime', 'uMouse', 'uScroll', 'uIntro', 'uPlanet', 'uSun'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+
+  var W = 0, H = 0, planet = [0, -.8, .7], sun = .8, quality = 1;
+  function resize() {
+    var w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
+    // cap the pixel count so slower laptops and phones keep up; touch screens draw at 1x, the soft nebula hides it
+    var s = (finePointer ? Math.min(window.devicePixelRatio || 1, 1.5) : 1) * Math.sqrt(quality), cap = 1.5e6;
+    if (w * h * s * s > cap) s = Math.sqrt(cap / (w * h));
+    W = Math.round(w * s); H = Math.round(h * s); cv.width = W; cv.height = H; gl.viewport(0, 0, W, H);
+    var a = w / h;
+    // wide screens: a big planet low in the frame, the star on its upper right; tall phones: a smaller planet, star near the edge
+    if (a >= 1.15) { planet = [.18, -.86, .68]; sun = .5; }
+    else if (a >= .8) { planet = [.1, -.78, .55]; sun = .5; }
+    else { planet = [0, -.62, .4]; sun = .42; }
+    if (!running) draw();
+  }
+
+  var t0 = performance.now(), mouse = [0, 0], target = [0, 0], intro = still ? 1 : 0, scroll = 0, running = false, last = 0;
+  var fps = finePointer ? 60 : 30, shown = false;
+  function draw(now) {
+    now = now || performance.now();
+    var t = still ? 42 : 20 + (now - t0) / 1000;
+    if (!still) intro = Math.min(1, intro + 0.012 * (fps === 60 ? 1 : 2));
+    mouse[0] += (target[0] - mouse[0]) * .045; mouse[1] += (target[1] - mouse[1]) * .045;
+    var y = window.scrollY || window.pageYOffset; scroll = Math.min(1, y / (host.clientHeight || 1));
+    gl.uniform2f(U.uRes, W, H); gl.uniform1f(U.uTime, t); gl.uniform2f(U.uMouse, mouse[0], mouse[1]);
+    gl.uniform1f(U.uScroll, still ? 0 : scroll); gl.uniform1f(U.uIntro, 1 - Math.pow(1 - intro, 3));
+    gl.uniform3f(U.uPlanet, planet[0], planet[1], planet[2]); gl.uniform1f(U.uSun, sun);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (!shown) { shown = true; host.classList.add('live'); }
+  }
+  // if frames come in slow, draw fewer pixels (down to about a third of them)
+  var slow = 0, seen = 0;
+  function loop(now) {
+    if (!running) return;
+    requestAnimationFrame(loop);
+    var dt = now - last;
+    if (dt < 1000 / fps - 2) return;
+    if (last && dt < 200) { seen++; if (dt > 1000 / fps * 1.45) slow++; }
+    if (seen >= 40) { if (slow > 20 && quality > .35) { quality *= .7; resize(); } seen = slow = 0; }
+    last = now; draw(now);
+  }
+  function start() { if (running || still) return; running = true; last = 0; requestAnimationFrame(loop); }
+  function stop() { running = false; }
+
+  resize();
+  window.addEventListener('resize', resize);
+  if (still) { draw(); return; }
+  if (finePointer) window.addEventListener('pointermove', function (e) {
+    target[0] = (e.clientX / window.innerWidth - .5) * 2; target[1] = -(e.clientY / window.innerHeight - .5) * 2;
+  }, { passive: true });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (es[0].isIntersecting && !document.hidden) start(); else stop(); }).observe(host);
+  else start();
+  document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else if (host.getBoundingClientRect().bottom > 0) start(); });
+  cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); stop(); host.classList.remove('live'); });
+})();
+
+// scroll reveals: headings unblur and their laser rules draw, rows wipe in, the route lights stop by stop
 (function () {
   if (still || !('IntersectionObserver' in window)) return;
+  var groups = [
+    ['main h2', 0], ['.reasons li', .12], ['.diag li', .08], ['.svc li', .07], ['.gallery figure', .06],
+    ['.route', 0], ['.feat', 0], ['.mock', 0], ['.radar', 0], ['.faq', 0], ['.ways li', .08], ['.cform', .1], ['.lead', 0], ['.head-row .sub', .1]
+  ];
   var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      var el = e.target; io.unobserve(el); el.classList.remove('pre');
-      setTimeout(function () { el.style.transitionDelay = ''; }, 1200);
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -12% 0px' });
+  groups.forEach(function (g) {
+    [].slice.call(document.querySelectorAll(g[0])).forEach(function (el, i, all) {
+      if (el.closest('.cosmos')) return;
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * .88 && r.bottom > 0) return; // already on screen: leave it as it is
+      if (g[1]) el.style.setProperty('--d', (Math.min(i % 6, 5) * g[1]).toFixed(2) + 's');
+      el.classList.add('rv'); io.observe(el);
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-  [].forEach.call(document.querySelectorAll('.board .piece, .svc-list li, .how-list li, .faq details, .ways li, .gallery figure'), function (el) {
-    el.classList.add('rise', 'pre');
-    el.style.transitionDelay = ([].indexOf.call(el.parentNode.children, el) % 3) * 90 + 'ms';
-    io.observe(el);
   });
+  // the route's stops light up one after another once its line is drawn
+  [].slice.call(document.querySelectorAll('.route .node')).forEach(function (n, i) { n.style.setProperty('--d', (0.5 + i * .55) + 's'); });
 })();
 
-// hover: a quick hand-drawn laser outline around the piece under the pointer
+// the CafeOS panel turns a little toward the pointer
 (function () {
-  if (still || !finePointer) return;
-  var NS = 'http://www.w3.org/2000/svg';
-  function j(n) { return Math.round((Math.random() - 0.5) * n * 10) / 10; }
-  function loop(w, h) {
-    var p = [[20 + j(8), 6 + j(4)], [w - 14 + j(6), 5 + j(4)], ['Q', w - 4, 5, w - 5 + j(3), 16], [w - 6 + j(4), h - 14], ['Q', w - 5, h - 4, w - 16, h - 5 + j(3)],
-      [14, h - 6 + j(4)], ['Q', 5, h - 5, 6 + j(3), h - 16], [5 + j(4), 16], ['Q', 6, 4, 22, 4 + j(2)], [54 + j(10), 2 + j(3)]];
-    return p.map(function (q, i) { return q[0] === 'Q' ? 'Q' + q.slice(1).join(' ') : (i ? 'L' : 'M') + q.join(' '); }).join(' ');
-  }
-  [].forEach.call(document.querySelectorAll('.sheet, .way'), function (el) {
-    var svg, path;
-    el.addEventListener('mouseenter', function () {
-      var w = el.offsetWidth + 18, h = el.offsetHeight + 18;
-      if (!svg) {
-        svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'scrawl'); svg.setAttribute('aria-hidden', 'true');
-        path = document.createElementNS(NS, 'path'); svg.appendChild(path); el.appendChild(svg);
-      }
-      svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-      path.setAttribute('d', loop(w, h));
-      var n = path.getTotalLength();
-      path.style.strokeDasharray = n + ' ' + n;
-      svg.classList.add('on');
-      path.animate([{ strokeDashoffset: n }, { strokeDashoffset: 0 }], { duration: 420, easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'both' });
-    });
-    el.addEventListener('mouseleave', function () { if (svg) svg.classList.remove('on'); });
+  var mock = document.querySelector('.mock');
+  if (!mock || still || !finePointer) return;
+  mock.addEventListener('pointermove', function (e) {
+    var r = mock.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    mock.style.setProperty('--ry', (x * 8).toFixed(2) + 'deg'); mock.style.setProperty('--rx', (-y * 6).toFixed(2) + 'deg');
   });
-})();
-
-// the hero's mouse swings on its cable toward the pointer
-(function () {
-  var g = document.querySelector('.pun-hero .follow');
-  if (!g || still || !finePointer) return;
-  var raf = 0, x = 0;
-  window.addEventListener('pointermove', function (e) {
-    x = e.clientX;
-    if (raf) return;
-    raf = requestAnimationFrame(function () {
-      raf = 0;
-      var r = g.getBoundingClientRect();
-      if (r.bottom < 0) return;
-      var d = (x - (r.left + r.width / 2)) / window.innerWidth * 30;
-      g.style.transform = 'rotate(' + Math.max(-9, Math.min(9, -d)).toFixed(2) + 'deg)';
-    });
-  }, { passive: true });
+  mock.addEventListener('pointerleave', function () { mock.style.removeProperty('--ry'); mock.style.removeProperty('--rx'); });
 })();
 
 // CafeOS gallery: tries .jpg, .png then .webp for each picture; hides the ones that don't exist
