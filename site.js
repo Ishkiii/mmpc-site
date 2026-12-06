@@ -254,7 +254,7 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
   function say(text, err) { st.hidden = false; st.textContent = text; st.className = 'cform-status' + (err ? ' err' : ''); }
   f.addEventListener('submit', function (e) {
     e.preventDefault();
-    var d = {}; new FormData(f).forEach(function (v, k) { d[k] = v; });
+    var d = {}; new FormData(f).forEach(function (v, k) { if (v !== '') d[k] = v; }); // skip empty optional fields
     if (d._honey) return; // bots fill in the hidden field
     delete d._honey;
     d._subject = f.dataset.subject; d._replyto = d.email; d._template = 'table';

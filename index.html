@@ -321,7 +321,12 @@
           <label>Email<input name="email" type="email" autocomplete="email" maxlength="150" required></label>
         </div>
         <label>Telefon<input name="phone" type="tel" autocomplete="tel" maxlength="40" pattern="(?=(.*[0-9]){6})[0-9+ .\/\(\)\-]+" title="Upiši broj telefona, npr. 063 123 456" required></label>
-        <label>Poruka<textarea name="message" rows="5" maxlength="3000" required></textarea></label>
+        <div class="cform-row">
+          <label>Uređaj<select name="device" required><option value="" disabled selected>Odaberi…</option><option>Laptop</option><option>Stolno računalo</option><option>Disk, SSD ili USB</option><option>Drugo</option></select></label>
+          <label>Kvar ili problem<select name="problem" required><option value="" disabled selected>Odaberi…</option><option>Ne pali se</option><option>Windows se ne pokreće</option><option>Sporo radi ili se smrzava</option><option>Pregrijava se ili bučno radi</option><option>Virus, malware ili reklame</option><option>Spašavanje podataka</option><option>Nadogradnja (SSD, RAM)</option><option>Instalacija Windowsa</option><option>Nešto drugo / ne znam</option></select></label>
+        </div>
+        <label>Marka i model <span class="opt">(neobavezno)</span><input name="model" type="text" maxlength="100" placeholder="npr. Lenovo IdeaPad 3"></label>
+        <label>Poruka<textarea name="message" rows="5" maxlength="3000" placeholder="Ukratko opiši što se događa i od kada." required></textarea></label>
         <input class="cform-hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn primary" type="submit">Pošalji upit</button>
         <p class="cform-note">Podatke koristimo samo za odgovor na tvoj upit. Poruka se dostavlja preko usluge FormSubmit. Više u <a href="privatnost.html">politici privatnosti</a>.</p>

@@ -322,7 +322,12 @@
           <label>Email<input name="email" type="email" autocomplete="email" maxlength="150" required></label>
         </div>
         <label>Phone<input name="phone" type="tel" autocomplete="tel" maxlength="40" pattern="(?=(.*[0-9]){6})[0-9+ .\/\(\)\-]+" title="Enter a phone number, e.g. 063 123 456" required></label>
-        <label>Message<textarea name="message" rows="5" maxlength="3000" required></textarea></label>
+        <div class="cform-row">
+          <label>Device<select name="device" required><option value="" disabled selected>Choose…</option><option>Laptop</option><option>Desktop PC</option><option>Hard drive, SSD or USB</option><option>Other</option></select></label>
+          <label>Fault or problem<select name="problem" required><option value="" disabled selected>Choose…</option><option>Won't turn on</option><option>Windows won't start</option><option>Slow or freezing</option><option>Overheating or noisy</option><option>Virus, malware or ads</option><option>Data recovery</option><option>Upgrade (SSD, RAM)</option><option>Windows installation</option><option>Something else / not sure</option></select></label>
+        </div>
+        <label>Brand and model <span class="opt">(optional)</span><input name="model" type="text" maxlength="100" placeholder="e.g. Lenovo IdeaPad 3"></label>
+        <label>Message<textarea name="message" rows="5" maxlength="3000" placeholder="Briefly describe what happens and since when." required></textarea></label>
         <input class="cform-hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn primary" type="submit">Send enquiry</button>
         <p class="cform-note">We only use your details to reply to your enquiry. The message is delivered through the FormSubmit service. More in our <a href="privacy.html">privacy policy</a>.</p>
