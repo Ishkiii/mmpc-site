@@ -214,6 +214,10 @@ header.top.open, header.top.open.clear { background: rgba(7, 5, 13, .97); border
 .svc li:hover::before { background: linear-gradient(90deg, transparent, #8b4dff, #45b4ff, transparent); opacity: 1; }
 .svc h3 { margin: 0 0 10px; font-size: 20px; }
 .svc p { margin: 0; color: var(--ink-2); font-size: 15.5px; }
+.adv-head { margin: clamp(56px, 7vw, 88px) 0 0; font-size: clamp(22px, 2.2vw, 28px); }
+.svc.adv { margin-top: 22px; }
+.svc li.wide { grid-column: 1 / -1; }
+.svc li.wide p:not(.tags) { max-width: 80ch; }
 .svc .tags { margin-top: auto; padding-top: 20px; font: 500 11.5px/1.75 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--violet-text); }
 
 /* corner brackets for the CafeOS teaser panel and the contact form */
@@ -491,3 +495,8 @@ h2.rv:not(.in)::before { transform: scaleX(0); }
   .rv:not(.in), .rv:not(.in)::before, .rv:not(.in)::after { opacity: 1 !important; transform: none !important; filter: none !important; }
   .bench-copy { transform: none !important; opacity: 1 !important; }
 }
+
+/* 404 page */
+.notfound { min-height: 100vh; display: grid; align-items: center; padding: 80px 0; }
+.notfound h1 { margin: 22px 0 12px; font-size: clamp(36px, 6vw, 72px); }
+.notfound .cta { margin-top: 28px; }
