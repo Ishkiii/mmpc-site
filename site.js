@@ -266,7 +266,7 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
           if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || ('HTTP ' + r.status + (t ? ': ' + t.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160) : '')));
         });
       })
-      .then(function () { f.reset(); say(f.dataset.ok); })
+      .then(function () { f.reset(); say(f.dataset.ok); track('form'); })
       .catch(function (err) {
         // show FormSubmit's own reason (e.g. "This form needs Activation") under the error text
         var why = err && err.message ? err.message : String(err);
@@ -275,4 +275,45 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
       })
       .then(function () { btn.disabled = false; btn.textContent = label; });
   });
+})();
+
+// visit counter: one small message per page view and per contact click, sent to the owner's Google Sheet
+// (Google Apps Script web app). No cookies, nothing stored on the visitor's device, no IP address or visitor ID.
+// The owner leaves his own visits out by opening the site once with ?notrack (?track counts them again).
+var STATS_URL = 'https://script.google.com/macros/s/AKfycbzJAEN_QpXDRO0g9Tt-SpTuQIA89j_kCPSIXWFbS0ZtOtm7OSc9WbY2av7azYRCxn18/exec';
+function track(ev, where) {
+  try {
+    if (!STATS_URL || !/(^|\.)mmpc\.info$/.test(location.hostname) || navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(navigator.userAgent)) return;
+    if (localStorage.getItem('mmpc-notrack')) return;
+    var host = location.hostname.replace(/^www\./, ''), from = '';
+    try { from = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (x) {}
+    var inside = from === host, q = new URLSearchParams(location.search);
+    var d = {
+      e: ev, p: location.pathname, x: where || '',
+      s: inside ? '' : (q.get('utm_source') || (q.get('fbclid') ? 'facebook' : '') || from || 'direct'),
+      n: ev === 'pv' && !inside ? 1 : 0, // a visit = arriving from outside the site
+      l: document.documentElement.lang,
+      dv: window.matchMedia('(pointer: coarse)').matches ? (Math.min(screen.width, screen.height) >= 600 ? 'tablet' : 'phone') : 'computer',
+      tz: Intl.DateTimeFormat().resolvedOptions().timeZone || '', bl: navigator.language || ''
+    }, body = JSON.stringify(d);
+    if (!(navigator.sendBeacon && navigator.sendBeacon(STATS_URL, body))) fetch(STATS_URL, { method: 'POST', body: body, mode: 'no-cors', keepalive: true });
+  } catch (err) {}
+}
+(function () {
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.has('notrack')) localStorage.setItem('mmpc-notrack', '1');
+    if (q.has('track')) localStorage.removeItem('mmpc-notrack');
+  } catch (x) {}
+  track('pv');
+  // which contact button was pressed, and where on the page (section, top bar, phone bar, round WhatsApp button)
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.dataset.direct) return;
+    var h = a.getAttribute('href');
+    var ev = /^tel:/.test(h) ? 'call' : /wa\.me\//.test(h) ? 'whatsapp' : /^mailto:/.test(h) ? 'email' : /instagram\.com/.test(h) ? 'instagram' : '';
+    if (!ev) return;
+    var box = a.closest('section, .topbar, header, .mbar, .fab, footer');
+    track(ev, box ? (box.id || box.className.split(' ')[0] || box.tagName.toLowerCase()) : '');
+  }, true);
 })();
