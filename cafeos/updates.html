@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CafeOS updates | What's new in each version | MM PC Servis</title>
+<meta name="description" content="What changed in each CafeOS version, newest first. Cafe servers install updates by themselves when nobody is playing.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#07050d">
+<meta property="og:title" content="CafeOS updates – what's new in each version">
+<meta property="og:description" content="What changed in each CafeOS version, newest first.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mmpc.info/cafeos/updates.html">
+<meta property="og:site_name" content="CafeOS · MM PC Servis">
+<meta property="og:image" content="https://mmpc.info/cafeos/og-image.jpg">
+<link rel="canonical" href="https://mmpc.info/cafeos/updates.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='1.5' y='1.5' width='61' height='61' rx='14' fill='%230a0f1a' stroke='%2319e6a4' stroke-width='3'/%3E%3Cpath d='M43 22.5a14 14 0 1 0 0 19' fill='none' stroke='%2319e6a4' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="cafeos.css">
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-cafeos" viewBox="0 0 64 64"><rect x="1.5" y="1.5" width="61" height="61" rx="14" fill="#0a0f1a" stroke="#19e6a4" stroke-width="3"/><path d="M43 22.5a14 14 0 1 0 0 19" fill="none" stroke="#19e6a4" stroke-width="6" stroke-linecap="round"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+</svg>
+
+<header class="top">
+  <nav class="wrap nav" aria-label="Main menu">
+    <a class="brand" href="en.html">
+      <svg class="logo" width="36" height="36" role="img" aria-label="CafeOS logo"><use href="#i-cafeos"/></svg>
+      <span>CafeOS<small>BY MM PC SERVIS</small></span>
+    </a>
+    <div class="links" id="nav-links">
+      <a href="en.html">CafeOS</a>
+      <a href="en.html#features">Features</a>
+      <a href="updates.html" aria-current="page">Updates</a>
+      <a href="en.html#faq">FAQ</a>
+      <a href="en.html#contact">Contact</a>
+    </div>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Main menu"><span></span><span></span></button>
+    <div class="lang" aria-label="Jezik / Language"><a href="index.html" hreflang="hr" lang="hr">HR</a><a href="updates.html" aria-current="true" hreflang="en">EN</a></div>
+  </nav>
+</header>
+
+<main>
+<section class="updates">
+  <div class="wrap">
+    <h1>What's new <span class="hl">in CafeOS</span></h1>
+    <p class="lead">Every version, newest first. Cafe servers download updates by themselves, check their signature and install them when nobody is playing. Stations then update themselves.</p>
+    <p class="latest">Latest version: <a href="#v2026.12.07-1415">2026.12.07-1415</a></p>
+    <div class="rels">
+<!-- releases: newest first, added by CafeOS scripts\website-notes.ps1 -->
+    <article class="rel" id="v2026.12.07-1415">
+      <h2><a href="#v2026.12.07-1415">2026.12.07-1415</a></h2><time datetime="2026-12-07">7 December 2026</time>
+      <ul>
+      <li>GDPR: Users → a member → Export data (everything CafeOS keeps about them, as one file) and Erase personal data (administrators). Erasing deletes the name, contact details, birth date, note and password; invoices and play history stay under &quot;erased-...&quot;. Pay out the balance first.</li>
+      <li>Youth protection (Settings → Youth &amp; privacy): a member&#39;s birth date, and rules for members under an age - hours they may play, minutes a day, or only with a parent. CafeOS refuses the sign-in, warns before the end and ends the session. Staff can start a session anyway when a parent or guardian is there. Members without a birth date count as adults.</li>
+      <li>Game age ratings: Catalog → Apps &amp; Games → Edit → Age rating (USK in Germany, PEGI elsewhere). Younger members don&#39;t see the game on the station, and it is refused if started.</li>
+      <li>Country or region of the cafe: picked in the server setup on a new install, or in Settings → Youth &amp; privacy. It fills in the national rules where known (T&#252;rkiye: under 12 only with a parent, under 15 not after 20:00).</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.12.07-1104">
+      <h2><a href="#v2026.12.07-1104">2026.12.07-1104</a></h2><time datetime="2026-12-07">7 December 2026</time>
+      <ul>
+      <li>Translations: the new security texts (HTTPS and shared station key warnings, staff passwords of at least 6 characters, the short-password prompt, sign-in lockouts and the new activity log lines) now appear in all 12 languages</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.12.07-1054">
+      <h2><a href="#v2026.12.07-1054">2026.12.07-1054</a></h2><time datetime="2026-12-07">7 December 2026</time>
+      <ul>
+      <li>Agent 3.23: station updates never go back to an older agent version</li>
+      <li>Security: staff passwords need at least 6 characters; staff with a shorter one are asked to change it after signing in</li>
+      <li>Security: changing your own panel password locks for 5 minutes after 3 wrong tries (the panel stays signed in)</li>
+      <li>Deploy files: two uploads of the same file at once no longer break it, and a broken-off upload leaves nothing behind</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.12.07-1035">
+      <h2><a href="#v2026.12.07-1035">2026.12.07-1035</a></h2><time datetime="2026-12-07">7 December 2026</time>
+      <ul>
+      <li>Security: a game scan from one PC can no longer change the program a game tile starts on every PC</li>
+      <li>Security: changing the password at a station locks for 5 minutes after 3 wrong tries, like signing in</li>
+      <li>Security: very large requests are refused at once instead of filling the server&#39;s memory</li>
+      <li>Security: new cafes start with HTTPS on; servers with stations warn while it is off (Settings → Stations)</li>
+      <li>Security: Add PCs is for administrators only; a PC that claims to be an existing station from another address or network card waits for approval</li>
+      <li>Security: older cafes stop accepting the shared station key by themselves once every station has used its own key for 7 days</li>
+      <li>Setup wizard: the sample members demo and vip are switched off when they cannot be removed</li>
+      <li>Panel sign-in answers just as fast for unknown and real usernames</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.12.06-1649">
+      <h2><a href="#v2026.12.06-1649">2026.12.06-1649</a></h2><time datetime="2026-12-06">6 December 2026</time>
+      <ul>
+      <li>Money billing: a time offer can no longer be paid from the member balance (it gives play money, so paying it from the balance made money out of nothing). The panel and the station offer cash, card or pay at the counter for it.</li>
+      <li>Money billing: Reports and shift sales no longer count a top-up twice. Like a money voucher it is a prepayment and counts as revenue when its play money is played.</li>
+      <li>Consoles: a TV that keeps answering pings after the power key no longer keeps the console &quot;busy&quot; for good; CafeOS waits at most 8 seconds.</li>
+      <li>Price zones: spaces around a zone name no longer count toward the 30-character limit, and zone prices are rounded to whole cents.</li>
+      <li>Counter: the time-offer line shows the payment method&#39;s name (Cash, Card, Member balance) instead of its internal id.</li>
+      <li>Consoles, price zones, Money billing and the new server messages are translated into all 12 languages.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.12.06-1341">
+      <h2><a href="#v2026.12.06-1341">2026.12.06-1341</a></h2><time datetime="2026-12-06">6 December 2026</time>
+      <ul>
+      <li>New: price zones (Settings → Zones, off by default). Give groups of PCs their own price per hour (e.g. Zone 1 dearest, Zone 3 cheapest); put PCs in a zone on Stations (tick them → Set zone). PCs without a zone keep the standard price; group discounts and happy hours (as a % off) still apply.</li>
+      <li>With zones on, prepaid minutes count at the standard price: they go faster on dearer PCs and slower on cheaper ones. Guests and Add time on a running PC get exactly the minutes paid for on that PC.</li>
+      <li>New: Money billing (Settings → Zones → Time offers give: Money). Time offers then put play money on the account instead of minutes (like voucher money: it can be played or spent, never paid out); minutes members already have are used first. The station shows its zone, &quot;Time left on this PC&quot; and a Top up tab.</li>
+      <li>Nothing changes until you turn these on: with zones off and Minutes billing, prices and time work exactly as before.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.12.06-1300">
+      <h2><a href="#v2026.12.06-1300">2026.12.06-1300</a></h2><time datetime="2026-12-06">6 December 2026</time>
+      <ul>
+      <li>New: console stations (PlayStation, Xbox and others) - turned OFF by default, nothing changes for your gaming PCs until you turn it on in Settings → Consoles.</li>
+      <li>Consoles run on a timer: prepaid time counts down, open time counts up and is paid at Stop. Pay by cash, card or a member&#39;s balance (never their PC minutes).</li>
+      <li>Console time offers, quick +15 / +30 / +60 minutes and an optional +1 match price (Settings → Consoles).</li>
+      <li>Orange with 5 minutes left, red when the time is up: 1 free minute, then CafeOS switches the TV off (Google TV / Android TV, paired once with the code the TV shows). Turned back on, it is switched off at most 2 more times. A sound plays in the panel at both moments.</li>
+      <li>Adding time switches the TV back on. Per-console maintenance, and a red warning when a TV doesn&#39;t answer.</li>
+      <li>A step-by-step setup guide in Settings → Consoles. Console takings show in Reports as Console time and on the shift summary.</li>
+      <li>If pairing or switching the TV off doesn&#39;t work on your TV, tell your CafeOS support which TV it is.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.12.01-1233">
+      <h2><a href="#v2026.12.01-1233">2026.12.01-1233</a></h2><time datetime="2026-12-01">1 December 2026</time>
+      <ul>
+      <li>Server PC: Windows Security no longer scans CafeOS&#39;s own programs and its update folder, so it can&#39;t mistake a new CafeOS version for a virus and stop the cafe (only once the CafeOS folder is locked to administrators; the uninstaller removes this again)</li>
+      <li>Stations: the client window&#39;s files are kept in the CafeOS folder, where players can&#39;t change them, instead of the player&#39;s temporary folder</li>
+      <li>CafeOS Manager keeps its window files in its own folder instead of the temporary folder</li>
+      <li>Every CafeOS program now shows its publisher (MMPC), description and version under Properties → Details</li>
+      <li>Stations update to agent 3.22</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.12.01-0623">
+      <h2><a href="#v2026.12.01-0623">2026.12.01-0623</a></h2><time datetime="2026-12-01">1 December 2026</time>
+      <ul>
+      <li>Faster panel with many members: after a top-up, sign-in or any change to a member, the panel refresh is up to 8 times faster (3,000 members: 210 ms → 25 ms), so stations no longer wait on open panels</li>
+      <li>Settings → Pricing: &quot;Active now&quot; also shows a time-based price above the normal rate (e.g. &quot;Weekend 3.00/h&quot;)</li>
+      <li>A price rule or time offer window from 00:00 to 00:00 now means the whole day (it was never on)</li>
+      <li>A prepaid code can be activated only once per cafe (it could be entered again after another code and add its months twice)</li>
+      <li>Stations stay on agent 3.21 (server-only update)</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.12.01-0200">
+      <h2><a href="#v2026.12.01-0200">2026.12.01-0200</a></h2><time datetime="2026-12-01">1 December 2026</time>
+      <ul>
+      <li>Price rules priced above the normal rate (e.g. &quot;Weekend 3.00/h&quot;) are now charged while they are active; the stations&#39; 🎉 banner still shows only cheaper prices</li>
+      <li>Voiding a table bill with a time offer takes the time back from the member who got it (before, a cash bill left them the time and a bill paid from another member&#39;s balance could not be voided)</li>
+      <li>Night update: moving the night time (e.g. from 04:00 to 23:00) after the morning&#39;s run no longer skips that evening</li>
+      <li>Night update: always waits for a free PC, also for a &quot;right away&quot; deployment (24-hour cafes)</li>
+      <li>Deploy: two paused runs on one PC no longer take turns every few seconds</li>
+      <li>Deploy → Library: a PC that took the file list before the game was updated on the server now shows as behind (it showed as up to date and the night update skipped it)</li>
+      <li>Gizmo import: a member added at the counter during an import no longer gets a twin account with the same username</li>
+      <li>Website status: a crafted address could reach station functions from the internet without a key; it now only ever gets the public numbers</li>
+      <li>The CafeOS folder on the server PC can now only be changed by administrators (any Windows account could replace CafeServer.exe or read the database)</li>
+      <li>View / Control: a screen view opened on a free PC ends when a customer logs in, unless staff may view customers&#39; screens</li>
+      <li>PC-to-PC copies: each station holds its sharing port from the start, so no other program can take it over</li>
+      <li>A web page open in a browser on the server PC can no longer act as a station (end sessions, order on a player&#39;s balance, switch PCs to maintenance)</li>
+      <li>Operators can no longer switch off or rename an administrator&#39;s or another staff member&#39;s account</li>
+      <li>A new or reset password signs that account out of the panel everywhere else</li>
+      <li>Deploy files refuses CafeOS&#39;s own data folder (passwords, station keys, backups)</li>
+      <li>Stations page: the Activity card needs the &quot;Activity log&quot; right, like Reports → Activity log</li>
+      <li>Turn on all PCs needs the power right, like each PC&#39;s Turn on</li>
+      <li>Stations update to agent 3.21</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.30-1524">
+      <h2><a href="#v2026.11.30-1524">2026.11.30-1524</a></h2><time datetime="2026-11-30">30 November 2026</time>
+      <ul>
+      <li>Moving a session that had already ended (panel not refreshed yet) is refused: it used to sign out the next player on the old PC and close their games</li>
+      <li>A game started just before a session ends or moves no longer opens after the session has closed</li>
+      <li>Reports: restoring a backup made before the monthly archive no longer counts that month&#39;s sales twice</li>
+      <li>Deploy → Send files: cleaning up a finished one-off deployment now only deletes uploaded copies, never a folder on the server PC</li>
+      <li>Stations stay on agent 3.20 (server-only update)</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.30-0022">
+      <h2><a href="#v2026.11.30-0022">2026.11.30-0022</a></h2><time datetime="2026-11-30">30 November 2026</time>
+      <ul>
+      <li>13 interface languages: English, Croatian, Bosnian, Serbian (Latin and Cyrillic), German, Spanish, French, Italian, Romanian, Bulgarian, Greek and Turkish, each with its flag in Settings</li>
+      <li>The Windows programs follow the chosen language too: station agent, station setup, uninstaller, Manager, folder picker and Gizmo import</li>
+      <li>Receipts and invoices print the cafe&#39;s own tax name (PDV, MwSt., TVA, IVA ...) and all accents, Greek and Cyrillic letters; a warning for &quot;Generic / Text Only&quot; printers</li>
+      <li>The players&#39; Windows account gets a default name in the chosen language</li>
+      <li>Station agent 3.20</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.29-1106">
+      <h2><a href="#v2026.11.29-1106">2026.11.29-1106</a></h2><time datetime="2026-11-29">29 November 2026</time>
+      <ul>
+      <li>Station agent 3.19: behind-the-scenes clean-up. Code that was written twice now has one shared copy (sending pictures, sounds and files from the server; reading Epic game files and Steam files; the Alt+Tab list; the master password check; picture uploads in the panel). Nothing works differently and nothing new to learn.</li>
+      <li>Checked before release: all automatic tests pass, and the old and new versions gave identical results and the same speed, including Deploy files&#39; Epic and Steam handling with broken and unusual files.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.25-0940">
+      <h2><a href="#v2026.11.25-0940">2026.11.25-0940</a></h2><time datetime="2026-11-25">25 November 2026</time>
+      <ul>
+      <li>Settings → Maintenance → Website status: the GitHub mode&#39;s example repository is now a neutral &quot;mycafe/cafeos-status&quot;.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.25-0922">
+      <h2><a href="#v2026.11.25-0922">2026.11.25-0922</a></h2><time datetime="2026-11-25">25 November 2026</time>
+      <ul>
+      <li>Deploy → Drivers: a driver download or install you started shows its progress again while the Drivers tab is open (it stayed on &quot;asking NVIDIA for the latest Game Ready driver…&quot; since the last update). Nothing refreshes once it is over or when you leave the tab.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.25-0911">
+      <h2><a href="#v2026.11.25-0911">2026.11.25-0911</a></h2><time datetime="2026-11-25">25 November 2026</time>
+      <ul>
+      <li>Deploy → Library: a card&#39;s version is taken from the file list each PC gets, so a run started right after the game was updated on the server no longer marks its PCs &quot;behind&quot;.</li>
+      <li>Night update: an Epic game whose copy on the server is not complete (files missing) is skipped and the reason is written in the log; PCs picked &quot;Tonight&quot; stay set for the next night.</li>
+      <li>Send files no longer adds a card to the Library: it shows in Activity and is removed once every PC is done (a PC that failed keeps it for Try again until the run is cleared from Activity). Old &quot;Send …&quot; cards are cleaned up the same way.</li>
+      <li>Deploy → Drivers (admins only) loads only when you press Scan or after your own driver action: no more refreshing in the background.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.25-0149">
+      <h2><a href="#v2026.11.25-0149">2026.11.25-0149</a></h2><time datetime="2026-11-25">25 November 2026</time>
+      <ul>
+      <li>Deploy files is now a Library: one card per game or folder with its version, how many PCs have it and one &quot;Update N PCs&quot; button for the PCs that are behind. Check, Speed test, Scan source, Edit and Delete are in the card&#39;s ⋮ menu.</li>
+      <li>Add game or folder: pick the folder and CafeOS fills in the name, the folder on the PCs and the right settings for Epic, Steam and Battle.net games (the separate &quot;Epic Games game&quot; button is gone).</li>
+      <li>Send dialog: choose When (when nobody plays, right away, or tonight). The PCs that are behind are ticked, every PC shows &quot;up to date&quot; or &quot;behind&quot;, and a PC without room for the whole folder is marked. PC-to-PC copying is always on.</li>
+      <li>New night update (Deploy files → Library → Night update): at the set time the PCs that are behind are woken with Wake-on-LAN, updated (deployments, and store games some PCs have in an older version, copied PC to PC) and turned off again.</li>
+      <li>Steam games sent from the server now bring Steam&#39;s own record, so Steam sees them as up to date (Steam is closed on the PC while the files are copied). Needs agent 3.18.</li>
+      <li>Windows Security: the Library shows how many PCs skip the game folders and how many refused, and each PC in Activity has a shield with its state.</li>
+      <li>Activity tab: each run has one progress bar; its PC rows open with Show PCs.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.24-2311">
+      <h2><a href="#v2026.11.24-2311">2026.11.24-2311</a></h2><time datetime="2026-11-24">24 November 2026</time>
+      <ul>
+      <li>Faster deployments (Settings → General → Deploy files, on by default) now excludes each game folder CafeOS deploys to from Windows Security on the stations for good, not only while copying: copies, the Epic/Steam launcher&#39;s checks and the first game start after an update are no longer slowed down by scans of thousands of new files. Never a whole drive, Windows or a user&#39;s folders. This server still scans its own copy.</li>
+      <li>Turning Faster deployments off makes every station scan those folders again; uninstalling CafeOS removes the exclusions too. PC-to-PC game updates use it as well.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.24-2150">
+      <h2><a href="#v2026.11.24-2150">2026.11.24-2150</a></h2><time datetime="2026-11-24">24 November 2026</time>
+      <ul>
+      <li>Deploy files, new ⚡ PC-to-PC boost (on by default in &quot;Deploy to stations…&quot;): with several PCs only two copy from the server at a time, and each PC that finishes hands the files on to the next ones. The server&#39;s network port is shared by all PCs (about 110 MB/s in total on gigabit), so big runs finish much sooner. Every file is still checked against the server&#39;s list (size and date); anything wrong or slow comes from the server. Needs CafeOS 3.16 on the PCs.</li>
+      <li>Deploy files → Recent runs: the total speed of a run, and where each PC copies from (this server or ⚡ another PC).</li>
+      <li>Faster deployments (Settings → General → Deploy files, on by default): Windows Security does not scan what the CafeOS service writes while a deployment runs. It scans again when the deployment ends, after a restart, and after uninstalling.</li>
+      <li>Files with the same size but another date are compared on the copy workers, so checking one big file no longer holds up the other downloads.</li>
+      <li>📶 Speed test measures with 4 streams at once, like a real deployment.</li>
+      <li>Epic games (Fortnite and others): the PC&#39;s Epic record gets the install selection of the copied files (a stale or empty selection made the launcher download or verify the game again). After the copy the PC checks that every file the launcher expects is there and says how many are missing.</li>
+      <li>Epic games: 🔍 Scan source shows the game&#39;s version and whether the copy on the server is complete. Fix Epic records now always runs with a deployment, a folder with two Epic manifests uses the one that matches the files, and extra parts only a PC has (e.g. language packs) are kept with Mirror.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.24-2108">
+      <h2><a href="#v2026.11.24-2108">2026.11.24-2108</a></h2><time datetime="2026-11-24">24 November 2026</time>
+      <ul>
+      <li>Deploy: a run paused from the panel no longer holds the PC - other deployments go first and CafeOS updates still install (agent 3.15)</li>
+      <li>Deploy → 📶 Speed test: on an almost full drive the disk is shown as &quot;not tested&quot; instead of 0 MB/s</li>
+      <li>CafeOS Uninstaller: on a server-only PC the server removal can&#39;t be unticked (it showed &quot;removed&quot; with nothing removed)</li>
+      <li>Operator panel: two unused leftover actions removed</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.24-2055">
+      <h2><a href="#v2026.11.24-2055">2026.11.24-2055</a></h2><time datetime="2026-11-24">24 November 2026</time>
+      <ul>
+      <li>Faster deployments (agent 3.14): big game files now download 4 at a time on SSDs (one at a time on hard disks), like robocopy /MT; disk space is reserved for files downloading together, so they never fill the disk halfway</li>
+      <li>Faster deployments (server): each file goes out with several blocks in flight instead of one at a time - one block at a time left the line idle and capped a PC at about 10 MB/s on gigabit; the 📶 Speed test uses the same way</li>
+      <li>Library: Battle.net games inside a game folder that Windows doesn&#39;t list (for example copied by a deployment) now show with their real names and start through Battle.net; a folder with store games inside is always opened (Battle.net&#39;s launcher next to Call of Duty no longer turns the whole folder into one app)</li>
+      <li>Discord (and other apps started through Update.exe --processStart): tapping the tile while it hides in the tray brings it back instead of doing nothing</li>
+      <li>Removing CafeOS from a station also takes the PC-to-PC firewall rule, the OneDrive / location / default-browser settings CafeOS turned off, ProgramData\CafeOS (the free-trial marker stays) and leftover logs; files still in use are deleted at the next restart. The server&#39;s unattended uninstall now really removes</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.24-1557">
+      <h2><a href="#v2026.11.24-1557">2026.11.24-1557</a></h2><time datetime="2026-11-24">24 November 2026</time>
+      <ul>
+      <li>Installed programs can run their own updaters again: an updater that unpacks itself into Temp (e.g. Riot Vanguard&#39;s) was stopped as &quot;started from Temp&quot; on some PCs, because Windows gave it the short form of the Temp path (C:\Users\MATRIX~1\...) (agent 3.13).</li>
+      <li>Exit CafeOS (Ctrl+Alt+Shift+A on a station) now gives staff plain Windows: the client closes, the desktop with File Explorer, right-click, Task Manager and Ctrl+Alt+Del works, without the Maintenance bar. Before, CafeOS removed the desktop again a second later and the player restrictions stayed. Ending Maintenance (in the panel or with Ctrl+Alt+Shift+A) or a restart brings CafeOS back.</li>
+      <li>Deploy → Recent runs: ↻ Restart stops a running deployment and starts it again on the same PCs with a fresh file list (files already there are skipped).</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.24-1547">
+      <h2><a href="#v2026.11.24-1547">2026.11.24-1547</a></h2><time datetime="2026-11-24">24 November 2026</time>
+      <ul>
+      <li>Epic Games / Fortnite deployments work on PCs whose Epic launcher already has Fortnite: Fortnite&#39;s files call the game &quot;FortniteReleaseBuilds&quot; while the launcher calls it &quot;Fortnite&quot;, and up to now every deployment was refused (&quot;no manifest of Fortnite&quot;, &quot;belongs to a different Epic game&quot;). The PC&#39;s old Fortnite files and a lost launcher record are handled too (agent 3.12).</li>
+      <li>Deploy → Recent runs, quick fixes on a PC that failed: ↻ Try again (that PC only; files already there are skipped) and, for Epic games, 🛠 Fix Epic records (this PC&#39;s records that block the game are set aside as .cafeos-old, a broken Epic installation list is rebuilt).</li>
+      <li>Every deployment shows what it sends to each PC: how many files differ and how much data, with 📄 List (the biggest files first). Remaining and the time left count only those files.</li>
+      <li>🔎 What would be sent…: each PC compares its folder with the source and lists what a deployment would send. Nothing is copied, deleted or closed, also while someone plays.</li>
+      <li>📶 Speed test…: each PC measures the network from the server, its disk and its checksum speed, and says what limits deployments to it.</li>
+      <li>Deploy runs: remaining files and data under each PC&#39;s progress, and about how long it still takes at the current speed.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.24-1507">
+      <h2><a href="#v2026.11.24-1507">2026.11.24-1507</a></h2><time datetime="2026-11-24">24 November 2026</time>
+      <ul>
+      <li>Fixed: after Maintenance the station&#39;s client kept closing and reopening every 15 seconds (two copies of CafeOS kept replacing each other). Agent 3.11.</li>
+      <li>Fixed: the CafeOS service on a station now really restarts CafeOS when it is closed (it failed on some PCs with &quot;Illegal characters in path&quot;).</li>
+      <li>Maintenance is now a full desktop for staff: right-click, Run, Win keys, Task Manager and Ctrl+Alt+Del work (Ctrl+Alt+Del is sent by the CafeOS service, only in Maintenance).</li>
+      <li>Deploy files: running deployments can be paused, resumed and cancelled (Recent runs). Stations stop after the file they are copying; a cancelled run deletes nothing, also with Mirror.</li>
+      <li>Deploy files: &quot;On a station...&quot; button to browse the folders of a station for the target folder.</li>
+      <li>Stations: the panel warns when a station&#39;s network link is slower than 1 Gbps (a 100 Mbps cable or router port limits deployments to about 11 MB/s).</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.24-1245">
+      <h2><a href="#v2026.11.24-1245">2026.11.24-1245</a></h2><time datetime="2026-11-24">24 November 2026</time>
+      <ul>
+      <li>Station setup: new tick box &quot;Let Windows Security trust CafeOS&quot; (on by default). Windows Security (Defender) could take a CafeOS update for a virus (Trojan:Win32/Wacatac!ml, a false alarm) and remove CafeOS, leaving the PC on a bare desktop without CafeOS. Ticked, only CafeOS&#39;s program file and its update copies are excluded from scanning; removing CafeOS takes that back.</li>
+      <li>Stations set up without it show a warning in the panel (station setup checks): set the PC up again with the box ticked.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.24-1227">
+      <h2><a href="#v2026.11.24-1227">2026.11.24-1227</a></h2><time datetime="2026-11-24">24 November 2026</time>
+      <ul>
+      <li>Stations: the client window no longer jumps up and down during a session. On screens with Windows scaling (125 %, 150 %) it also fills the whole screen again before sign-in and sits exactly above the CafeOS taskbar in a session.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.24-1211">
+      <h2><a href="#v2026.11.24-1211">2026.11.24-1211</a></h2><time datetime="2026-11-24">24 November 2026</time>
+      <ul>
+      <li>Station setup: when Install cannot start (for example the administrator account needs its password typed), the reason now also shows in the progress box next to the Install button, not only in the small line under the server box.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.24-1203">
+      <h2><a href="#v2026.11.24-1203">2026.11.24-1203</a></h2><time datetime="2026-11-24">24 November 2026</time>
+      <ul>
+      <li>Station setup: &quot;Use this administrator account for players too&quot; now also works when that Windows account has no password. The setup and the panel (station setup checks) warn that players could then get administrator rights by pressing OK in the Windows prompt; give the account a password and run the setup again to close that.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.24-1010">
+      <h2><a href="#v2026.11.24-1010">2026.11.24-1010</a></h2><time datetime="2026-11-24">24 November 2026</time>
+      <ul>
+      <li>The licence&#39;s PC count now caps how many PCs a cafe can add (the Test station doesn&#39;t count). PCs a cafe already has keep working; for more PCs, ask your CafeOS support for a bigger licence.</li>
+      <li>Settings → Subscription shows how many PCs are added.</li>
+      <li>New prepaid codes have 16 characters (CAFE-XXXX-XXXX-XXXX-XXXX). Codes with 12 characters still work.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.23-2045">
+      <h2><a href="#v2026.11.23-2045">2026.11.23-2045</a></h2><time datetime="2026-11-23">23 November 2026</time>
+      <ul>
+      <li>The CafeOS logo animation now plays a short cyber sound when the station screen starts and when the panel opens. It stays silent on a station during a session. Change it or turn it off in Settings → Sounds → Logo animation.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.23-1548">
+      <h2><a href="#v2026.11.23-1548">2026.11.23-1548</a></h2><time datetime="2026-11-23">23 November 2026</time>
+      <ul>
+      <li>Security (agent 3.06): a station moves to a new server address only when that server proves the station key for its own address - a fake server can no longer pass on the real server&#39;s answer.</li>
+      <li>Security: a station that registers itself may only use letters, numbers, dots and dashes in its name, and the panel shows station names safely.</li>
+      <li>New cafes accept only each station&#39;s own key (the station setup gets it by itself); the Test station uses its own key too.</li>
+      <li>Time offers can&#39;t be sold outside their days and hours from the Point of Sale cart or a table any more (as with Sell time offer).</li>
+      <li>Shift report: a refund to a member&#39;s balance no longer counts as a payout.</li>
+      <li>Activity log: moving a member to another group (another price) is logged.</li>
+      <li>Old guest accounts are removed once their sessions and invoices are archived, so the database stays smaller.</li>
+      <li>Restoring a backup runs the same repairs and upgrades as a server start.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.23-1310">
+      <h2><a href="#v2026.11.23-1310">2026.11.23-1310</a></h2><time datetime="2026-11-23">23 November 2026</time>
+      <ul>
+      <li>Catalog → Reorder list: new &quot;Stock under&quot; box. Type a number and press Enter: every product with less stock than that is on the list, plus every product that won&#39;t last the chosen weeks. A slow seller with plenty in stock stays off the list. Empty = the low-stock level from Settings → General.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.23-1303">
+      <h2><a href="#v2026.11.23-1303">2026.11.23-1303</a></h2><time datetime="2026-11-23">23 November 2026</time>
+      <ul>
+      <li>Catalog → Reorder list: what to buy for the next 1, 2 or 4 weeks, worked out from the last 4 weeks (sold, on tables, rewards and wastage; combined drinks count as their parts). It keeps the low-stock level on top. Print it for your supplier.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.23-1242">
+      <h2><a href="#v2026.11.23-1242">2026.11.23-1242</a></h2><time datetime="2026-11-23">23 November 2026</time>
+      <ul>
+      <li>Products: new &quot;Can be oversold&quot; tick box (Catalog, edit a product). Ticked, the product keeps selling below 0, as before. Unticked, it is sold out at 0: the stations show it as Sold out, and the counter, tables and rewards can&#39;t sell more than is left.</li>
+      <li>Every product you already have stays &quot;Can be oversold&quot;, so nothing changes until you untick it.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.22-2009">
+      <h2><a href="#v2026.11.22-2009">2026.11.22-2009</a></h2><time datetime="2026-11-22">22 November 2026</time>
+      <ul>
+      <li>Test station: menus that players don&#39;t see (Food &amp; Drinks, Buy time, Quests, Chat) stay visible there, dimmed with a no-entry mark, and each page says why players don&#39;t see it.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.22-1955">
+      <h2><a href="#v2026.11.22-1955">2026.11.22-1955</a></h2><time datetime="2026-11-22">22 November 2026</time>
+      <ul>
+      <li>The panel&#39;s Test station now also shows the speaker and microphone volume in My account (pretend values), with a note that mouse, volume and refresh rate change nothing on the Test station - on a real station they change that PC.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.22-1800">
+      <h2><a href="#v2026.11.22-1800">2026.11.22-1800</a></h2><time datetime="2026-11-22">22 November 2026</time>
+      <ul>
+      <li>My account on the station: the screen refresh rates are now a dropdown menu instead of a row of buttons.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.22-1757">
+      <h2><a href="#v2026.11.22-1757">2026.11.22-1757</a></h2><time datetime="2026-11-22">22 November 2026</time>
+      <ul>
+      <li>The panel&#39;s Test station now shows the screen refresh rate in My account (a pretend screen: picking a rate there changes nothing), so the setting can be tried without a real PC.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.22-1749">
+      <h2><a href="#v2026.11.22-1749">2026.11.22-1749</a></h2><time datetime="2026-11-22">22 November 2026</time>
+      <ul>
+      <li>My account on the station: the screen refresh rate now always shows. A screen with only one rate shows it with a note instead of hiding the option.</li>
+      <li>Refresh rates are now read correctly on screens with Windows scaling (125 % / 150 %).</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.22-1620">
+      <h2><a href="#v2026.11.22-1620">2026.11.22-1620</a></h2><time datetime="2026-11-22">22 November 2026</time>
+      <ul>
+      <li>Program blocking is back to how it was before 3.01: programs in the player&#39;s own folders (AppData, Music, Public ...) run again, signed or not. The blocked folders (Downloads, Desktop, Documents, Temp, USB) are unchanged.</li>
+      <li>Logout no longer closes driver and peripheral helpers (NVIDIA, Razer, Logitech ...) that run from the player&#39;s folders.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.22-1557">
+      <h2><a href="#v2026.11.22-1557">2026.11.22-1557</a></h2><time datetime="2026-11-22">22 November 2026</time>
+      <ul>
+      <li>Screen refresh rate (My account on the station): a rate the player keeps now stays on that PC - for the next players and after a restart - until someone picks another one. It is no longer put back at logout.</li>
+      <li>A new rate still goes back by itself after 15 seconds unless the player presses Keep.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.22-1545">
+      <h2><a href="#v2026.11.22-1545">2026.11.22-1545</a></h2><time datetime="2026-11-22">22 November 2026</time>
+      <ul>
+      <li>New: Quests (Catalog → Quests) - goals such as &quot;play 120 minutes this week&quot;, &quot;come in on 3 days this month&quot; or &quot;spend 5 on food &amp; drinks today&quot;; members see their progress in the new Quests menu on the station and claim the points there</li>
+      <li>New: players can pick the screen&#39;s refresh rate in My account (only rates the screen offers); it goes back by itself after 15 seconds unless they press Keep, and the PC&#39;s own setting returns at logout</li>
+      <li>Settings → Maintenance → Backups: choose the time of the daily backup (for example after closing, so it holds the whole day)</li>
+      <li>Deploy files: &quot;Clear list&quot; empties the list of recent runs (copies running right now stay)</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.22-1518">
+      <h2><a href="#v2026.11.22-1518">2026.11.22-1518</a></h2><time datetime="2026-11-22">22 November 2026</time>
+      <ul>
+      <li>Mirror deployments no longer delete a station&#39;s files when the source folder is missing or empty (for example an unplugged USB disk)</li>
+      <li>Graphics driver installers only run when they are signed by NVIDIA or AMD</li>
+      <li>Player restrictions: programs in the player&#39;s own folders (AppData, Music, Public …) only run when they are signed; the &quot;Always allowed&quot; list and the game catalog still win</li>
+      <li>At logout, a player&#39;s own program named like a driver helper (for example nvidia.exe in AppData) is closed too</li>
+      <li>A single-file deployment shares only that file, not the rest of its folder</li>
+      <li>The panel shows a warning to every operator when the server cannot save its data (for example a full disk)</li>
+      <li>Monthly archive files are now safe from power cuts; a damaged one is read from its backup copy</li>
+      <li>Free play (a 100 % group or a price of 0) no longer uses up bought time or ends the session</li>
+      <li>Rockstar&#39;s sign-in clean-up no longer waits for other programs called Launcher.exe</li>
+      <li>The server no longer reveals whether folders outside its web folder exist</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.22-1158">
+      <h2><a href="#v2026.11.22-1158">2026.11.22-1158</a></h2><time datetime="2026-11-22">22 November 2026</time>
+      <ul>
+      <li>Agent 3.00: browsers no longer keep the previous player&#39;s sign-ins</li>
+      <li>Chrome, Brave and Edge (with Private browsing on): after each session, when Maintenance ends and when CafeOS starts on a free PC, a closed browser loses its cookies, site data, saved passwords and form data in every profile. Bookmarks and history stay. Their own &quot;clear on exit&quot; only ran when the player closed every window; at the end of a session CafeOS ends the browsers instead, so the next player could still be signed in to the previous player&#39;s accounts.</li>
+      <li>The Edge browser now closes at the end of a session like other programs (CafeOS&#39;s own client window stays). Before, an Edge window left open stayed open, still signed in, for the next player.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.22-1135">
+      <h2><a href="#v2026.11.22-1135">2026.11.22-1135</a></h2><time datetime="2026-11-22">22 November 2026</time>
+      <ul>
+      <li>Panel: unused styles of the old Tables screen removed (no visible change)</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.22-1126">
+      <h2><a href="#v2026.11.22-1126">2026.11.22-1126</a></h2><time datetime="2026-11-22">22 November 2026</time>
+      <ul>
+      <li>Agent 2.99: more launchers are signed out after every session - Battle.net (remembered names stay), GOG Galaxy (user name stays), Discord, FACEIT, Roblox, Jagex launcher, Rockstar Games Launcher, Minecraft Launcher, Delta Force and Arena Breakout: Infinite</li>
+      <li>Private browsing now also covers Brave and Firefox (forget sign-ins, cookies, site data and form data when they close; bookmarks and history stay) and Opera / Opera GX (cleaned after the session)</li>
+      <li>Brave and Firefox never offer to save passwords or fill forms; Brave follows Chrome&#39;s download switch</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.22-1106">
+      <h2><a href="#v2026.11.22-1106">2026.11.22-1106</a></h2><time datetime="2026-11-22">22 November 2026</time>
+      <ul>
+      <li>Players can&#39;t use File Explorer: a folder window that opens during play (for example Steam&#39;s &quot;Browse local files&quot; or a browser&#39;s &quot;Show in folder&quot;) closes at once. Staff keep File Explorer in Maintenance</li>
+      <li>Private browsing now keeps bookmarks, pinned tabs and history in Chrome and Edge. Sign-ins, cookies, site data, saved passwords and form data are still gone when the browser closes, and nobody can sign in to the browser itself</li>
+      <li>After every session (and when Maintenance ends) launchers forget who was signed in: Steam keeps the account names but asks for the password again; Epic Games, Riot Client and Ubisoft Connect ask to sign in again. Installed games and settings are not touched</li>
+      <li>Battle.net and the EA app keep their own sign-in for now</li>
+      <li>Agent 2.98</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.22-1032">
+      <h2><a href="#v2026.11.22-1032">2026.11.22-1032</a></h2><time datetime="2026-11-22">22 November 2026</time>
+      <ul>
+      <li>Security (agent 2.97): a gaming PC that looks for a moved server only switches to one that proves it knows the PC&#39;s own key - a fake &quot;server&quot; on the cafe network can no longer take over the PCs or collect their keys.</li>
+      <li>Security: the CafeOS service on the gaming PCs only trusts an HTTPS certificate that can vouch for nothing but the CafeOS server (no websites, can&#39;t sign other certificates). The server makes such a certificate once by itself; counter PCs or phones that trusted the old one by hand download cafeos-server.cer again.</li>
+      <li>Security: adding PCs gives a station key only to the PC that asked for it. A PC that copies an online station&#39;s network address now waits for approval on the Stations page.</li>
+      <li>Security: the panel sign-in no longer tells which staff accounts still use the first password 123; wrong tries count toward the lockout as usual.</li>
+      <li>Fix: a money reward&#39;s receipt shows the real balance before (10.00 → 15.00 instead of 15.00 → 15.00).</li>
+      <li>Update the server and the gaming PCs together (Stations → Update now): 2.97 PCs follow a moved server only when it runs this version.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.19-1128">
+      <h2><a href="#v2026.11.19-1128">2026.11.19-1128</a></h2><time datetime="2026-11-19">19 November 2026</time>
+      <ul>
+      <li>Players in an administrator account (&quot;one account&quot; setup) keep all the usual restrictions: the CafeOS service puts the Windows administrator prompt back within a minute if someone turns it down</li>
+      <li>Stations page shows a warning when players could get administrator rights (UAC off, the built-in Administrator account, or no password asked)</li>
+      <li>Games and programs started from the library no longer show an administrator password box for players in an administrator account - they run with the player&#39;s normal rights, as on a separate players&#39; account</li>
+      <li>When the service restarts CafeOS on a station, it always starts it with standard rights, never full administrator rights</li>
+      <li>Agent 2.96</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.19-1117">
+      <h2><a href="#v2026.11.19-1117">2026.11.19-1117</a></h2><time datetime="2026-11-19">19 November 2026</time>
+      <ul>
+      <li>Removing CafeOS now also deletes the players&#39; Windows account and its profile that the station setup created (also when the server PC&#39;s uninstaller removes the station part)</li>
+      <li>Removing CafeOS from the players&#39; own Maintenance desktop no longer stops halfway: the players&#39; account and its files are deleted at the next restart</li>
+      <li>Station setup can use the PC&#39;s own administrator account for players too, so no second Windows account is made. Windows then asks for that account&#39;s password before anything gets administrator rights, and the automatic sign-in password is kept in Windows&#39; protected store. A separate players&#39; account stays the default and is safer.</li>
+      <li>Removing CafeOS never deletes an administrator account: it gets its normal Windows desktop and the previous administrator prompt back</li>
+      <li>Agent 2.95</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.17-1633">
+      <h2><a href="#v2026.11.17-1633">2026.11.17-1633</a></h2><time datetime="2026-11-17">17 November 2026</time>
+      <ul>
+      <li>Gaming PCs lock the screen after 1 minute without the server during a session (pulling the network cable no longer gives free play); it unlocks by itself when the connection is back and the activity log shows it</li>
+      <li>Reports with an unusual date range no longer show &quot;Invalid request&quot;</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.17-1610">
+      <h2><a href="#v2026.11.17-1610">2026.11.17-1610</a></h2><time datetime="2026-11-17">17 November 2026</time>
+      <ul>
+      <li>Money from vouchers and rewards can be played or spent at the cafe, but never paid out as cash (the pay-out window shows how much can be paid out)</li>
+      <li>Bought time offers can&#39;t be turned back into cash; a time offer or voucher sold by mistake can still be voided</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.17-1604">
+      <h2><a href="#v2026.11.17-1604">2026.11.17-1604</a></h2><time datetime="2026-11-17">17 November 2026</time>
+      <ul>
+      <li>Money boxes work like a till: 12,50 and 12.50 both mean 12.50, no minus or letters can be typed (before, &quot;2,50&quot; could be saved as 0)</li>
+      <li>End of shift: the counted cash can&#39;t be negative or empty; the shift report now shows voided invoices</li>
+      <li>Void now gives the money back, takes time and points back and puts products back in stock (also table and open-bill sales); sold vouchers stop working</li>
+      <li>Void can&#39;t be used on money the customer already spent, time already played or a voucher already used</li>
+      <li>New permission &quot;Void invoices&quot; in Settings - Operators (off until ticked; operators void only their own shift)</li>
+      <li>For new operators, paying out a balance, stock corrections, maintenance and remote control are off until ticked (existing operators keep them)</li>
+      <li>Reports: money vouchers and redeemed vouchers are no longer counted twice in the daily totals</li>
+      <li>A guest on a PC in maintenance is no longer charged; no top-ups on a switched-off account</li>
+      <li>Prices are kept in whole cents and minutes in whole minutes; very large numbers are refused</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.16-1618">
+      <h2><a href="#v2026.11.16-1618">2026.11.16-1618</a></h2><time datetime="2026-11-16">16 November 2026</time>
+      <ul>
+      <li>Game scan understands folders that hold several games (&quot;Blizzard Games&quot;, &quot;D:\Games&quot;, a &quot;Battle.net install&quot; folder): each game inside is found on its own instead of the whole folder becoming one app</li>
+      <li>A whole drive (C:\ or D:\) can be a game folder: Windows, Program Files, Users, Downloads, Documents and other system or personal folders are skipped, and a folder straight on a drive needs real game files to count</li>
+      <li>Games get their full names: a built-in list of ~300 well-known PC games (&quot;Call of duty 2 repack&quot; → Call of Duty 2), classic games by their program (war3.exe → Warcraft III: The Frozen Throne, hl.exe with cstrike → Counter-Strike 1.6), else the name inside the program; version numbers stay (World of Warcraft 3.3.5a, Warcraft III 1.26a)</li>
+      <li>Games already in the catalog under their old folder name are renamed to the full name; names changed by hand stay</li>
+      <li>Chromium/Electron programs (their .pak files) are no longer mistaken for games</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.16-1602">
+      <h2><a href="#v2026.11.16-1602">2026.11.16-1602</a></h2><time datetime="2026-11-16">16 November 2026</time>
+      <ul>
+      <li>Programs on a different path per PC: when a game or program is not where the catalog says (another drive or folder), the PC looks for it and starts it from where it is - read-only, nothing is moved or deleted; only the same program file in a folder of the same name counts</li>
+      <li>Catalog → Apps &amp; Games → 🔧 Fix broken paths: every PC that is on looks for missing programs now and shows per program which PCs have it at the catalog path, somewhere else, or not at all; &quot;Use this path for all&quot; when every PC has it in the same other place</li>
+      <li>New setting in Catalog → Apps &amp; Games: hide Steam games on the stations (players start them from Steam); Counter-Strike 2 and Dota 2 always stay</li>
+      <li>More detailed station logs: every launch records the path used and where it came from, the program&#39;s version, size and date, the folder it starts in, and a plain-words reason when Windows refuses to start it (no admin rights, blocked by policy or Smart App Control, Defender, broken file …)</li>
+      <li>Stations → 📄 Log now also shows every warning and error of the last 7 days (no longer pushed out on a busy day) and the station setup log</li>
+      <li>The game scan says why a Steam library, Battle.net, Ubisoft, GOG or Riot game could not be read instead of skipping it silently</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.16-1533">
+      <h2><a href="#v2026.11.16-1533">2026.11.16-1533</a></h2><time datetime="2026-11-16">16 November 2026</time>
+      <ul>
+      <li>A brand-new member signing in with the first password is now checked like everyone else: no sign-in on a locked or maintenance PC, on a PC reserved for someone else, or without balance/time</li>
+      <li>A reservation that started by itself can now be unlocked with the member&#39;s first password too (before, only staff could open it)</li>
+      <li>Voiding a time or offer sale also takes back the loyalty points it gave; free and voucher time no longer earns points</li>
+      <li>Panel stays fast with many PCs: refreshes no longer resend the whole member list every second while members play (about 5x less data, refresh 124 ms → 25 ms with 57 busy PCs)</li>
+      <li>The server no longer grows in memory over weeks: old sign-in counters, unused first-password steps and panel sign-ins unused for 30 days are cleared every 10 minutes; only the 6 latest archived months stay in memory</li>
+      <li>Closed table bills move to the monthly archive like orders and sessions</li>
+      <li>More Croatian: activity-log lines for shifts, master password, category order and deployment games</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.16-1441">
+      <h2><a href="#v2026.11.16-1441">2026.11.16-1441</a></h2><time datetime="2026-11-16">16 November 2026</time>
+      <ul>
+      <li>Fixed: one huge number typed in Add time, a deposit or a price (e.g. 1e308) could leave the whole panel empty for everyone. Such numbers are now refused, damaged member values are repaired when the server starts, and the panel can always load.</li>
+      <li>Fixed: a time offer with a price below 0 gave money to the customer when bought from the balance. Time offers, VIP groups, rewards, price rules and settings (tax, reservation minutes) now only accept sensible values.</li>
+      <li>Payments only accept Cash, Card or Balance (Free for administrators); deposits and withdrawals Cash or Card.</li>
+      <li>Very long names (over 100 letters, usernames over 40) and huge quantities (over 10,000 per line) are refused with a clear message instead of being saved.</li>
+      <li>Adding or changing stations (name, IP, MAC) is for administrators only, with the same checks as Rename.</li>
+      <li>A correct sign-in now clears the wrong-password count of that PC, so typos by different customers no longer lock a busy station.</li>
+      <li>Clean-up: removed old unused code (the old in-page &quot;Running&quot; bar - stations no longer send their open windows every 1.5 s), shared code for the service setup and printouts, and consistent Croatian words (računalo).</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.16-0038">
+      <h2><a href="#v2026.11.16-0038">2026.11.16-0038</a></h2><time datetime="2026-11-16">16 November 2026</time>
+      <ul>
+      <li>Reserved PCs: while a reservation holds a PC, the station shows &quot;Reserved for &lt;member&gt;&quot; and the booked member signs in with only their password (&quot;Not you?&quot; opens the normal sign-in).</li>
+      <li>Prices, deposits and other amounts now refuse &quot;NaN&quot;, &quot;Infinity&quot; and too-large numbers instead of saving broken values.</li>
+      <li>Voiding an invoice whose table order was already cancelled is refused, so the money is never given back twice.</li>
+      <li>Billing ignores big clock jumps (time change, sleep) instead of charging minutes that never happened.</li>
+      <li>Agent 2.90: player policies are tried again on the next round when the player account is still signing in, instead of being skipped.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.16-0021">
+      <h2><a href="#v2026.11.16-0021">2026.11.16-0021</a></h2><time datetime="2026-11-16">16 November 2026</time>
+      <ul>
+      <li>Much smoother with months of data: the automatic save no longer freezes stations and the panel for about a second (now under 0.1 s with 20,000 sessions and sales)</li>
+      <li>Epic games (Fortnite): a deployment to a PC whose launcher has no record of the game now works out which app is the game by itself</li>
+      <li>Deploy files: if an Epic deployment still can&#39;t tell, press &quot;Use ... as the game&quot; next to the PC - CafeOS remembers it and copies again</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.15-1415">
+      <h2><a href="#v2026.11.15-1415">2026.11.15-1415</a></h2><time datetime="2026-11-15">15 November 2026</time>
+      <ul>
+      <li>Less waiting for stations and the panel: a running session&#39;s clock and the PCs&#39; health reports are saved once a minute (sales, sign-ins and every other change still within 10 seconds)</li>
+      <li>The panel loads much faster over a slow connection (phone, Tailscale): its answers are compressed, the first load drops from about 670 KB to 40 KB</li>
+      <li>Changing a password, a player&#39;s first password, the PIN lock and the master password no longer make the whole cafe wait</li>
+      <li>Stations page: ⚠ now shows only real problems - a PC that is simply off has none</li>
+      <li>New ⚠ warnings per PC: Smart App Control on (blocks updates), Secure Boot off (Valorant, Call of Duty), monitor below its fastest refresh rate, monitor plugged into the motherboard instead of the graphics card, two PCs with the same Windows name</li>
+      <li>Shift &amp; Cash glows only while no shift is open; with a shift open it shows a small &quot;Opened&quot; badge</li>
+      <li>Products without a name are no longer shown on the Point of Sale or the stations; the Catalog marks them &quot;no name - edit or delete&quot;</li>
+      <li>Free PCs check with the server every 2 seconds instead of every second</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.15-1352">
+      <h2><a href="#v2026.11.15-1352">2026.11.15-1352</a></h2><time datetime="2026-11-15">15 November 2026</time>
+      <ul>
+      <li>Panel refresh up to 6x faster on cafes with many members and months of sessions (335 ms → 53 ms of server time), so stations and panels wait less</li>
+      <li>Signing in to the panel no longer freezes the whole cafe for a moment (also wrong passwords from anyone on the network)</li>
+      <li>Power-cut safety: the database is forced onto the disk and the previous copy kept; a damaged database starts from that copy or the newest backup instead of stopping the server, with a warning in the panel</li>
+      <li>The automatic save no longer holds up stations and panels while it writes the file</li>
+      <li>Panel refresh no longer fails now and then during deployments (&quot;Collection was modified&quot;)</li>
+      <li>The program guard allows games and launchers at each PC&#39;s own install path</li>
+      <li>Products need a name and a price of 0 or more (no more nameless 0.00 tiles on the Point of Sale)</li>
+      <li>Station logs: one line for the Steam LAN setting instead of one per Steam account, so logs keep days of history again</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.15-1326">
+      <h2><a href="#v2026.11.15-1326">2026.11.15-1326</a></h2><time datetime="2026-11-15">15 November 2026</time>
+      <ul>
+      <li>Epic Games deployments: Fortnite&#39;s game manifest is picked by name, never one of its parts (Battle Royale, OG, LEGO, Save the World...) - up to 2.85 a part&#39;s manifest could replace the game&#39;s records and the station&#39;s own manifests were deleted, so the Epic launcher could not launch or update Fortnite</li>
+      <li>Epic deployments never delete the manifests of a game&#39;s parts, and refuse (with a clear message) instead of guessing when a folder holds several Epic apps</li>
+      <li>Launching: each PC starts a launcher or game from the path its OWN scan found (Epic, Battle.net, Chrome, Brave... in another folder on some PCs no longer give &quot;file not found&quot;)</li>
+      <li>Monitors that CafeOS 2.76-2.85 lowered to 60 Hz (&quot;the monitor&#39;s preferred rate&quot;) are put back to the rate they had before (e.g. 240 Hz), once per station</li>
+      <li>Updates: the new agent must start before it replaces the working one - Windows Smart App Control / App Control can no longer leave a blocked CafeOS (stopped service, black screen at sign-in); blocked updates are retried every 3 hours, not every 10 minutes</li>
+      <li>Smart App Control ON is shown in the station&#39;s service status and logged, with how to turn it off</li>
+      <li>Player restrictions (no right-click, Run box, Win keys, Task Manager, notification pop-ups) are now written by the CafeOS service - the player account itself is not allowed to write them, so they never applied</li>
+      <li>Station IP change from the panel: switched back by itself when the server refuses the PC on the new address (403), instead of keeping a PC that can&#39;t connect any more</li>
+      <li>Station logs show the server&#39;s reason for a refused request instead of only &quot;(403) Forbidden&quot;</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.15-1034">
+      <h2><a href="#v2026.11.15-1034">2026.11.15-1034</a></h2><time datetime="2026-11-15">15 November 2026</time>
+      <ul>
+      <li>Operator panel and CafeOS Manager: scrolling is smooth with big member lists (e.g. after a Gizmo import). The page is no longer rebuilt every 1.5 s when nothing on it changed, never while you scroll, and every list keeps its scroll position</li>
+      <li>Users page shows 200 members at a time with a &quot;Show more&quot; button; search still finds anyone at once (a 1,500-member cafe draws about 10x faster)</li>
+      <li>Panel cards no longer blur the background picture (it slowed scrolling on PCs without a strong graphics card)</li>
+      <li>Stations: the client screen follows the monitor&#39;s size. A PC started or woken while its monitor was off (or after a game changed the resolution) no longer shows part of the screen black</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.14-1054">
+      <h2><a href="#v2026.11.14-1054">2026.11.14-1054</a></h2><time datetime="2026-11-14">14 November 2026</time>
+      <ul>
+      <li>Deployments: a file is only accepted when its size matches the server&#39;s file list (a cut-off download no longer counts as done)</li>
+      <li>Epic Games (Fortnite ...): only old .pak/.ucas/.utoc/.sig files in the game&#39;s Content\Paks folders are removed; stricter checks of the copied Epic records; the Epic launcher must stay closed while records are written</li>
+      <li>After a service restart, a waiting deployment starts only once the PC is known to be free (it could close a player&#39;s game before)</li>
+      <li>Game prerequisites that failed are tried again later (successful ones are not repeated)</li>
+      <li>Station sign-in no longer holds up the server: the password check runs outside the server&#39;s lock, several sign-ins at once wait their turn</li>
+      <li>Less load during play: game scans wait until the PC is free, the taskbar icon cache is thread-safe, moving windows back on screen no longer waits for a busy game</li>
+      <li>Better launch logging for Warzone/Battle.net diagnosis: what the program guard closed and which program started it</li>
+      <li>Reviewed with an independent second opinion (Codex)</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.14-0014">
+      <h2><a href="#v2026.11.14-0014">2026.11.14-0014</a></h2><time datetime="2026-11-14">14 November 2026</time>
+      <ul>
+      <li>Epic Games deployments (Fortnite ...): files the new version no longer has (old .pak/.ucas/.utoc) are removed from the game folder, so Fortnite&#39;s file check and its anti-cheat no longer find files of the old version</li>
+      <li>The station&#39;s Epic records always follow the copied version (not an older manifest with a later date); old manifests and a half-staged launcher update are cleared, and a pending launcher update for the game is set aside - no long &quot;Verifying&quot; or new download after a deployment</li>
+      <li>The station&#39;s record gets the same optional game parts as the source PC (InstallTags/InstallComponents)</li>
+      <li>Saves and settings in the game folder (Saved, .ini, .cfg, .sav) are kept; a shared target such as C:\Games is never cleaned (a warning in the station log instead)</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.14-0002">
+      <h2><a href="#v2026.11.14-0002">2026.11.14-0002</a></h2><time datetime="2026-11-14">14 November 2026</time>
+      <ul>
+      <li>Stations no longer show &#39;Staff is controlling this PC&#39; while staff use Control from the panel (agent 2.82)</li>
+      <li>The End maintenance bar has a minimise button: it goes into the Windows taskbar, out of the way of full-screen programs, and comes back with a click on its taskbar button</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.13-2352">
+      <h2><a href="#v2026.11.13-2352">2026.11.13-2352</a></h2><time datetime="2026-11-13">13 November 2026</time>
+      <ul>
+      <li>Stations install what their games need ahead of time while nobody plays: DirectX 9 (June 2010), Visual C++, .NET, OpenAL, PhysX and XNA from the games&#39; own redistributable folders, silently and once each. Players can&#39;t do it themselves (Windows asks for an administrator) (agent 2.81)</li>
+      <li>Only genuine installers signed by their maker are used: a renamed program is rejected, also when a game installs during play</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.13-2346">
+      <h2><a href="#v2026.11.13-2346">2026.11.13-2346</a></h2><time datetime="2026-11-13">13 November 2026</time>
+      <ul>
+      <li>Games can install what they need to run during play: DirectX, Visual C++, .NET, PhysX, OpenAL, XNA and anti-cheat setups, if really signed by their maker. Other installers stay blocked (agent 2.80)</li>
+      <li>Launchers (Steam, Battle.net, EA, Epic) can install game prerequisites during play again, not only in Maintenance</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.13-2342">
+      <h2><a href="#v2026.11.13-2342">2026.11.13-2342</a></h2><time datetime="2026-11-13">13 November 2026</time>
+      <ul>
+      <li>Stations no longer read game memory while checking new programs during play: friendlier to anti-cheats like Ricochet (Call of Duty: Warzone failed to start in the client but worked in Maintenance) (agent 2.79)</li>
+      <li>Launcher helpers started by Battle.net&#39;s Agent are recognised again instead of possibly being blocked</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.13-2337">
+      <h2><a href="#v2026.11.13-2337">2026.11.13-2337</a></h2><time datetime="2026-11-13">13 November 2026</time>
+      <ul>
+      <li>Stations → Log: every line is marked INFO / WARN / ERROR and coloured, with error and warning counts, Problems only / Errors only filters and search (agent 2.78)</li>
+      <li>The log now shows each game launch (program, pid) and how it ended (run time, error code), programs that crashed on the PC, and the last errors from Battle.net, Epic, Steam and FACEIT logs</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.13-2330">
+      <h2><a href="#v2026.11.13-2330">2026.11.13-2330</a></h2><time datetime="2026-11-13">13 November 2026</time>
+      <ul>
+      <li>Station links that opened in Edge (e.g. the FACEIT app&#39;s sign-in) now open in Chrome during play (agent 2.77)</li>
+      <li>My account on the stations: Test microphone - see the microphone level, record 5 seconds and hear it back</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.13-2312">
+      <h2><a href="#v2026.11.13-2312">2026.11.13-2312</a></h2><time datetime="2026-11-13">13 November 2026</time>
+      <ul>
+      <li>New member and Reset password are instant again (they took up to a few seconds and held up every station meanwhile)</li>
+      <li>Gizmo member import is much faster</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.13-2302">
+      <h2><a href="#v2026.11.13-2302">2026.11.13-2302</a></h2><time datetime="2026-11-13">13 November 2026</time>
+      <ul>
+      <li>Fix: black screens on FreeSync monitors (games, client, Maintenance). CafeOS no longer changes monitor refresh rates - the station setup and the &quot;highest refresh rate&quot; setting put monitors on their fastest listed mode, which many FreeSync / overclock monitors can&#39;t show.</li>
+      <li>Agent 2.76: once per station, a monitor CafeOS sped up goes back to the rate the monitor itself prefers (what Windows picks by itself). A rate staff choose later in Windows&#39; display settings (Maintenance) stays.</li>
+      <li>Settings → General: &quot;Run each monitor at its highest refresh rate&quot; removed.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.13-1808">
+      <h2><a href="#v2026.11.13-1808">2026.11.13-1808</a></h2><time datetime="2026-11-13">13 November 2026</time>
+      <ul>
+      <li>Clean-up: removed settings and texts that newer versions made unnecessary (update time window, the agent update on/off switch, the old Edge-window Manager print switch, outdated manual station setup steps).</li>
+      <li>Agent 2.75: the old offline staff code is gone - offline Maintenance and power at the PC use the master password (Settings → Stations).</li>
+      <li>The old single &quot;allow downloads&quot; switch is converted into the Chrome and Edge switches automatically.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.13-1716">
+      <h2><a href="#v2026.11.13-1716">2026.11.13-1716</a></h2><time datetime="2026-11-13">13 November 2026</time>
+      <ul>
+      <li>Steam: games and updates now come from PCs on the cafe network first (Steam&#39;s Game File Transfer over Local Network set to Anyone) - on every station and on the server PC, for every Steam account, applied whenever Steam is closed there. Settings → General → Steam (on by default).</li>
+      <li>Steam: no download speed limit on the stations and the server PC (Settings → General → Steam, on by default).</li>
+      <li>Restart all PCs / Turn off all PCs: PCs with a player are left alone (ticked by default); untick it to include them (their sessions end first).</li>
+      <li>Agent 2.74: allows Steam&#39;s local network transfers through Windows Firewall when Steam&#39;s own rule is missing.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.13-1631">
+      <h2><a href="#v2026.11.13-1631">2026.11.13-1631</a></h2><time datetime="2026-11-13">13 November 2026</time>
+      <ul>
+      <li>Stations (agent 2.73): Battle.net and Call of Duty now start in the normal client like in Maintenance - CafeOS gives Windows the &#39;desktop&#39; those launchers start games through</li>
+      <li>Battle.net (and other launchers) closed to the tray open again when started from the library</li>
+      <li>Call of Duty gets its Windows Firewall rules (incoming, only its own programs) when they are missing, e.g. after a copied install</li>
+      <li>Ending Maintenance closes what was started during it (e.g. Battle.net and its games); the player&#39;s own programs stay</li>
+      <li>Restart, shut down and sleep show the CafeOS screen with the PC&#39;s name from the server</li>
+      <li>Users with infinite time no longer see Buy time, and the server refuses any time purchase for them</li>
+      <li>With &#39;Block Ctrl+Alt+Del&#39; on, the Delete keys work again (Delete and Shift+Delete in Maintenance; players get Delete but not Shift+Delete) - after each PC&#39;s next restart</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.12-1916">
+      <h2><a href="#v2026.11.12-1916">2026.11.12-1916</a></h2><time datetime="2026-11-12">12 November 2026</time>
+      <ul>
+      <li>PC-to-PC game updates: one PC can now send the game to several PCs at the same time - choose 1 to 4 when you start (default 2, your last choice is remembered)</li>
+      <li>PC-to-PC: waiting PCs say why, and the running update shows how many copies go at once from each PC</li>
+      <li>PC-to-PC: Epic Games records are written with a few retries, so a briefly locked file no longer fails a copy</li>
+      <li>Stations (agent 2.72): the End maintenance bar is now at the top centre of the screen (you can still drag it)</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.12-1824">
+      <h2><a href="#v2026.11.12-1824">2026.11.12-1824</a></h2><time datetime="2026-11-12">12 November 2026</time>
+      <ul>
+      <li>Stations (agent 2.71): fixed the blinking taskbar and &quot;Activate Windows&quot; note - CafeOS now closes Windows Explorer the clean way, so Windows no longer keeps starting it again</li>
+      <li>If Windows Explorer still keeps coming back on a PC, the station&#39;s Log and the activity list say which program starts it</li>
+      <li>The CafeOS bar no longer hides itself when the Windows desktop is in front</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.12-1544">
+      <h2><a href="#v2026.11.12-1544">2026.11.12-1544</a></h2><time datetime="2026-11-12">12 November 2026</time>
+      <ul>
+      <li>Catalog → Apps &amp; Games: one-click 🙈 Hide / 👁 Show button on every game and app (administrators)</li>
+      <li>New &quot;On stations&quot; column shows whether each game or app is visible or hidden on the stations</li>
+      <li>Long program paths wrap, so the row buttons always stay on screen</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.12-1538">
+      <h2><a href="#v2026.11.12-1538">2026.11.12-1538</a></h2><time datetime="2026-11-12">12 November 2026</time>
+      <ul>
+      <li>Fix (agent 2.70): an old copy of CafeOS left in another folder on a PC (e.g. PC-14) is closed by the PC&#39;s real CafeOS, at start and every minute. That old copy showed the old staff window with a username, hid CafeOS&#39;s own windows, took commands meant for the PC and sent its old game list, so the library showed programs the PC doesn&#39;t have (Brave)</li>
+      <li>The activity log says where such a copy was found (that folder can be deleted); its autostart entry in the players&#39; account is removed</li>
+      <li>Stations → Log: when the library lists a program by name (e.g. brave.exe), the log says where it was found on that PC</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.12-1527">
+      <h2><a href="#v2026.11.12-1527">2026.11.12-1527</a></h2><time datetime="2026-11-12">12 November 2026</time>
+      <ul>
+      <li>Fix (agent 2.69): the CafeOS service on stations (&quot;file service STOPPED&quot; in the panel) is started again within 5 minutes whenever it stops, by a small Windows scheduled task the service sets up for itself. It also covers PCs where the player&#39;s CafeOS was not allowed to start it, and PCs switched on after a Fast startup shutdown (Windows does not start services again then)</li>
+      <li>The service tells Windows it has started sooner, so a slow start at boot no longer leaves it stopped</li>
+      <li>Stations → Log: shows why the service could not be started and Windows&#39; own records of the service (started, stopped, crashed, start timed out); the activity log also says once when a stopped service could not be started</li>
+      <li>A PC whose service is stopped right now: press Restart for it once (a real restart starts the service; from then on the new check keeps it running)</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.12-1520">
+      <h2><a href="#v2026.11.12-1520">2026.11.12-1520</a></h2><time datetime="2026-11-12">12 November 2026</time>
+      <ul>
+      <li>Agent 2.68: Restart (Ctrl+Alt+Shift+R) and Shut down (Ctrl+Alt+Shift+S) at a PC now ask only for the master password, like the staff window (Ctrl+Alt+Shift+A) - no operator username any more</li>
+      <li>With the server reachable, a player&#39;s running session ends properly first and the activity log shows &quot;restarted / shut down at the PC with the master password&quot;; without the server the PC still restarts / shuts down</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.12-1513">
+      <h2><a href="#v2026.11.12-1513">2026.11.12-1513</a></h2><time datetime="2026-11-12">12 November 2026</time>
+      <ul>
+      <li>Fix (agent 2.67): on some PCs the staff window (Ctrl+Alt+Shift+A) minimised itself at once on a free PC, so Maintenance could not be reached. The cause was a second CafeOS agent running on that PC (left over from a restart); each one hid the other&#39;s windows. Now only one agent runs per PC: a newly started agent closes any older one</li>
+      <li>Fix: when a player locks their own PC, CafeOS&#39;s restart / shut down window (Ctrl+Alt+Shift+R / S) is no longer minimised, and the staff window keeps the keyboard while you type the master password</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.12-1457">
+      <h2><a href="#v2026.11.12-1457">2026.11.12-1457</a></h2><time datetime="2026-11-12">12 November 2026</time>
+      <ul>
+      <li>Safety check after the PC-to-PC release (agent 2.66)</li>
+      <li>PC-to-PC: a PC that hands a game on stops sending files as soon as the store&#39;s launcher is opened on it (a player signed in), so the launcher can never patch the game while it is copied; the other PC then takes it from another PC</li>
+      <li>PC-to-PC: a copy that waited too long behind other deployments on a PC is started again cleanly instead of waiting 10 minutes on a closed share</li>
+      <li>Deploy: progress reports no longer slow down the download when the server PC is slow or switched off</li>
+      <li>Server: a rare crash at the very first start (power plan set up while the database was still loading) is fixed; the activity log is now safe to write from background tasks (Gizmo import, network change)</li>
+      <li>Server: if it ever stops because of an error, the reason is written to data\server.log and the latest sales are saved before the service starts again</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.12-1428">
+      <h2><a href="#v2026.11.12-1428">2026.11.12-1428</a></h2><time datetime="2026-11-12">12 November 2026</time>
+      <ul>
+      <li>New: PC-to-PC game updates (agent 2.65). In Catalog → Apps &amp; Games (&quot;Games that need an update&quot;), an outdated game can be copied from a cafe PC that already has the newest version instead of downloading it again on every PC</li>
+      <li>CafeOS checks the latest version online first (Steam, Fortnite, Battle.net); PC-to-PC starts only from PCs that have it. If no PC has it, the panel names the PC closest to the latest version, so you update only that one through its launcher</li>
+      <li>Each updated PC becomes a source too, so the copy spreads quickly; every source PC sends to one PC at a time so the network stays usable</li>
+      <li>Works with Epic (Fortnite, Rocket League and others), Steam, Battle.net and other games; Epic and Steam records are updated so the launchers see the new version without downloading</li>
+      <li>Only free PCs take part. If a player signs in on a PC that is being updated, the copy pauses and continues later; that game shows &quot;Updating&quot; on the PC until it is done</li>
+      <li>Transfers continue where they stopped after a break, and failed PCs are retried (up to 3 times). A run can be stopped from the panel at any time</li>
+      <li>Stations open TCP port 47017 for other cafe PCs only (local network); old agents keep working and simply do not take part until they update</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.12-1346">
+      <h2><a href="#v2026.11.12-1346">2026.11.12-1346</a></h2><time datetime="2026-11-12">12 November 2026</time>
+      <ul>
+      <li>Agent 2.64 shows its right version number in the panel (same changes as 2026.11.12-1345)</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.12-1345">
+      <h2><a href="#v2026.11.12-1345">2026.11.12-1345</a></h2><time datetime="2026-11-12">12 November 2026</time>
+      <ul>
+      <li>Deploy is much faster with game folders that have many small files: stations now fetch 8 small files at a time, and big files are written to disk while the next block arrives (agent 2.64)</li>
+      <li>Deploy continues where it stopped: a big file that breaks off (network drop, server restart, PC restart) keeps what already arrived and the next try fetches only the rest</li>
+      <li>A deployment that was running when a station restarted starts again by itself after the restart, and skips the files that were already copied</li>
+      <li>Short network or server breaks during a deploy are waited out (up to 10 minutes without progress) instead of failing the file</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.12-1244">
+      <h2><a href="#v2026.11.12-1244">2026.11.12-1244</a></h2><time datetime="2026-11-12">12 November 2026</time>
+      <ul>
+      <li>CafeOS Manager no longer closes and reopens itself after every update - only when the Manager itself got new features (it restarts one last time with this update)</li>
+      <li>CafeOS Manager closes cleanly when it does restart, and any error is written to a log instead of closing it</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.12-1237">
+      <h2><a href="#v2026.11.12-1237">2026.11.12-1237</a></h2><time datetime="2026-11-12">12 November 2026</time>
+      <ul>
+      <li>Stations (agent 2.63): Maintenance with the master password while the PC can&#39;t reach the server now shows the Windows desktop at once (it showed a black screen)</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.12-1217">
+      <h2><a href="#v2026.11.12-1217">2026.11.12-1217</a></h2><time datetime="2026-11-12">12 November 2026</time>
+      <ul>
+      <li>CafeOS Manager: opening it replaces an old CafeOS Manager window in Edge with its own window, which prints straight to the chosen printers (no print window)</li>
+      <li>Your data (products, users, sales, settings) is untouched - updates keep it and back it up first</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.12-1214">
+      <h2><a href="#v2026.11.12-1214">2026.11.12-1214</a></h2><time datetime="2026-11-12">12 November 2026</time>
+      <ul>
+      <li>Settings - Printing: &quot;Print without the print window&quot; switch for counter PCs whose CafeOS Manager opens in an Edge window, with the steps right under it</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.12-1208">
+      <h2><a href="#v2026.11.12-1208">2026.11.12-1208</a></h2><time datetime="2026-11-12">12 November 2026</time>
+      <ul>
+      <li>CafeOS Manager prints receipts straight to the printer also when the panel switched to the server&#39;s HTTPS address (before, the print window opened every time)</li>
+      <li>If the print window still opens in CafeOS Manager, a message says why and what to change</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.12-1200">
+      <h2><a href="#v2026.11.12-1200">2026.11.12-1200</a></h2><time datetime="2026-11-12">12 November 2026</time>
+      <ul>
+      <li>Stations: new &quot;Restart all PCs&quot; button next to &quot;Turn off all PCs&quot; - restarts every PC that is on (sessions end first, you confirm before)</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.12-1154">
+      <h2><a href="#v2026.11.12-1154">2026.11.12-1154</a></h2><time datetime="2026-11-12">12 November 2026</time>
+      <ul>
+      <li>Stations (agent 2.62): if the CafeOS file service is stopped and can&#39;t be started again, the station log says why</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.12-1151">
+      <h2><a href="#v2026.11.12-1151">2026.11.12-1151</a></h2><time datetime="2026-11-12">12 November 2026</time>
+      <ul>
+      <li>Stations (agent 2.61): the CafeOS file service no longer stays STOPPED - it starts faster, Windows restarts it after any error, and the station&#39;s CafeOS starts it again by itself if it is stopped</li>
+      <li>Stations whose service is stopped right now get this update after one restart (Stations - Restart)</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.12-1148">
+      <h2><a href="#v2026.11.12-1148">2026.11.12-1148</a></h2><time datetime="2026-11-12">12 November 2026</time>
+      <ul>
+      <li>Transactions: opening a document shows the receipt exactly as it prints (your Receipt look from Settings - Printing); &quot;A4 invoice&quot; switches to the full A4 invoice</li>
+      <li>Croatian texts for the new printing options</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.12-1141">
+      <h2><a href="#v2026.11.12-1141">2026.11.12-1141</a></h2><time datetime="2026-11-12">12 November 2026</time>
+      <ul>
+      <li>Printing: receipts and roll reports start at the top of the paper - no more blank paper above the header and below the footer on receipt printers</li>
+      <li>CafeOS Manager: the exact receipt length goes straight to the printer, so the receipt is never centred on a longer paper</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.12-1131">
+      <h2><a href="#v2026.11.12-1131">2026.11.12-1131</a></h2><time datetime="2026-11-12">12 November 2026</time>
+      <ul>
+      <li>Printing: short receipts (e.g. Transactions - Print receipt with one item) no longer come out in landscape - always the normal upright 80 mm / 58 mm receipt</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.12-1129">
+      <h2><a href="#v2026.11.12-1129">2026.11.12-1129</a></h2><time datetime="2026-11-12">12 November 2026</time>
+      <ul>
+      <li>Stations (agent 2.60): CafeOS always starts, even while the previous copy is still closing after an update or restart (it could stop at start before)</li>
+      <li>Stations: if CafeOS hits an error on a PC, it is shown in the panel&#39;s Activity list and written to the station log instead of CafeOS closing silently</li>
+      <li>Stations: no restart loop at start when a virus scanner holds the CafeOS file right after an update</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.12-1124">
+      <h2><a href="#v2026.11.12-1124">2026.11.12-1124</a></h2><time datetime="2026-11-12">12 November 2026</time>
+      <ul>
+      <li>Printing: new receipt paper &quot;A4 / Letter sheet (office printer)&quot; - receipts print at the top of the sheet instead of in the middle of the page</li>
+      <li>CafeOS Manager: on an office printer (A4 / Letter) roll printouts start at the top of the sheet</li>
+      <li>Settings - Printing: the previews no longer flicker, and the roll preview is as long as the printout</li>
+      <li>Transactions printed on the receipt roll: a compact list (two short lines per document)</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.12-0912">
+      <h2><a href="#v2026.11.12-0912">2026.11.12-0912</a></h2><time datetime="2026-11-12">12 November 2026</time>
+      <ul>
+      <li>Settings → Sounds: choose the voice of the spoken alerts - &quot;AI assistant (British, male)&quot; or &quot;Classic (female)&quot;. ▶ Listen plays a sample; stations switch at once</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.12-0907">
+      <h2><a href="#v2026.11.12-0907">2026.11.12-0907</a></h2><time datetime="2026-11-12">12 November 2026</time>
+      <ul>
+      <li>New voice for all spoken alerts (welcome, time warnings, orders, messages, reservations): a calm British male &quot;AI assistant&quot; voice with a soft interface blip, in place of the female voice</li>
+      <li>Stations pick up the new sounds by themselves (no restart needed)</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.12-0902">
+      <h2><a href="#v2026.11.12-0902">2026.11.12-0902</a></h2><time datetime="2026-11-12">12 November 2026</time>
+      <ul>
+      <li>Settings → Sounds: the page no longer jumps around while &quot;Speaker on this PC&quot; is shown (the card was redrawn empty on every refresh)</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.12-0852">
+      <h2><a href="#v2026.11.12-0852">2026.11.12-0852</a></h2><time datetime="2026-11-12">12 November 2026</time>
+      <ul>
+      <li>Game version checker: each station now reports the version of every game it has (Steam, Epic, Battle.net and other games). When a PC has an older version than the others, or Steam says an update is waiting, the panel warns you: a bar on Stations, a 🔄 badge on that PC, and a list in Catalog → Apps &amp; Games showing each game, the newest version and which PCs need updating</li>
+      <li>Battle.net games are also checked against Blizzard&#39;s own patch server, so you know about a new patch even when all PCs have the same old version</li>
+      <li>On the station screen, a game that needs an update shows &quot;⚠ Update needed&quot;, so players know before they try to play online</li>
+      <li>Adding a game: new 📄 Browse… button next to the program path. Pick the .exe on a connected station (where the games are) or on the server PC, so there&#39;s no need to type the full path</li>
+      <li>The process to close at logout is filled in from the chosen program automatically (you can still type your own)</li>
+      <li>Station agent 2.59</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.12-0825">
+      <h2><a href="#v2026.11.12-0825">2026.11.12-0825</a></h2><time datetime="2026-11-12">12 November 2026</time>
+      <ul>
+      <li>Printing on receipt printers: every receipt and report is printed on a page exactly as wide as the roll (80 or 58 mm) and as long as the printout. Without a printer, Save as PDF now makes a narrow 80 mm PDF instead of a big A4 page.</li>
+      <li>Reports, transaction lists and shift reports print on the receipt roll by default (choose A4 in 🖨 Printing → This PC if this PC has an office printer).</li>
+      <li>🖨 Printing → Reports look: the page margin is shown only for A4; on the roll you set the top, bottom and side margins.</li>
+      <li>CafeOS Manager: printing straight to a receipt printer uses the same roll-sized page.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.12-0328">
+      <h2><a href="#v2026.11.12-0328">2026.11.12-0328</a></h2><time datetime="2026-11-12">12 November 2026</time>
+      <ul>
+      <li>Settings → General → 🖨 Printing: one 💾 Save button. Nothing is saved (and no message pops up) while you change things; the previews show every change at once.</li>
+      <li>Printing: administrators set how printouts look for every counter PC: the receipt&#39;s font, sizes, margins, an extra text under the cafe&#39;s name (opening hours, Wi-Fi …) and what is printed on it (address, phone, tax ID, date, unit prices, tax, paid by, balance, customer, station, served by, footer).</li>
+      <li>Printing: a look for reports and shift reports too: font, text size, A4 and roll margins, and which parts of the shift report are printed, with a preview.</li>
+      <li>Printing: paper and printers stay per PC. In CafeOS Manager you choose the receipt printer and the report printer in the same card.</li>
+      <li>Tables: an order is what is tapped within 2 minutes; after that a new order starts with its own time. Each order shows who took it, so a mistake on the bill is easy to find.</li>
+      <li>Test station: a pretend Test game, to try the Games tab and the ▶ Launch button without a gaming PC.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.12-0021">
+      <h2><a href="#v2026.11.12-0021">2026.11.12-0021</a></h2><time datetime="2026-11-12">12 November 2026</time>
+      <ul>
+      <li>Panel: right-click no longer opens the browser&#39;s menu (Back, Reload, Save as …). Text boxes still have it for Cut, Copy and Paste.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.12-0015">
+      <h2><a href="#v2026.11.12-0015">2026.11.12-0015</a></h2><time datetime="2026-11-12">12 November 2026</time>
+      <ul>
+      <li>Full code check of the server, the panel, the station screen and the station agent (panel and station screens in English and Croatian, admin and operator, 40 PCs + 5 panels at once: no errors, memory steady).</li>
+      <li>Stations (agent 2.58): a game tapped just before the session ends no longer starts after the player is logged out. A big game that is still loading is not opened a second time when tapped again.</li>
+      <li>Stations: the launcher icons on the taskbar are read in the background, so the station screen never waits for them. The End maintenance bar stays on the screen after a resolution change.</li>
+      <li>Station screen: tapping a selected game tile a second time starts it (the first tap shows ▶ Launch).</li>
+      <li>Shift report: Turnover no longer counts sales paid from a member&#39;s balance a second time (that money was already counted with the top-up).</li>
+      <li>Operators: the last administrator can&#39;t be changed to an operator by mistake.</li>
+      <li>Reports: tapping the same game many times counts as one start in Most started games.</li>
+      <li>Croatian: more texts translated (game check, vouchers sold at the counter, time offers on bills, table changes in the activity log, HTTPS warning).</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.11-2355">
+      <h2><a href="#v2026.11.11-2355">2026.11.11-2355</a></h2><time datetime="2026-11-11">11 November 2026</time>
+      <ul>
+      <li>Stations: players tapping one game many times no longer leave the PC unable to start anything. Each program is started once, even after many taps, and a program that is already running is brought to the front instead of opening again (agent 2.57).</li>
+      <li>Station screen: tapping a game or launcher tile selects it and shows a ▶ Launch button (it also appears on hover). After a tap the button shows Starting… for a few seconds.</li>
+      <li>Station taskbar: launchers and utilities from the library that are running (Steam, Discord, Battle.net, FACEIT …) show their icon on the right. Clicking an icon opens its window.</li>
+      <li>The small End maintenance bar on a station can be dragged anywhere and stays where it was put.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.11-2346">
+      <h2><a href="#v2026.11.11-2346">2026.11.11-2346</a></h2><time datetime="2026-11-11">11 November 2026</time>
+      <ul>
+      <li>Stability check of the whole app: every page, tab and button of the panel (as administrator and as operator, English and Croatian) and every screen of the stations were run through; 40 PCs and 5 panels at once ran for several minutes without an error or memory growth.</li>
+      <li>Operators: Settings → Maintenance no longer shows two error messages, and the game-scan switch they can&#39;t use is hidden.</li>
+      <li>Croatian: the Turn on PC / BIOS help, the updates text, the game-scan explanation, the &#39;Time from&#39; labels and a few other texts are translated.</li>
+      <li>Stations (agent 2.56): the game scan frees what it uses after reading shortcuts; Deploy files waits long enough when comparing very big game files, and the server reads such a file only once for all PCs.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.11-2315">
+      <h2><a href="#v2026.11.11-2315">2026.11.11-2315</a></h2><time datetime="2026-11-11">11 November 2026</time>
+      <ul>
+      <li>Point of Sale → Tables: the open table&#39;s bill is now a side panel, like the cart. At the top you choose who orders (the table, or a person with a separate bill); below, every order is shown with its time (🕒 22:48 &#183; order 1, 🕒 23:14 &#183; order 2) with − / + and its total, then the payment and Pay whole table. The table tiles get smaller while a table is open, so the products stay in view.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.11-2303">
+      <h2><a href="#v2026.11.11-2303">2026.11.11-2303</a></h2><time datetime="2026-11-11">11 November 2026</time>
+      <ul>
+      <li>Stations (agent 2.55): launchers installed in ProgramData, such as the Wargaming Game Center, may start their helpers and updaters again - CafeOS stopped them, so the launcher flashed and closed.</li>
+      <li>Deploy files: new option &#39;Copy only real differences&#39; (on by default) - a file with the same size but another date is compared by its contents first, and identical files are not sent again. Only what really differs is copied.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.11-2255">
+      <h2><a href="#v2026.11.11-2255">2026.11.11-2255</a></h2><time datetime="2026-11-11">11 November 2026</time>
+      <ul>
+      <li>Updates no longer install by themselves. A new version is still downloaded in the background; the ⬆ Update now button on Stations then shows &quot;&lt;version&gt; ready&quot; (administrators also see a note at the top). Press it when it suits the cafe - sessions only pause for a few seconds.</li>
+      <li>Settings → Maintenance → CafeOS updates: &#39;Install automatically&#39; and the update hours are gone; the choices are Download (you press Install), Only check, or Off.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.11-2249">
+      <h2><a href="#v2026.11.11-2249">2026.11.11-2249</a></h2><time datetime="2026-11-11">11 November 2026</time>
+      <ul>
+      <li>Shift report: shows when the shift started and ended (date and time to the second), how long it lasted and who worked it - on the screen and on the printout.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.11-2248">
+      <h2><a href="#v2026.11.11-2248">2026.11.11-2248</a></h2><time datetime="2026-11-11">11 November 2026</time>
+      <ul>
+      <li>Shift &amp; Cash: the open shift shows who works it and since when, and a live report: turnover, sales, top-ups, payouts, the cash in the drawer, totals by payment method and every item sold summed up (e.g. Coca-Cola x 12). 🖨 Print so far prints it at any time.</li>
+      <li>Ending the shift prints the shift report by itself (with the counted cash and the difference). Every shift in the history has 🖨 Report to see and print it again (operators: their own shifts).</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.11-2225">
+      <h2><a href="#v2026.11.11-2225">2026.11.11-2225</a></h2><time datetime="2026-11-11">11 November 2026</time>
+      <ul>
+      <li>Point of Sale: the chosen member shows their prepaid time left and their balance under the name (also in the member search list).</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.11-2223">
+      <h2><a href="#v2026.11.11-2223">2026.11.11-2223</a></h2><time datetime="2026-11-11">11 November 2026</time>
+      <ul>
+      <li>Receipts: the printed receipt and invoice show a summary - the same product is one line with its total quantity (the rounds stay on the screen only).</li>
+      <li>Point of Sale and Catalog: bigger, easier category buttons. Administrators change their order with ↔ Arrange (the same order in both).</li>
+      <li>Point of Sale: tap the ☆ on a product (administrators) to put it in ⭐ Favorites, the first category.</li>
+      <li>Point of Sale: time offers can go in the cart together with drinks and snacks - one sale and one receipt for the member chosen as customer (also ＋ Cart on the Time offers tab). Reports still count them as time offers.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.11-2212">
+      <h2><a href="#v2026.11.11-2212">2026.11.11-2212</a></h2><time datetime="2026-11-11">11 November 2026</time>
+      <ul>
+      <li>Point of Sale → Tables: administrators set up the cafe&#39;s tables once (✏ Set up tables): the name of each table, their order, shown to staff or not, and an emoji or a picture. Staff tap a table to open its bill; only administrators add, rename, reorder or switch off tables.</li>
+      <li>Tables are coloured by what is happening: green = free, blue = opened, yellow = ordering, red = no new order for 45 minutes.</li>
+      <li>Tap a table and then the products: they go straight on the table&#39;s bill, no customer or name needed. A separate bill for one person (or a member paying from balance) is still possible.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.11-2204">
+      <h2><a href="#v2026.11.11-2204">2026.11.11-2204</a></h2><time datetime="2026-11-11">11 November 2026</time>
+      <ul>
+      <li>Sounds: Settings → Sounds → Speakers on the stations - choose for each PC which speaker or headset plays the sound alerts and voice messages (or set one speaker on every PC that has it). The players&#39; game sound stays where it is. Needs agent 2.54 (stations update by themselves).</li>
+      <li>Library: a PC no longer shows programs it doesn&#39;t have - a desktop shortcut copied to every PC counts only where its program is installed, and programs added by name only (e.g. brave.exe) are checked on each PC (agent 2.54).</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.11-2155">
+      <h2><a href="#v2026.11.11-2155">2026.11.11-2155</a></h2><time datetime="2026-11-11">11 November 2026</time>
+      <ul>
+      <li>Printing: CafeOS Manager now updates itself even while it is open (it restarts into the new version within a minute), so receipts print straight to the printer without the print window.</li>
+      <li>Printing: Settings → General → Printing → Receipt look - choose the receipt font, text size, name/total size, line spacing, bold text and margins, with a live preview.</li>
+      <li>Shift &amp; Cash: every shift starts with an empty drawer (0); no cash amount is asked when the shift starts. The drawer amount is no longer shown in the bottom-left corner (it stays on Shift &amp; Cash).</li>
+      <li>Reports: pick an operator to see what they sold; new table Who sold what (operator, item, quantity, total), also in Print and Export.</li>
+      <li>Operators see only their own sales, transactions and shifts. Every operator&#39;s sales and the Activity log are now permissions an administrator gives (Settings → Operators → Permissions).</li>
+      <li>Background picture: upload one for the stations and the panel, only the stations, or only the panel (Settings → General → Background picture).</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.11-2116">
+      <h2><a href="#v2026.11.11-2116">2026.11.11-2116</a></h2><time datetime="2026-11-11">11 November 2026</time>
+      <ul>
+      <li>Reports: the payment methods show as Cash, Card and Member balance (in Croatian too) instead of cash/balance.</li>
+      <li>FACEIT now goes under Utilities in Catalog → Apps &amp; Games and on the stations (it was under Launchers); a section you picked by hand stays.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.11-1533">
+      <h2><a href="#v2026.11.11-1533">2026.11.11-1533</a></h2><time datetime="2026-11-11">11 November 2026</time>
+      <ul>
+      <li>Updates install within 3 hours at the latest (was a day): in the update window or after 2 hours when nobody plays, and after 3 hours even during play (sessions only pause for a few seconds, nobody is logged out)</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.11-1529">
+      <h2><a href="#v2026.11.11-1529">2026.11.11-1529</a></h2><time datetime="2026-11-11">11 November 2026</time>
+      <ul>
+      <li>Free PC (nobody signed in): Alt+Tab no longer offers programs left open after logout (e.g. FxSound), and any such program that comes in front is minimised - only the sign-in screen stays</li>
+      <li>Station agent 2.53</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.11-1327">
+      <h2><a href="#v2026.11.11-1327">2026.11.11-1327</a></h2><time datetime="2026-11-11">11 November 2026</time>
+      <ul>
+      <li>Test station (from the panel): Ctrl+Alt+Shift+A works there too - the master password switches maintenance on, and a small &quot;End maintenance&quot; button ends it</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.11-1320">
+      <h2><a href="#v2026.11.11-1320">2026.11.11-1320</a></h2><time datetime="2026-11-11">11 November 2026</time>
+      <ul>
+      <li>Station in maintenance: a small bar in the bottom-right corner shows who is signed in and their time left (it keeps counting) with an &quot;End maintenance&quot; button</li>
+      <li>Station agent 2.52</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.11-1316">
+      <h2><a href="#v2026.11.11-1316">2026.11.11-1316</a></h2><time datetime="2026-11-11">11 November 2026</time>
+      <ul>
+      <li>Maintenance is one mode, whether it is switched on from the panel or at the PC with Ctrl+Alt+Shift+A: either way downloads and installers are allowed, Ctrl+Alt+Del is unlocked and no session can start there</li>
+      <li>Fixed: ending maintenance at the PC (Ctrl+Alt+Shift+A) came back by itself when the panel had switched it on</li>
+      <li>A restart always ends maintenance and brings the PC back to the client, also when maintenance came from the panel</li>
+      <li>Station agent 2.51</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.11-1308">
+      <h2><a href="#v2026.11.11-1308">2026.11.11-1308</a></h2><time datetime="2026-11-11">11 November 2026</time>
+      <ul>
+      <li>Operators can press Stations → Update now too (the update settings stay with administrators)</li>
+      <li>Updates never wait for ever: a downloaded update installs in the update window when nobody plays, otherwise after 2 hours at any time when nobody plays, and after a day even during play (sessions only pause for a few seconds)</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.11-1303">
+      <h2><a href="#v2026.11.11-1303">2026.11.11-1303</a></h2><time datetime="2026-11-11">11 November 2026</time>
+      <ul>
+      <li>CafeOS Manager prints straight to the printer without the print window: receipts to the receipt printer, reports, lists and A4 invoices to the report printer (Settings → General → Printing, per PC; test receipt and test page buttons; &quot;Windows printers&quot; opens Printers &amp; scanners to add or fix one)</li>
+      <li>New operator permission &quot;Printers&quot; (on by default): operators can choose and fix this PC&#39;s printers and paper</li>
+      <li>Fixed: Settings → Maintenance froze the panel when it is in Croatian</li>
+      <li>Fixed: programs added by hand with a short name (e.g. chrome.exe) were hidden in the station libraries</li>
+      <li>Fixed: a new PC that got an old station&#39;s network address took over that station (name, key, history) - it now joins as its own station</li>
+      <li>Clear messages instead of &quot;Server error&quot; for a wrong number or a broken request</li>
+      <li>Station agent 2.50: the taskbar&#39;s screen area is always set right after a session; deployments count a half-copied file left from an earlier attempt</li>
+      <li>About 50 more Croatian texts (several stations at once, Turn off all, Arrange, Apps &amp; Games, drivers, master password help); master password help text matches how it works now</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.11-0832">
+      <h2><a href="#v2026.11.11-0832">2026.11.11-0832</a></h2><time datetime="2026-11-11">11 November 2026</time>
+      <ul>
+      <li>The Matrix theme no longer has the falling &quot;digital rain&quot; - it keeps its green colours.</li>
+      <li>New theme &quot;Windows (dark)&quot; (Settings → General → Theme): Windows 11&#39;s dark look - grey panels, its light-blue accent and font, no neon glow.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.11-0828">
+      <h2><a href="#v2026.11.11-0828">2026.11.11-0828</a></h2><time datetime="2026-11-11">11 November 2026</time>
+      <ul>
+      <li>Catalog → Apps &amp; Games → &quot;🧹 Remove games no PC has&quot;: deletes the games no station found in its last scan (shows the list first). A game that is installed again comes back with the next scan.</li>
+      <li>Catalog → Apps &amp; Games → &quot;♻ Clear list &amp; scan again&quot;: removes every game the scan found and lets the stations find them again (they are shown at once); entries added by hand stay. Optionally brings back games that were deleted on purpose.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.11-0815">
+      <h2><a href="#v2026.11.11-0815">2026.11.11-0815</a></h2><time datetime="2026-11-11">11 November 2026</time>
+      <ul>
+      <li>Stations: tick several stations (the box on each row or tile, or &quot;Select all&quot;) and send one action to all of them: turn on, lock, unlock, close apps, maintenance, restart or shut down.</li>
+      <li>Stations: a red &quot;⏻ Turn off all PCs&quot; button next to &quot;⚡ Turn on all PCs&quot; (asks first and names the players whose session ends).</li>
+      <li>Stations → Order: by IP address, by name (PC 2 before PC 10), or your own order with &quot;✏ Arrange&quot;. The order is the same in every panel.</li>
+      <li>Stations list view: column titles, the IP address, and more stations per screen.</li>
+      <li>The station&#39;s top bar shows where the player&#39;s time comes from right now (&quot;Time from&quot;): the time offer they bought (e.g. 4 hours), prepaid time, or their balance at the hourly rate. The Stations page shows the same.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.11-0805">
+      <h2><a href="#v2026.11.11-0805">2026.11.11-0805</a></h2><time datetime="2026-11-11">11 November 2026</time>
+      <ul>
+      <li>Stations run smoother while a player is signed in (no more mouse skipping or slow menu icons): CafeOS no longer runs above the game&#39;s priority during a session, and its taskbar and window checks no longer wait on a busy game.</li>
+      <li>&quot;Close apps&quot; and logout now really close games protected by anti-cheat (Fortnite, PUBG, Valorant …), which stayed open before; closing no longer freezes the station screen for a few seconds.</li>
+      <li>The Matrix theme&#39;s digital rain rests while a player is signed in (it stays on the lock screen).</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.11-0755">
+      <h2><a href="#v2026.11.11-0755">2026.11.11-0755</a></h2><time datetime="2026-11-11">11 November 2026</time>
+      <ul>
+      <li>Settings → Stations → &quot;Main keyboard on the stations&quot;: choose Croatian (Standard) or US English. Every station makes it the main keyboard for the players (added to Windows&#39; list, set as the default, new windows start with it); players can still switch with Alt+Shift.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.11-0748">
+      <h2><a href="#v2026.11.11-0748">2026.11.11-0748</a></h2><time datetime="2026-11-11">11 November 2026</time>
+      <ul>
+      <li>Library: each station shows only the games and programs that are really installed on that PC (from its own game scan), not everything the catalog knows.</li>
+      <li>Point of Sale: a product search box (Products, Tables and Open bills).</li>
+      <li>Games started from a store link (Steam, Epic, Riot) start on the first click: if the launcher was still starting, the station sends the game again once it is up. A second click while a game is starting no longer opens it twice.</li>
+      <li>Station staff windows (Ctrl+Alt+Shift+A / S / R): Cancel and Esc close them again.</li>
+      <li>Stations page: &quot;Add time&quot; on a running session shows the time offers first (one click), with &quot;Other amount (minutes)&quot; for any other time.</li>
+      <li>Program windows that end up off the screen during a session are moved back onto it.</li>
+      <li>Alt+Tab out of a full-screen game no longer makes the game stutter or the mouse lag (the CafeOS taskbar stopped changing the screen area on every switch).</li>
+      <li>Deploy files: Fortnite/Epic games - programs still running from the game folder are closed first, files in use are tried again, and very large .pak files that don&#39;t fit next to the old copy replace it (or a clear &quot;not enough disk space&quot; message is shown).</li>
+      <li>New operator permission &quot;Deploy files&quot;: off for every operator until an administrator ticks it (Settings → Operators → Permissions).</li>
+      <li>CafeOS Manager: optional printing without the print window (Settings → General): after the first receipt the chosen printer is used every time.</li>
+      <li>Settings → Sounds: choose which speaker on this PC plays the panel&#39;s sounds (e.g. not the one playing the cafe&#39;s music).</li>
+      <li>The panel reloads itself after the server updated in the background, so it never keeps running old code.</li>
+      <li>Catalog: changing a game&#39;s section works and stays (already in 2026.11.10-1056 - make sure the cafe&#39;s server has updated).</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.10-1056">
+      <h2><a href="#v2026.11.10-1056">2026.11.10-1056</a></h2><time datetime="2026-11-10">10 November 2026</time>
+      <ul>
+      <li>Catalog → Apps &amp; Games: a custom icon now shows on game tiles too, not only launchers. A game that had Steam cover art kept showing the cover; now the icon you upload replaces it on the station.</li>
+      <li>Catalog → Apps &amp; Games: a section you set by hand now stays put - the game scan no longer moves a game or program back to another section.</li>
+      <li>Catalog → Apps &amp; Games: changing a game/app&#39;s section is now a drop-down menu of your sections, with &quot;＋ New section…&quot; to create a new one.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.10-1049">
+      <h2><a href="#v2026.11.10-1049">2026.11.10-1049</a></h2><time datetime="2026-11-10">10 November 2026</time>
+      <ul>
+      <li>Catalog → Apps &amp; Games: a new &quot;Programs&quot; section next to Games, Launchers and Utilities, so things like a web browser have a clear home. Change any item&#39;s section with the folder button on its row (or the Category field in Edit) - for example move Chrome out of Games into Programs.</li>
+      <li>Catalog → Apps &amp; Games: you can now give any game or program its own icon picture. Edit the item and pick an image under &quot;Icon picture&quot;; it replaces the emoji on the station tiles, and the game scan won&#39;t overwrite it.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.10-1038">
+      <h2><a href="#v2026.11.10-1038">2026.11.10-1038</a></h2><time datetime="2026-11-10">10 November 2026</time>
+      <ul>
+      <li>Station staff access (Ctrl+Alt+Shift+A) is simpler: just the master password, and it goes straight to Maintenance. The &quot;Unlock 15 min&quot; option and the operator username/password are gone - the master password alone switches the PC into and out of maintenance. Maintenance is the default action (press Enter).</li>
+      <li>A PC restarted while in maintenance now comes back to the normal client menu instead of straight back into maintenance.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.10-1024">
+      <h2><a href="#v2026.11.10-1024">2026.11.10-1024</a></h2><time datetime="2026-11-10">10 November 2026</time>
+      <ul>
+      <li>Deploy files: the transfer speed is now shown next to the progress bar while a station is copying (for example &quot;12.4 MB/s&quot;), so you can see how fast files are being sent.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.10-1020">
+      <h2><a href="#v2026.11.10-1020">2026.11.10-1020</a></h2><time datetime="2026-11-10">10 November 2026</time>
+      <ul>
+      <li>Deploy files: the progress bar now follows the real transfer. When a deployment is one big file (for example a game uploaded with &quot;Send files&quot;), the bar fills smoothly as the file downloads instead of sitting at 0% and then jumping to 100%.</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.10-1009">
+      <h2><a href="#v2026.11.10-1009">2026.11.10-1009</a></h2><time datetime="2026-11-10">10 November 2026</time>
+      <ul>
+      <li>Deploy files: clearer message when a deployment&#39;s source is no longer on the server PC, pointing you to Edit the source or use &quot;Send files&quot; to upload from your own PC. Single-file sources now deploy correctly (the run step accepts a file, not only a folder) and the source path is tidied (quotes and %VARIABLES% handled).</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.10-0959">
+      <h2><a href="#v2026.11.10-0959">2026.11.10-0959</a></h2><time datetime="2026-11-10">10 November 2026</time>
+      <ul>
+      <li>Deploy files: a &quot;⬆ Send files&quot; button - pick files on your PC, type the folder on the stations, and send them over the network in one step (no need to put the file on the server first)</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.10-0953">
+      <h2><a href="#v2026.11.10-0953">2026.11.10-0953</a></h2><time datetime="2026-11-10">10 November 2026</time>
+      <ul>
+      <li>Deploy files: source paths pasted with quotes (from Explorer&#39;s &quot;Copy as path&quot;) or with %VARIABLES% now work; a clearer message when the source isn&#39;t on the server, pointing to the upload option</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.10-0945">
+      <h2><a href="#v2026.11.10-0945">2026.11.10-0945</a></h2><time datetime="2026-11-10">10 November 2026</time>
+      <ul>
+      <li>Deploy files: send a file or folder to any destination on the stations (C:\Games, ProgramData, AppData, Program Files...). Only whole drives and the Windows folder are refused for Mirror; copying files was already unrestricted</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.10-0839">
+      <h2><a href="#v2026.11.10-0839">2026.11.10-0839</a></h2><time datetime="2026-11-10">10 November 2026</time>
+      <ul>
+      <li>Deploy files: a &quot;📄 File…&quot; button next to the source so you can pick a single file (the server-PC picker was folder-only); &quot;📁 Folder…&quot; still picks a folder</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.10-0832">
+      <h2><a href="#v2026.11.10-0832">2026.11.10-0832</a></h2><time datetime="2026-11-10">10 November 2026</time>
+      <ul>
+      <li>Deploy files &gt; Graphics drivers: a &quot;Latest AMD Adrenalin&quot; button (next to NVIDIA) - downloads AMD&#39;s auto-detect installer; stations install the right driver for their card</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.10-0823">
+      <h2><a href="#v2026.11.10-0823">2026.11.10-0823</a></h2><time datetime="2026-11-10">10 November 2026</time>
+      <ul>
+      <li>Updates: after an update installs, the panel reloads itself (like Ctrl+F5) so you don&#39;t have to press Refresh</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.10-0813">
+      <h2><a href="#v2026.11.10-0813">2026.11.10-0813</a></h2><time datetime="2026-11-10">10 November 2026</time>
+      <ul>
+      <li>Security hardening of the web file serving (background change)</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.09-2207">
+      <h2><a href="#v2026.11.09-2207">2026.11.09-2207</a></h2><time datetime="2026-11-09">9 November 2026</time>
+      <ul>
+      <li>Station setup: monitors are set to their highest refresh rate (e.g. 240 Hz) during setup, not only when the option is on</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.09-2157">
+      <h2><a href="#v2026.11.09-2157">2026.11.09-2157</a></h2><time datetime="2026-11-09">9 November 2026</time>
+      <ul>
+      <li>Stations: new option in Settings &gt; Stations - &quot;Run each monitor at its highest refresh rate&quot; (e.g. 240 Hz); fixes a monitor Windows left at 60 Hz</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.09-2147">
+      <h2><a href="#v2026.11.09-2147">2026.11.09-2147</a></h2><time datetime="2026-11-09">9 November 2026</time>
+      <ul>
+      <li>Catalog &gt; Apps &amp; Games: change a game or app&#39;s section (category) - a 📁 button on each row moves it, and you can type a new section name to create a section</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.09-2129">
+      <h2><a href="#v2026.11.09-2129">2026.11.09-2129</a></h2><time datetime="2026-11-09">9 November 2026</time>
+      <ul>
+      <li>Panel: new option in Settings &gt; General &gt; Security - &quot;Sign out when the panel window is closed&quot; (closing the browser tab/window needs a new sign-in; a normal refresh keeps you signed in)</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.09-2122">
+      <h2><a href="#v2026.11.09-2122">2026.11.09-2122</a></h2><time datetime="2026-11-09">9 November 2026</time>
+      <ul>
+      <li>Deploy files: a deployment can now send a single file, not only a whole folder - it is copied into the target folder on each station</li>
+      <li>Station uninstaller: the players&#39; Windows account and its profile are removed reliably (files still locked at uninstall time are cleared at the next start-up, so no leftover C:\Users\&lt;player&gt; folder)</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.09-1754">
+      <h2><a href="#v2026.11.09-1754">2026.11.09-1754</a></h2><time datetime="2026-11-09">9 November 2026</time>
+      <ul>
+      <li>Stations: the station panel shows why the CafeOS service is missing - not installed, stopped, disabled, or running but not reaching the server; 📄 Log also includes the service&#39;s own log</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.09-1749">
+      <h2><a href="#v2026.11.09-1749">2026.11.09-1749</a></h2><time datetime="2026-11-09">9 November 2026</time>
+      <ul>
+      <li>Stations: &quot;⬆ Update now&quot; (administrators) - gets the newest CafeOS at once: the server installs it right away (running sessions only pause for a few seconds) and free PCs update within a minute; PCs in use update after the player logs out</li>
+      <li>The server now looks for new CafeOS versions every 30 minutes (was every 6 hours)</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.09-1744">
+      <h2><a href="#v2026.11.09-1744">2026.11.09-1744</a></h2><time datetime="2026-11-09">9 November 2026</time>
+      <ul>
+      <li>Station screen: the PC icon and name in the bottom left are 3x larger</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.09-1740">
+      <h2><a href="#v2026.11.09-1740">2026.11.09-1740</a></h2><time datetime="2026-11-09">9 November 2026</time>
+      <ul>
+      <li>Stations: 📄 Log (administrators) - shows the end of that PC&#39;s CafeOS log in the panel, with Copy, to find problems without going to the PC</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.09-1737">
+      <h2><a href="#v2026.11.09-1737">2026.11.09-1737</a></h2><time datetime="2026-11-09">9 November 2026</time>
+      <ul>
+      <li>Station screen: a nicer PC icon in the cafe&#39;s theme colour (the dot shows the server connection), and the CafeOS / agent version is back in small text under the PC name</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.09-1730">
+      <h2><a href="#v2026.11.09-1730">2026.11.09-1730</a></h2><time datetime="2026-11-09">9 November 2026</time>
+      <ul>
+      <li>Login screen: the same big PC badge bottom left and CafeOS logo bottom right (the old small logo and PC name there are gone)</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.09-1729">
+      <h2><a href="#v2026.11.09-1729">2026.11.09-1729</a></h2><time datetime="2026-11-09">9 November 2026</time>
+      <ul>
+      <li>Station screen: bottom left shows a large PC icon with the PC&#39;s name - green while connected to the server, red with &quot;No connection to server&quot; and the time when not (the version text is gone)</li>
+      <li>Station screen: the CafeOS logo and name in the bottom right corner, above MMPC</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.09-1727">
+      <h2><a href="#v2026.11.09-1727">2026.11.09-1727</a></h2><time datetime="2026-11-09">9 November 2026</time>
+      <ul>
+      <li>Stations: master password - set by an administrator in Settings &gt; Stations &gt; Master password. When a station can&#39;t reach the server: Ctrl+Alt+Shift+A, leave the username empty, type the master password - Maintenance (and End maintenance), Unlock 15 min and Shut down / Restart work without the server</li>
+      <li>Maintenance started that way stays on until it is ended at the PC or with End maintenance in the panel (&quot;Maintenance (master password at the PC)&quot; on the Stations page); 5 wrong tries pause it for 5 minutes</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.09-1713">
+      <h2><a href="#v2026.11.09-1713">2026.11.09-1713</a></h2><time datetime="2026-11-09">9 November 2026</time>
+      <ul>
+      <li>Catalog &gt; Products: &quot;+ New subgroup&quot; button next to &quot;+ Add product&quot;, and &quot;+ New subgroup in &lt;category&gt;&quot; after a category&#39;s subgroups; the Subgroups boxes are open by default</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.09-1708">
+      <h2><a href="#v2026.11.09-1708">2026.11.09-1708</a></h2><time datetime="2026-11-09">9 November 2026</time>
+      <ul>
+      <li>Catalog &gt; Products &gt; Subgroups: create, rename and remove subgroups in a box per category; on a product the subgroup is picked from a dropdown of that category&#39;s subgroups (or a new one is added right there)</li>
+      <li>Server PC: Chrome and Edge get a &quot;CafeOS&quot; folder on the bookmarks bar with the CafeOS panel (for every Windows user of the server PC)</li>
+      <li>&quot;Wake&quot; is now &quot;⚡ Turn on PC&quot; everywhere (Stations, the &quot;⚡ Turn on all PCs&quot; button, Settings &gt; Stations, the activity log and the guides)</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.09-1639">
+      <h2><a href="#v2026.11.09-1639">2026.11.09-1639</a></h2><time datetime="2026-11-09">9 November 2026</time>
+      <ul>
+      <li>Station screen: the bottom left corner shows whether the station is connected to the server (green), or not (red, with the time since the last contact)</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.09-1627">
+      <h2><a href="#v2026.11.09-1627">2026.11.09-1627</a></h2><time datetime="2026-11-09">9 November 2026</time>
+      <ul>
+      <li>Wake-on-LAN: the panel switches stations really off again (Shut down); Sleep is only used when you choose it in Settings &gt; Stations</li>
+      <li>Wake-on-LAN: every station reports whether it is ready to be switched on over the network (network card armed, Fast startup, sleep, board) in Settings &gt; Stations &gt; Wake-on-LAN, with problems marked; the activity log shows how each station was switched off</li>
+      <li>Wake-on-LAN: a 3-step checklist per PC in Settings &gt; Stations (network port light test, BIOS settings for MSI, ASUS, Gigabyte and ASRock)</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.09-1615">
+      <h2><a href="#v2026.11.09-1615">2026.11.09-1615</a></h2><time datetime="2026-11-09">9 November 2026</time>
+      <ul>
+      <li>Deploy files &gt; Graphics drivers: download the latest NVIDIA Game Ready driver (or any NVIDIA / AMD driver link) to the server once, then install it silently on the stations you tick - to fix a broken driver on one PC or update all of them; it waits until nobody is playing, can restart the PC afterwards, and shows each station&#39;s progress</li>
+      <li>Stations report their graphics card and driver version (Deploy files &gt; Graphics drivers)</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.09-1608">
+      <h2><a href="#v2026.11.09-1608">2026.11.09-1608</a></h2><time datetime="2026-11-09">9 November 2026</time>
+      <ul>
+      <li>Stations: a station that is switched off shows as offline within 15 seconds (was over a minute), and at once when you shut it down or restart it from the panel</li>
+      <li>Wake-on-LAN: new setting in Settings &gt; Stations - &quot;When the panel turns a station off&quot;: Sleep (recommended - waking works without BIOS changes, also with &quot;Wake Up Event By: OS&quot;) or Shut down; each station now reports its board and network card wake status in that card</li>
+      <li>Wake-on-LAN: only the magic packet wakes a station (normal network traffic and a bumped mouse don&#39;t), and it wakes straight into CafeOS</li>
+      <li>View / Control: much less lag (more connections, no network delay, up to 15 pictures per second while controlling)</li>
+      <li>Games: launchers of classic games are allowed (e.g. Red Alert launcher_.exe - Westwood .mix, Blizzard .mpq and similar game data are recognised)</li>
+      <li>Station screen: the price per hour is no longer shown</li>
+      <li>Point of Sale: time offers no longer appear inside a category or subgroup on Open bills / Tables (only under All)</li>
+      <li>Point of Sale &gt; Voucher: Edit vouchers - add, change or remove the voucher buttons and their prices</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.09-1344">
+      <h2><a href="#v2026.11.09-1344">2026.11.09-1344</a></h2><time datetime="2026-11-09">9 November 2026</time>
+      <ul>
+      <li>Catalog: search in every list (products, time offers, rewards, apps &amp; games) - every word counts, accents don&#39;t matter (cev finds Ćevapi), matches highlighted; category and subgroup chips with counts, and a Show filter (available, not available, counter only, low stock, combined drinks, new or hidden games)</li>
+      <li>Import from Gizmo: choose what happens to entries CafeOS already has - keep them, replace them with the backup (balance, prepaid time, prices, stock...; passwords stay), or add them again as double entries (a member gets a free username such as marko_2)</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.09-1243">
+      <h2><a href="#v2026.11.09-1243">2026.11.09-1243</a></h2><time datetime="2026-11-09">9 November 2026</time>
+      <ul>
+      <li>Products: Hide from customer screen - a product can be sold at the counter only (not shown or orderable on the stations)</li>
+      <li>Products: subgroups inside a category (e.g. Alcohol &gt; Whiskey), in POS and on the stations</li>
+      <li>Settings &gt; Sounds: English voice alerts for important events (5 minutes remaining, 1 minute left, time up, new announcement, message from staff, orders, reservations, time added, welcome), plain tones, or your own uploaded sound; each event can use any sound or be turned off, with test buttons (here and on a station)</li>
+      <li>Stations play the alerts in the background, so players hear them over a game; the panel plays the new order / new message sounds</li>
+      <li>New warning when 1 minute is left</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.09-1220">
+      <h2><a href="#v2026.11.09-1220">2026.11.09-1220</a></h2><time datetime="2026-11-09">9 November 2026</time>
+      <ul>
+      <li>Stations: a real CafeOS taskbar along the bottom of the screen - CafeOS, the open programs, time left and the clock; it stays on top of the client and windowed programs and steps aside for full-screen games</li>
+      <li>Library: the Epic Games launcher is found again (newer installs are in Program Files)</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.09-1212">
+      <h2><a href="#v2026.11.09-1212">2026.11.09-1212</a></h2><time datetime="2026-11-09">9 November 2026</time>
+      <ul>
+      <li>Stations: CafeOS&#39;s own Alt+Tab - hold Alt and press Tab to see CafeOS and the open programs with their icons; let go of Alt to switch</li>
+      <li>Stations: keys and Alt+Tab react faster (the keyboard filter has its own thread); the station page&#39;s animation pauses while a game is in front</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.09-1204">
+      <h2><a href="#v2026.11.09-1204">2026.11.09-1204</a></h2><time datetime="2026-11-09">9 November 2026</time>
+      <ul>
+      <li>Stations: Ctrl+Alt+Del can no longer be pressed - the Delete key and the number pad&#39;s Del key are off on stations, from each station&#39;s next restart (Settings &gt; Stations &gt; Player restrictions, on by default)</li>
+      <li>Stations: programs&#39; hidden helpers (e.g. Razer Synapse starting PowerShell) are no longer stopped; downloaded games run, installers and other downloaded programs stay blocked</li>
+      <li>Library: Razer Synapse starts properly (as its Start-menu shortcut does)</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.09-1156">
+      <h2><a href="#v2026.11.09-1156">2026.11.09-1156</a></h2><time datetime="2026-11-09">9 November 2026</time>
+      <ul>
+      <li>Wake / Wake all turn stations on without BIOS changes: CafeOS shuts stations down the Fast startup way, which keeps the network card listening; stations that are on also help send the wake signal</li>
+      <li>Stations: the Ctrl+Alt+Del screen only offers Cancel to players</li>
+      <li>Stations: the client comes back after Maintenance (the reopened window stayed black); the client window also retries by itself while the server does not answer</li>
+      <li>Printed receipts no longer show the invoice number</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.09-1138">
+      <h2><a href="#v2026.11.09-1138">2026.11.09-1138</a></h2><time datetime="2026-11-09">9 November 2026</time>
+      <ul>
+      <li>Stations: the Ctrl+Alt+Del screen only offers Cancel to players (no Switch user, Sign out, Lock, Task Manager or power button)</li>
+      <li>Stations: Maintenance from the panel never waits for a staff login on the station; the login is only asked with Ctrl+Alt+Shift+A</li>
+      <li>Maintenance: the station becomes an ordinary Windows PC for staff (all restrictions lifted) and a signed-in player stays signed in - their time keeps counting and their client comes back after maintenance</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.09-1128">
+      <h2><a href="#v2026.11.09-1128">2026.11.09-1128</a></h2><time datetime="2026-11-09">9 November 2026</time>
+      <ul>
+      <li>Fix: the mouse pointer disappeared on stations (since the client got its own window)</li>
+      <li>Fix: the start-up screen (Connecting …) no longer stays over the client window or shows in Alt+Tab</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.08-2155">
+      <h2><a href="#v2026.11.08-2155">2026.11.08-2155</a></h2><time datetime="2026-11-08">8 November 2026</time>
+      <ul>
+      <li>Import from Gizmo without any extra software: choose the Gizmo backup (BACKUP_....GBK.ZIP) in Settings → Maintenance from any PC, CafeOS reads it itself and shows what it found before importing (members with balance and prepaid time, products with stock and bundles, time offers)</li>
+      </ul>
+    </article>
+    <article class="rel" id="v2026.11.08-2128">
+      <h2><a href="#v2026.11.08-2128">2026.11.08-2128</a></h2><time datetime="2026-11-08">8 November 2026</time>
+      <ul>
+      <li>Fix: Windows tools stay blocked on stations even when a Windows program (Notepad, Calculator) is in the game catalog</li>
+      <li>Fix: the new station client window is sharp on scaled screens (125 % / 150 %)</li>
+      </ul>
+    </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h4>CafeOS</h4>
+        <p>Management software for gaming centers and internet cafes, built by <a href="../en.html">MM PC Servis</a> in Herzegovina. Phone and WhatsApp: +387 63 568 492, email: info@mmpc.info.</p>
+      </div>
+    </div>
+    <div class="wordmark">CAFEOS</div>
+    <p class="tm">© 2026 MM PC Servis · <a href="../privacy.html">Privacy policy</a></p>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/38763568492?text=Hi%2C%20I%27m%20interested%20in%20CafeOS." target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>
+</a>
+
+<script src="../site.js"></script>
+</body>
+</html>
