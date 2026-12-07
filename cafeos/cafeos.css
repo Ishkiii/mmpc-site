@@ -61,3 +61,19 @@
 .rel h2 a { color: var(--ink); text-decoration: none; }
 .rel time { font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .rel ul { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 6px; color: var(--ink-2); font-size: 15.5px; }
+/* a folder per month: the newest is open, older ones open on a click (scripts\website-notes.ps1 in CafeOS makes them) */
+.months { display: grid; gap: 14px; max-width: 900px; }
+.month { background: var(--glass); border: 1px solid var(--rule); border-radius: 20px; transition: border-color .4s, box-shadow .5s, background-color .4s; }
+.month:hover { border-color: rgba(69, 180, 255, .4); box-shadow: 0 24px 60px -34px rgba(69, 180, 255, .5); }
+.month[open] { border-color: rgba(139, 77, 255, .45); background: linear-gradient(180deg, rgba(139, 77, 255, .09), rgba(255, 255, 255, .01) 260px); }
+.month > summary { display: flex; align-items: center; gap: 16px; padding: 22px 24px; cursor: pointer; list-style: none; }
+.month > summary::-webkit-details-marker { display: none; }
+.m-name { font: 800 clamp(20px, 2.6vw, 28px)/1.1 var(--sans); letter-spacing: -.02em; text-transform: uppercase; transition: color .2s; }
+.m-count { margin-right: auto; font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.month > summary::after { content: ""; flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--rule-2); background: linear-gradient(var(--pink-text), var(--pink-text)) center / 12px 1.5px no-repeat, linear-gradient(var(--pink-text), var(--pink-text)) center / 1.5px 12px no-repeat; transition: transform .5s var(--ease), border-color .3s; }
+.month[open] > summary::after { transform: rotate(135deg); border-color: rgba(139, 77, 255, .7); }
+.month > summary:hover .m-name { color: var(--blue-text); }
+.month > summary:hover::after { border-color: rgba(69, 180, 255, .7); }
+.month .rels { padding: 0 12px 12px; }
+.month .rel { background: rgba(255, 255, 255, .025); }
+@media (max-width: 560px) { .month > summary { display: grid; grid-template-columns: 1fr auto; row-gap: 4px; padding: 18px 16px; } .month > summary::after { grid-area: 1 / 2 / 3 / 3; } .month .rels { padding: 0 6px 6px; } .month .rel { padding: 16px 16px; } }
