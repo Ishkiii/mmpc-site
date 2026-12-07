@@ -328,7 +328,7 @@ function track(ev, where) {
   if (document.querySelector('details.month')) { show(); window.addEventListener('hashchange', show); }
 })();
 
-// CafeOS teaser: plays without sound while it is on screen (not for visitors who ask for less motion or save data);
+// CafeOS teaser: plays while it is on screen, without sound until the visitor turns it on (not for visitors who ask for less motion or save data);
 // once the visitor pauses it, it stays paused
 (function () {
   var vids = document.querySelectorAll('.teaser video');
@@ -337,7 +337,7 @@ function track(ev, where) {
   var io = new IntersectionObserver(function (list) {
     list.forEach(function (e) {
       var v = e.target;
-      if (e.isIntersecting && e.intersectionRatio >= 0.5) { if (!v.dataset.stay && v.paused) { v.muted = true; v.play().catch(function () {}); } }
+      if (e.isIntersecting && e.intersectionRatio >= 0.5) { if (!v.dataset.stay && v.paused) v.play().catch(function () { v.muted = true; v.play().catch(function () {}); }); }
       else if (!v.paused) { v.ours = true; v.pause(); }
     });
   }, { threshold: [0, 0.5] });
