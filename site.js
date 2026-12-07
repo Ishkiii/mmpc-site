@@ -327,3 +327,22 @@ function track(ev, where) {
   }
   if (document.querySelector('details.month')) { show(); window.addEventListener('hashchange', show); }
 })();
+
+// CafeOS teaser: plays without sound while it is on screen (not for visitors who ask for less motion or save data);
+// once the visitor pauses it, it stays paused
+(function () {
+  var vids = document.querySelectorAll('.teaser video');
+  if (!vids.length || !('IntersectionObserver' in window)) return;
+  if ((window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || (navigator.connection && navigator.connection.saveData)) return;
+  var io = new IntersectionObserver(function (list) {
+    list.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting && e.intersectionRatio >= 0.5) { if (!v.dataset.stay && v.paused) { v.muted = true; v.play().catch(function () {}); } }
+      else if (!v.paused) { v.ours = true; v.pause(); }
+    });
+  }, { threshold: [0, 0.5] });
+  vids.forEach(function (v) {
+    v.addEventListener('pause', function () { if (!v.ours) v.dataset.stay = '1'; v.ours = false; });
+    io.observe(v);
+  });
+})();
