@@ -151,14 +151,14 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
   var groups = [
     ['main h2', 0], ['.reasons li', .1], ['.diag li', .07], ['.svc li', .07], ['.gallery figure', .06],
     ['.route', 0], ['.feat', 0], ['.mock', 0], ['.radar', 0], ['.faq', 0], ['.ways li', .08], ['.cform', .1],
-    ['main .sub', 0], ['.places', 0], ['.card', .06], ['.steps li', .1], ['.plan', .1], ['.ok-list li', .08], ['.shot', 0]
+    ['main .sub', 0], ['.places', 0], ['.card', .06], ['.steps li', .1], ['.plan', .1], ['.ok-list li', .08], ['.shot', 0], ['.month', .06]
   ];
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -10% 0px' });
   groups.forEach(function (g) {
     [].slice.call(document.querySelectorAll(g[0])).forEach(function (el, i) {
-      if (el.closest('.bench') || el.classList.contains('rv')) return;
+      if (el.closest('.bench') || el.closest('.month') && el !== el.closest('.month') || el.classList.contains('rv')) return;
       var r = el.getBoundingClientRect();
       if (r.top < window.innerHeight * .9 && r.bottom > 0) return; // already on screen: leave it as it is
       if (g[1]) el.style.setProperty('--d', (Math.min(i % 6, 5) * g[1]).toFixed(2) + 's');
@@ -316,4 +316,14 @@ function track(ev, where) {
     var box = a.closest('section, .topbar, header, .mbar, .fab, footer');
     track(ev, box ? (box.id || box.className.split(' ')[0] || box.tagName.toLowerCase()) : '');
   }, true);
+})();
+
+// CafeOS updates page: a link to a version in a closed month opens that month
+(function () {
+  function show() {
+    var el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    var m = el && el.closest && el.closest('details.month');
+    if (m && !m.open) { m.open = true; el.scrollIntoView(); }
+  }
+  if (document.querySelector('details.month')) { show(); window.addEventListener('hashchange', show); }
 })();
