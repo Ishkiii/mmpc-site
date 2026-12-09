@@ -48,12 +48,21 @@
   <div class="wrap">
     <h1>What's new <span class="hl">in CafeOS</span></h1>
     <p class="lead">Every version, newest first. Cafe servers download updates by themselves, check their signature and install them when nobody is playing. Stations then update themselves.</p>
-    <p class="latest">Latest version: <a href="#v2026.12.07-1621">2026.12.07-1621</a></p>
+    <p class="latest">Latest version: <a href="#v2026.12.09-1542">2026.12.09-1542</a></p>
     <div class="months">
 <!-- releases: newest first, added by CafeOS scripts\website-notes.ps1 -->
     <details class="month" id="m2026-12" open>
-      <summary><span class="m-name">December 2026</span> <span class="m-count">12 versions</span></summary>
+      <summary><span class="m-name">December 2026</span> <span class="m-count">13 versions</span></summary>
       <div class="rels">
+    <article class="rel" id="v2026.12.09-1542">
+      <h2><a href="#v2026.12.09-1542">2026.12.09-1542</a></h2><time datetime="2026-12-09">9 December 2026</time>
+      <ul>
+      <li>Security: stronger protection for the stations&#39; keys, the master password and the update connection. The master password needs at least 10 characters.</li>
+      <li>Updates: the program no longer contains any access token; updates and subscription checks go through the CafeOS update service.</li>
+      <li>Maintenance at the PC: the server now checks the master password for Ctrl+Alt+Shift+A, R and S, and they still work when the server is off.</li>
+      <li>Safer copies: PC-to-PC game copies ignore linked folders, and update packages are checked again right before they install.</li>
+      </ul>
+    </article>
     <article class="rel" id="v2026.12.07-1621">
       <h2><a href="#v2026.12.07-1621">2026.12.07-1621</a></h2><time datetime="2026-12-07">7 December 2026</time>
       <ul>
