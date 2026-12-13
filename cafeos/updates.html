@@ -48,12 +48,31 @@
   <div class="wrap">
     <h1>What's new <span class="hl">in CafeOS</span></h1>
     <p class="lead">Every version, newest first. Cafe servers download updates by themselves, check their signature and install them when nobody is playing. Stations then update themselves.</p>
-    <p class="latest">Latest version: <a href="#v2026.12.13-1655">2026.12.13-1655</a></p>
+    <p class="latest">Latest version: <a href="#v2026.12.13-2157">2026.12.13-2157</a></p>
     <div class="months">
 <!-- releases: newest first, added by CafeOS scripts\website-notes.ps1 -->
     <details class="month" id="m2026-12" open>
-      <summary><span class="m-name">December 2026</span> <span class="m-count">15 versions</span></summary>
+      <summary><span class="m-name">December 2026</span> <span class="m-count">16 versions</span></summary>
       <div class="rels">
+    <article class="rel" id="v2026.12.13-2157">
+      <h2><a href="#v2026.12.13-2157">2026.12.13-2157</a></h2><time datetime="2026-12-13">13 December 2026</time>
+      <ul>
+      <li>Billing fixes: the cost of a running session is now counted when money is paid out, a sale is voided or a voucher is used; a time offer already played can&#39;t be taken off a bill; a reservation nobody came for ends as a no-show.</li>
+      <li>Reports: cancelled orders and sold vouchers are counted correctly in product and shift reports.</li>
+      <li>Guest price: the price shown for guests follows happy hour and price zones.</li>
+      <li>Buying time: a station can buy time only when &quot;Buy time at the station&quot; is on.</li>
+      <li>Buttons: pressing a sale button twice no longer sells twice.</li>
+      <li>Station screen: nothing from the last player stays behind, and chat updates while you type.</li>
+      <li>Stations: maintenance survives a server restart, playing time stays right after a station restart, staff actions no longer freeze the screen when the server is unreachable, and &quot;Close apps&quot; during a session keeps the player signed in to their game accounts.</li>
+      <li>Network settings: a change that fails now switches the station back to its old settings.</li>
+      <li>Server: choosing a folder no longer pauses the whole server, backups are always written completely, a slow backup folder no longer stalls it, and HTTPS keeps working when the server gets a new address.</li>
+      <li>Restoring a backup: an activated prepaid code and used invoice numbers are kept.</li>
+      <li>Removing CafeOS: the data copy on the Desktop now works, and nothing is removed if it fails.</li>
+      <li>Setup and updates: an older setup file no longer replaces a newer CafeOS, and CafeOS is not installed into a folder that holds other files.</li>
+      <li>Games and drivers: cleaning the game list keeps programs you added by hand, and queued driver installs are no longer lost.</li>
+      <li>Operator panel: the next operator no longer sees what the last one had open.</li>
+      </ul>
+    </article>
     <article class="rel" id="v2026.12.13-1655">
       <h2><a href="#v2026.12.13-1655">2026.12.13-1655</a></h2><time datetime="2026-12-13">13 December 2026</time>
       <ul>
