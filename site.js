@@ -258,6 +258,8 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
   function say(text, err) { st.hidden = false; st.textContent = text; st.className = 'cform-status' + (err ? ' err' : ''); }
   f.addEventListener('submit', function (e) {
     e.preventDefault();
+    var msg = f.elements.message;
+    if (msg.required && !msg.value.trim()) { msg.value = ''; f.reportValidity(); return; } // spaces alone pass "required"
     var d = {}; new FormData(f).forEach(function (v, k) { if (v !== '') d[k] = v; }); // skip empty optional fields
     if (d._honey) return; // bots fill in the hidden field
     delete d._honey;
@@ -300,7 +302,8 @@ function track(ev, where) {
       dv: window.matchMedia('(pointer: coarse)').matches ? (Math.min(screen.width, screen.height) >= 600 ? 'tablet' : 'phone') : 'computer',
       tz: Intl.DateTimeFormat().resolvedOptions().timeZone || '', bl: navigator.language || ''
     }, body = JSON.stringify(d);
-    if (!(navigator.sendBeacon && navigator.sendBeacon(STATS_URL, body))) fetch(STATS_URL, { method: 'POST', body: body, mode: 'no-cors', keepalive: true });
+    // not sendBeacon: that would send along the visitor's Google cookies, and the privacy page promises none
+    fetch(STATS_URL, { method: 'POST', body: body, mode: 'no-cors', credentials: 'omit', keepalive: true }).catch(function () {});
   } catch (err) {}
 }
 (function () {
@@ -325,7 +328,7 @@ function track(ev, where) {
 // CafeOS updates page: a link to a version in a closed month opens that month
 (function () {
   function show() {
-    var el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    var el = location.hash && document.getElementById(location.hash.slice(1)); // ids are plain ASCII
     var m = el && el.closest && el.closest('details.month');
     if (m && !m.open) { m.open = true; el.scrollIntoView(); }
   }

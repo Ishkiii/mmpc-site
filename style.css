@@ -52,7 +52,7 @@ section { position: relative; padding: clamp(80px, 9vw, 128px) 0; }
 h1, h2, h3, h4 { font-family: var(--sans); margin: 0; text-wrap: balance; }
 h2 { font-weight: 800; font-size: clamp(30px, 4vw, 54px); line-height: 1.08; letter-spacing: -.025em; text-transform: uppercase; margin-bottom: 20px; }
 h3 { font-weight: 700; font-size: 18px; line-height: 1.3; letter-spacing: -.005em; }
-h4 { font: 500 12px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--violet-text); }
+h4, .foot h3 { font: 500 12px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--violet-text); }
 .sub { color: var(--ink-2); font-size: 17.5px; max-width: 60ch; margin: 0; }
 .sub a { color: var(--pink-text); }
 .center { text-align: center; margin-inline: auto; }
@@ -494,6 +494,15 @@ h2.rv:not(.in)::before { transform: scaleX(0); }
   .mbar .btn { min-height: 48px; padding: 0 8px; gap: 8px; font-size: 14px; }
   .hero .credits li { font-size: 12.5px; }
   .toast { bottom: 86px; }
+}
+/* 320px phones: "Besplatna proba" filled its bottom-bar button edge to edge */
+@media (max-width: 360px) {
+  .mbar .btn { font-size: 13px; gap: 6px; padding: 0 4px; }
+  .brand small { font-size: 10px; letter-spacing: 0; } /* keeps the line under the logo on one line */
+}
+/* printing: sections not scrolled to yet must not come out blank */
+@media print {
+  .rv:not(.in), .rv:not(.in)::before, .rv:not(.in)::after { opacity: 1 !important; transform: none !important; filter: none !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
