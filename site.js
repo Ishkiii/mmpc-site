@@ -197,8 +197,12 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
   if (!box.showModal) return; // very old browsers: the pictures just show
   var cur = 0;
   function visible() { return figs.filter(function (f) { return !f.hidden; }); }
-  function open(n) { var v = visible(); if (!v.length) return; cur = (n + v.length) % v.length; box.querySelector('img').src = v[cur].querySelector('img').src; box.querySelector('p').textContent = v[cur].querySelector('figcaption').textContent; if (!box.open) box.showModal(); }
-  figs.forEach(function (f) { f.addEventListener('click', function () { open(visible().indexOf(f)); }); });
+  function open(n) { var v = visible(); if (!v.length) return; cur = (n + v.length) % v.length; box.querySelector('img').src = v[cur].querySelector('img').src; box.querySelector('img').alt = v[cur].querySelector('figcaption').textContent; box.querySelector('p').textContent = v[cur].querySelector('figcaption').textContent; if (!box.open) box.showModal(); }
+  figs.forEach(function (f) {
+    f.tabIndex = 0; f.setAttribute('role', 'button');
+    f.addEventListener('click', function () { open(visible().indexOf(f)); });
+    f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(visible().indexOf(f)); } });
+  });
   box.addEventListener('click', function (e) { if (e.target === box || e.target.className === 'x') box.close(); });
   document.addEventListener('keydown', function (e) { if (!box.open) return; if (e.key === 'ArrowRight') open(cur + 1); if (e.key === 'ArrowLeft') open(cur - 1); });
 })();
