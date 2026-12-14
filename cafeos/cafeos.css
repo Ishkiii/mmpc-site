@@ -5,6 +5,9 @@
 .shot .mock-top { margin: 2px 4px 10px; }
 .shot img { width: 100%; height: auto; border-radius: 12px; }
 
+/* seven links: tighter just above the menu-button width, so they stay on one line */
+@media (min-width: 1081px) and (max-width: 1180px) { .nav { gap: 12px; } .links a { padding: 8px 8px; font-size: 13px; white-space: nowrap; } }
+
 /* features: glass cards in three columns */
 #mogucnosti .grid, #features .grid { margin-top: 34px; }
 
