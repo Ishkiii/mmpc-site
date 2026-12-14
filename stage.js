@@ -21,7 +21,7 @@ function build() {
   const wideMq = matchMedia('(min-width: 961px)');
   const hero = host.closest('section') || host;
   const PINK = new THREE.Color(0xff3fd1), VIOLET = new THREE.Color(0x8b4dff), BLUE = new THREE.Color(0x45b4ff), WHITE = new THREE.Color(0xffffff);
-  const GROUND = 0x07050d, TAU = Math.PI * 2;
+  const GROUND = 0x0a0a0b, TAU = Math.PI * 2;
   const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   const damp = (k, dt) => 1 - Math.exp(-k * dt);
 

@@ -81,3 +81,11 @@
 .month .rel { background: rgba(255, 255, 255, .025); }
 .rel li { overflow-wrap: anywhere; } /* release notes carry long file and class names */
 @media (max-width: 560px) { .month > summary { display: grid; grid-template-columns: 1fr auto; row-gap: 4px; padding: 18px 16px; } .month > summary::after { grid-area: 1 / 2 / 3 / 3; } .month .rels { padding: 0 6px 6px; } .month .rel { padding: 16px 16px; } }
+
+/* black and white, see the same block in ../style.css: hover light stays neon */
+.shot { background: linear-gradient(180deg, rgba(30, 30, 34, .75), rgba(12, 12, 14, .92)); box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .9), 0 0 90px -30px rgba(255, 255, 255, .22); }
+.steps li::before { background-image: var(--white-grad); }
+.ok-list li::before, .plan ul li::before { background: #fff; box-shadow: none; }
+.plan.hot { border-color: rgba(255, 255, 255, .55); box-shadow: 0 0 70px -28px rgba(255, 255, 255, .45), inset 0 0 0 1px rgba(255, 255, 255, .12); }
+.month[open] { border-color: rgba(255, 255, 255, .3); background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .01) 260px); }
+.month[open] > summary::after { border-color: rgba(255, 255, 255, .5); }

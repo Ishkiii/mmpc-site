@@ -532,3 +532,66 @@ h2.rv:not(.in)::before { transform: scaleX(0); }
 .notfound { min-height: 100vh; display: grid; align-items: center; padding: 80px 0; }
 .notfound h1 { margin: 22px 0 12px; font-size: clamp(36px, 6vw, 72px); }
 .notfound .cta { margin-top: 28px; }
+
+/* BLACK AND WHITE: what sits still is black, white and grey. Neon stays on what moves or lights up under the pointer (3D bench,
+   headline sheen, scroll line, radar, route spark, contact floor, live demo panel, hover light). Delete this block and the one
+   in cafeos/cafeos.css to get the all-neon page back. */
+:root {
+  --ground: #0a0a0b; --deep: #121214; --bg2: #0e0e10; --panel2: #18181b; --card-2: #18181b;
+  --rule: rgba(255, 255, 255, .11); --rule-2: rgba(255, 255, 255, .2);
+  --ink: #f5f5f6; --ink-2: #b6b7bd; --ink-3: #92939b; --ice: #f0f1f3;
+  --pink-text: #fff; --violet-text: #c9cad0;
+  --white-grad: linear-gradient(90deg, #fff, #9a9ea8);
+}
+html { scrollbar-color: #3a3a40 var(--ground); }
+::selection { background: #fff; color: #000; }
+::-webkit-scrollbar-thumb { background: #3a3a40; }
+::-webkit-scrollbar-thumb:hover { background: #6b6d75; }
+#g-brand stop:first-child { stop-color: #fff; }
+#g-brand stop:last-child { stop-color: #a9aeb9; }
+rect[fill="#0e0a17"] { fill: #101012; stroke: #2e2e33; } /* the frame of the logo symbol, inside <use> */
+/* the main button is white and the neon slides in under the pointer */
+.btn.primary { color: #0b0b0d; background: linear-gradient(90deg, #fff, #e2e5ea 33%, #d01fa8 55%, #8f3cf0 72%, #2a72c8) 0 0 / 300% 100%; background-origin: border-box; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 14px 40px -16px rgba(255, 255, 255, .45); }
+.btn.primary:hover { color: #fff; background-position: 100% 0; }
+.badge { color: #0b0b0d; background: linear-gradient(90deg, #fff, #dfe2e8); box-shadow: 0 8px 24px -8px rgba(255, 255, 255, .4); }
+.fab { color: #0b0b0d; background: linear-gradient(135deg, #fff, #d9dce2); box-shadow: 0 12px 36px -10px rgba(255, 255, 255, .45); }
+.fab:hover { color: #fff; }
+.topbar { background: rgba(255, 255, 255, .04); }
+header.top { background: rgba(10, 10, 11, .8); }
+header.top.open, header.top.open.clear { background: rgba(10, 10, 11, .97); }
+header.top.open .links { background: var(--ground); }
+.links, .menu { background: rgba(22, 22, 25, .55); }
+.lang a[aria-current] { background: rgba(255, 255, 255, .16); }
+.plabel { text-shadow: 0 2px 14px #0a0a0b, 0 0 4px #0a0a0b; }
+@media (min-width: 961px) { .stage::after { background: linear-gradient(90deg, rgba(10, 10, 11, .88), rgba(10, 10, 11, .55) 30%, transparent 52%), linear-gradient(180deg, rgba(10, 10, 11, .6), transparent 18%, transparent 82%, var(--ground)); } }
+.trust li, .credits li { background: rgba(20, 20, 23, .6); }
+.tagline::before, .feat li::before { background: var(--white-grad); box-shadow: none; }
+.why { background: radial-gradient(ellipse 45% 45% at 85% 55%, rgba(255, 255, 255, .05), transparent 70%); }
+.hero { background: radial-gradient(ellipse 50% 70% at 80% 30%, rgba(255, 255, 255, .07), transparent 70%); }
+.glyph::after { background: #151518; }
+.node::after { background: #18181b; }
+.svc li::before { background: linear-gradient(90deg, transparent, #fff, #9a9ea8, transparent); opacity: .45; }
+.mock { background: linear-gradient(180deg, rgba(30, 30, 34, .75), rgba(12, 12, 14, .92)); }
+.tile { background: rgba(6, 6, 7, .6); }
+.tile svg { color: #4a4b52; }
+.dots i { background: #3a3a40; }
+/* lit parts of moving things keep their neon although the text colours above turned white */
+.plabel b, .glyph, .live { color: #ff8ee6; }
+.tile.busy svg { color: #bfa1ff; }
+.teaser { box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .9), 0 0 90px -30px rgba(255, 255, 255, .25); }
+.lightbox { background: var(--bg2); }
+.lightbox::backdrop { background: rgba(4, 4, 5, .88); }
+.radar .rings { stroke: rgba(255, 255, 255, .14); }
+.radar .ticks { stroke: rgba(255, 255, 255, .3); }
+.radar .town circle { fill: #fff; }
+.faq details[open] { border-color: rgba(255, 255, 255, .35); background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .015)); }
+.faq details[open] summary::after { border-color: rgba(255, 255, 255, .55); }
+.cform { background: linear-gradient(180deg, rgba(30, 30, 34, .6), rgba(12, 12, 14, .85)); }
+.cform input, .cform textarea, .cform select { background-color: rgba(4, 4, 5, .7); }
+.cform input:hover:not(:focus), .cform textarea:hover:not(:focus), .cform select:hover:not(:focus) { border-color: rgba(255, 255, 255, .4); }
+.cform select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9cad0' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
+.cform option { background: #18181b; }
+.toast { background: #151518; border-color: rgba(255, 255, 255, .25); }
+footer::before { background: linear-gradient(90deg, transparent, #fff, #9a9ea8, transparent); box-shadow: 0 0 16px rgba(255, 255, 255, .35); }
+.wordmark { background-image: linear-gradient(90deg, #ff3fd1, #8b4dff, #45b4ff), linear-gradient(rgba(255, 255, 255, .09), rgba(255, 255, 255, .09)); }
+.mbar { background: rgba(10, 10, 11, .94); }
