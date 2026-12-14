@@ -180,17 +180,18 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
   mock.addEventListener('pointerleave', function () { mock.style.removeProperty('--ry'); mock.style.removeProperty('--rx'); });
 })();
 
-// CafeOS gallery: tries .jpg, .png then .webp for each picture; hides the ones that don't exist
+// CafeOS gallery: tries .webp, .jpg then .png for each picture (the first one found wins); hides the ones that don't exist
 (function () {
   var figs = [].slice.call(document.querySelectorAll('#gallery figure'));
   if (!figs.length) return;
-  var exts = ['.jpg', '.png', '.webp'], pending = figs.length, shown = 0;
+  var exts = ['.webp', '.jpg', '.png'], pending = figs.length, shown = 0;
   function done() { if (--pending === 0 && shown === 0) { document.getElementById('gallery').hidden = true; document.getElementById('gallery-soon').hidden = false; } }
   figs.forEach(function (f) {
     var img = f.querySelector('img'), i = 0;
     img.alt = f.querySelector('figcaption').textContent;
     img.onload = function () { shown++; done(); };
     img.onerror = function () { if (++i < exts.length) img.src = f.dataset.img + exts[i]; else { f.hidden = true; done(); } };
+    img.loading = 'lazy'; img.decoding = 'async'; // far down the page: fetched only when the visitor gets close
     img.src = f.dataset.img + exts[0];
   });
   var box = document.getElementById('lightbox');
@@ -326,6 +327,48 @@ function track(ev, where) {
     var box = a.closest('section, .topbar, header, .mbar, .fab, footer');
     track(ev, box ? (box.id || box.className.split(' ')[0] || box.tagName.toLowerCase()) : '');
   }, true);
+})();
+
+// faster later visits and page changes: sw.js keeps fonts, pictures and 3D files on the device,
+// and Chrome/Edge fetch a linked page as soon as the pointer rests on its link
+(function () {
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
+  }
+  if (window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+    var s = document.createElement('script');
+    s.type = 'speculationrules';
+    s.textContent = JSON.stringify({ prefetch: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }] });
+    document.head.appendChild(s);
+  }
+})();
+
+// the CafeOS demo panel lives: session clocks count up, and now and then a PC is taken or freed
+(function () {
+  var mock = document.querySelector('.mock');
+  if (!mock || still || !('IntersectionObserver' in window)) return;
+  var tiles = [].slice.call(mock.querySelectorAll('.tile:not(.mnt)')), count = mock.querySelector('.mock-foot b');
+  var first = mock.querySelector('.tile.free');
+  if (!first || !count) return;
+  var freeText = first.lastChild.textContent, timer = 0, ticks = 0;
+  function clock(min) { return Math.floor(min / 60) + ':' + ('0' + min % 60).slice(-2) + ' h'; }
+  function tick() {
+    if (document.hidden) return;
+    var busy = tiles.filter(function (t) { return t.classList.contains('busy'); });
+    busy.forEach(function (t) { var p = t.lastChild.textContent.split(/[: ]/); t.lastChild.textContent = clock(+p[0] * 60 + +p[1] + 1); });
+    if (++ticks % 3) return;
+    // keep the demo room between 2 and 5 busy PCs
+    var free = tiles.filter(function (t) { return t.classList.contains('free'); });
+    var take = busy.length <= 2 || (busy.length < 5 && Math.random() < .5), from = take ? free : busy;
+    var t = from[Math.floor(Math.random() * from.length)];
+    t.className = 'tile ' + (take ? 'busy' : 'free') + ' flip';
+    t.lastChild.textContent = take ? clock(1) : freeText;
+    count.textContent = free.length + (take ? -1 : 1);
+  }
+  new IntersectionObserver(function (es) {
+    clearInterval(timer);
+    if (es[0].isIntersecting) timer = setInterval(tick, 2000);
+  }).observe(mock);
 })();
 
 // CafeOS updates page: a link to a version in a closed month opens that month
