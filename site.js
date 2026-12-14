@@ -291,6 +291,9 @@ function track(ev, where) {
   try {
     if (!STATS_URL || !/(^|\.)mmpc\.info$/.test(location.hostname) || navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(navigator.userAgent)) return;
     if (localStorage.getItem('mmpc-notrack')) return;
+    var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    // automated checkers report US Pacific time (about 3 a day, Dec 2026): their page views are left out, real clicks are not
+    if (ev === 'pv' && tz === 'America/Los_Angeles') return;
     var host = location.hostname.replace(/^www\./, ''), from = '';
     try { from = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (x) {}
     var inside = from === host, q = new URLSearchParams(location.search);
@@ -300,7 +303,7 @@ function track(ev, where) {
       n: ev === 'pv' && !inside ? 1 : 0, // a visit = arriving from outside the site
       l: document.documentElement.lang,
       dv: window.matchMedia('(pointer: coarse)').matches ? (Math.min(screen.width, screen.height) >= 600 ? 'tablet' : 'phone') : 'computer',
-      tz: Intl.DateTimeFormat().resolvedOptions().timeZone || '', bl: navigator.language || ''
+      tz: tz, bl: navigator.language || ''
     }, body = JSON.stringify(d);
     // not sendBeacon: that would send along the visitor's Google cookies, and the privacy page promises none
     fetch(STATS_URL, { method: 'POST', body: body, mode: 'no-cors', credentials: 'omit', keepalive: true }).catch(function () {});
