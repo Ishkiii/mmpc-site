@@ -79,4 +79,5 @@
 .month > summary:hover::after { border-color: rgba(69, 180, 255, .7); }
 .month .rels { padding: 0 12px 12px; }
 .month .rel { background: rgba(255, 255, 255, .025); }
+.rel li { overflow-wrap: anywhere; } /* release notes carry long file and class names */
 @media (max-width: 560px) { .month > summary { display: grid; grid-template-columns: 1fr auto; row-gap: 4px; padding: 18px 16px; } .month > summary::after { grid-area: 1 / 2 / 3 / 3; } .month .rels { padding: 0 6px 6px; } .month .rel { padding: 16px 16px; } }
