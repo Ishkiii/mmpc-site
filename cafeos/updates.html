@@ -48,12 +48,21 @@
   <div class="wrap">
     <h1>What's new <span class="hl">in CafeOS</span></h1>
     <p class="lead">Every version, newest first. Cafe servers download updates by themselves, check their signature and install them when nobody is playing. Stations then update themselves.</p>
-    <p class="latest">Latest version: <a href="#v2026.12.15-1605">2026.12.15-1605</a></p>
+    <p class="latest">Latest version: <a href="#v2026.12.15-1800">2026.12.15-1800</a></p>
     <div class="months">
 <!-- releases: newest first, added by CafeOS scripts\website-notes.ps1 -->
     <details class="month" id="m2026-12" open>
-      <summary><span class="m-name">December 2026</span> <span class="m-count">23 versions</span></summary>
+      <summary><span class="m-name">December 2026</span> <span class="m-count">24 versions</span></summary>
       <div class="rels">
+    <article class="rel" id="v2026.12.15-1800">
+      <h2><a href="#v2026.12.15-1800">2026.12.15-1800</a></h2><time datetime="2026-12-15">15 December 2026</time>
+      <ul>
+      <li>Riot Games deployments: a new option sends a Riot game or the Riot Client to every PC and writes the Riot install records there, so the Riot Client does not install it again; account settings, web cache and logs are never sent, and file times are kept exact.</li>
+      <li>Epic Games deployments: games whose build name differs from the launcher&#39;s (Rocket League) are recognised, the launcher&#39;s own path style is kept, and an optional Deep check proves the server&#39;s copy file by file against Epic&#39;s manifest.</li>
+      <li>Doctor line per PC: after an Epic or Riot deployment each PC checks what its launcher will find (records, version, files, leftovers of an update) and the result shows next to the run in Activity.</li>
+      <li>Easier Add game or folder form: one &quot;What are you sending?&quot; list (folder or file, Epic Games, Riot Games) with a short explanation of each; a Riot folder is recognised automatically.</li>
+      </ul>
+    </article>
     <article class="rel" id="v2026.12.15-1605">
       <h2><a href="#v2026.12.15-1605">2026.12.15-1605</a></h2><time datetime="2026-12-15">15 December 2026</time>
       <ul>
