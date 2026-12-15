@@ -48,12 +48,20 @@
   <div class="wrap">
     <h1>What's new <span class="hl">in CafeOS</span></h1>
     <p class="lead">Every version, newest first. Cafe servers download updates by themselves, check their signature and install them when nobody is playing. Stations then update themselves.</p>
-    <p class="latest">Latest version: <a href="#v2026.12.14-1235">2026.12.14-1235</a></p>
+    <p class="latest">Latest version: <a href="#v2026.12.15-1604">2026.12.15-1604</a></p>
     <div class="months">
 <!-- releases: newest first, added by CafeOS scripts\website-notes.ps1 -->
     <details class="month" id="m2026-12" open>
-      <summary><span class="m-name">December 2026</span> <span class="m-count">21 versions</span></summary>
+      <summary><span class="m-name">December 2026</span> <span class="m-count">22 versions</span></summary>
       <div class="rels">
+    <article class="rel" id="v2026.12.15-1604">
+      <h2><a href="#v2026.12.15-1604">2026.12.15-1604</a></h2><time datetime="2026-12-15">15 December 2026</time>
+      <ul>
+      <li>Transfer check: programs and libraries (exe, dll, bat and similar) are verified by SHA-256 while they are written, from the server and from another PC. A changed file is refused and taken from the server instead. Game data is never scanned, so speed is unchanged.</li>
+      <li>PC-to-PC source: a station only copies from a PC on the cafe&#39;s own network (private addresses).</li>
+      <li>Uploads: two uploads of the same new file at the same time now both finish.</li>
+      </ul>
+    </article>
     <article class="rel" id="v2026.12.14-1235">
       <h2><a href="#v2026.12.14-1235">2026.12.14-1235</a></h2><time datetime="2026-12-14">14 December 2026</time>
       <ul>
