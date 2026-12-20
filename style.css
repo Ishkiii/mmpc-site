@@ -595,3 +595,4 @@ header.top.open .links { background: var(--ground); }
 footer::before { background: linear-gradient(90deg, transparent, #fff, #9a9ea8, transparent); box-shadow: 0 0 16px rgba(255, 255, 255, .35); }
 .wordmark { background-image: linear-gradient(90deg, #ff3fd1, #8b4dff, #45b4ff), linear-gradient(rgba(255, 255, 255, .09), rgba(255, 255, 255, .09)); }
 .mbar { background: rgba(10, 10, 11, .94); }
+.svc h3 a { color: inherit; text-decoration: none; }
