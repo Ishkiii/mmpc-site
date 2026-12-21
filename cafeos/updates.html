@@ -637,184 +637,47 @@
       <span id="v2026.11.12-1824"></span><span id="v2026.11.12-1544"></span><span id="v2026.11.12-1538"></span><span id="v2026.11.12-1527"></span><span id="v2026.11.12-1520"></span><span id="v2026.11.12-1513"></span><span id="v2026.11.12-1457"></span><span id="v2026.11.12-1428"></span><span id="v2026.11.12-1346"></span><span id="v2026.11.12-1345"></span><span id="v2026.11.12-1244"></span><span id="v2026.11.12-1237"></span><span id="v2026.11.12-1217"></span><span id="v2026.11.12-1214"></span><span id="v2026.11.12-1208"></span><span id="v2026.11.12-1200"></span><span id="v2026.11.12-1154"></span><span id="v2026.11.12-1151"></span><span id="v2026.11.12-1148"></span><span id="v2026.11.12-1141"></span><span id="v2026.11.12-1131"></span><span id="v2026.11.12-1129"></span><span id="v2026.11.12-1124"></span><span id="v2026.11.12-0912"></span><span id="v2026.11.12-0907"></span><span id="v2026.11.12-0902"></span><span id="v2026.11.12-0852"></span><span id="v2026.11.12-0825"></span><span id="v2026.11.12-0328"></span><span id="v2026.11.12-0021"></span><span id="v2026.11.12-0015"></span>
       <h2><a href="#v2026.11.12-1916">2026.11.12-1916</a></h2><time datetime="2026-11-12">12 November 2026</time>
       <ul>
-      <li>PC-to-PC game updates: one PC can now send the game to several PCs at the same time - choose 1 to 4 when you start (default 2, your last choice is remembered)</li>
-      <li>PC-to-PC: waiting PCs say why, and the running update shows how many copies go at once from each PC</li>
-      <li>PC-to-PC: Epic Games records are written with a few retries, so a briefly locked file no longer fails a copy</li>
-      <li>Stations (agent 2.72): the End maintenance bar is now at the top centre of the screen (you can still drag it)</li>
-      <li>Stations (agent 2.71): fixed the blinking taskbar and &quot;Activate Windows&quot; note - CafeOS now closes Windows Explorer the clean way, so Windows no longer keeps starting it again</li>
-      <li>If Windows Explorer still keeps coming back on a PC, the station&#39;s Log and the activity list say which program starts it</li>
-      <li>The CafeOS bar no longer hides itself when the Windows desktop is in front</li>
-      <li>Catalog → Apps &amp; Games: one-click 🙈 Hide / 👁 Show button on every game and app (administrators)</li>
-      <li>New &quot;On stations&quot; column shows whether each game or app is visible or hidden on the stations</li>
-      <li>Long program paths wrap, so the row buttons always stay on screen</li>
-      <li>Fix (agent 2.70): an old copy of CafeOS left in another folder on a PC (e.g. PC-14) is closed by the PC&#39;s real CafeOS, at start and every minute. That old copy showed the old staff window with a username, hid CafeOS&#39;s own windows, took commands meant for the PC and sent its old game list, so the library showed programs the PC doesn&#39;t have (Brave)</li>
-      <li>The activity log says where such a copy was found (that folder can be deleted); its autostart entry in the players&#39; account is removed</li>
-      <li>Stations → Log: when the library lists a program by name (e.g. brave.exe), the log says where it was found on that PC</li>
-      <li>Fix (agent 2.69): the CafeOS service on stations (&quot;file service STOPPED&quot; in the panel) is started again within 5 minutes whenever it stops, by a small Windows scheduled task the service sets up for itself. It also covers PCs where the player&#39;s CafeOS was not allowed to start it, and PCs switched on after a Fast startup shutdown (Windows does not start services again then)</li>
-      <li>The service tells Windows it has started sooner, so a slow start at boot no longer leaves it stopped</li>
-      <li>Stations → Log: shows why the service could not be started and Windows&#39; own records of the service (started, stopped, crashed, start timed out); the activity log also says once when a stopped service could not be started</li>
-      <li>A PC whose service is stopped right now: press Restart for it once (a real restart starts the service; from then on the new check keeps it running)</li>
-      <li>Agent 2.68: Restart (Ctrl+Alt+Shift+R) and Shut down (Ctrl+Alt+Shift+S) at a PC now ask only for the master password, like the staff window (Ctrl+Alt+Shift+A) - no operator username any more</li>
-      <li>With the server reachable, a player&#39;s running session ends properly first and the activity log shows &quot;restarted / shut down at the PC with the master password&quot;; without the server the PC still restarts / shuts down</li>
-      <li>Fix (agent 2.67): on some PCs the staff window (Ctrl+Alt+Shift+A) minimised itself at once on a free PC, so Maintenance could not be reached. The cause was a second CafeOS agent running on that PC (left over from a restart); each one hid the other&#39;s windows. Now only one agent runs per PC: a newly started agent closes any older one</li>
-      <li>Fix: when a player locks their own PC, CafeOS&#39;s restart / shut down window (Ctrl+Alt+Shift+R / S) is no longer minimised, and the staff window keeps the keyboard while you type the master password</li>
-      <li>Safety check after the PC-to-PC release (agent 2.66)</li>
-      <li>PC-to-PC: a PC that hands a game on stops sending files as soon as the store&#39;s launcher is opened on it (a player signed in), so the launcher can never patch the game while it is copied; the other PC then takes it from another PC</li>
-      <li>PC-to-PC: a copy that waited too long behind other deployments on a PC is started again cleanly instead of waiting 10 minutes on a closed share</li>
-      <li>Deploy: progress reports no longer slow down the download when the server PC is slow or switched off</li>
-      <li>Server: a rare crash at the very first start (power plan set up while the database was still loading) is fixed; the activity log is now safe to write from background tasks (Gizmo import, network change)</li>
-      <li>Server: if it ever stops because of an error, the reason is written to data\server.log and the latest sales are saved before the service starts again</li>
-      <li>New: PC-to-PC game updates (agent 2.65). In Catalog → Apps &amp; Games (&quot;Games that need an update&quot;), an outdated game can be copied from a cafe PC that already has the newest version instead of downloading it again on every PC</li>
-      <li>CafeOS checks the latest version online first (Steam, Fortnite, Battle.net); PC-to-PC starts only from PCs that have it. If no PC has it, the panel names the PC closest to the latest version, so you update only that one through its launcher</li>
-      <li>Each updated PC becomes a source too, so the copy spreads quickly; every source PC sends to one PC at a time so the network stays usable</li>
-      <li>Works with Epic (Fortnite, Rocket League and others), Steam, Battle.net and other games; Epic and Steam records are updated so the launchers see the new version without downloading</li>
-      <li>Only free PCs take part. If a player signs in on a PC that is being updated, the copy pauses and continues later; that game shows &quot;Updating&quot; on the PC until it is done</li>
-      <li>Transfers continue where they stopped after a break, and failed PCs are retried (up to 3 times). A run can be stopped from the panel at any time</li>
-      <li>Stations open TCP port 47017 for other cafe PCs only (local network); old agents keep working and simply do not take part until they update</li>
-      <li>Agent 2.64 shows its right version number in the panel (same changes as 2026.11.12-1345)</li>
-      <li>Deploy is much faster with game folders that have many small files: stations now fetch 8 small files at a time, and big files are written to disk while the next block arrives (agent 2.64)</li>
-      <li>Deploy continues where it stopped: a big file that breaks off (network drop, server restart, PC restart) keeps what already arrived and the next try fetches only the rest</li>
-      <li>A deployment that was running when a station restarted starts again by itself after the restart, and skips the files that were already copied</li>
-      <li>Short network or server breaks during a deploy are waited out (up to 10 minutes without progress) instead of failing the file</li>
-      <li>CafeOS Manager no longer closes and reopens itself after every update - only when the Manager itself got new features (it restarts one last time with this update)</li>
-      <li>CafeOS Manager closes cleanly when it does restart, and any error is written to a log instead of closing it</li>
-      <li>Stations (agent 2.63): Maintenance with the master password while the PC can&#39;t reach the server now shows the Windows desktop at once (it showed a black screen)</li>
-      <li>CafeOS Manager: opening it replaces an old CafeOS Manager window in Edge with its own window, which prints straight to the chosen printers (no print window)</li>
-      <li>Your data (products, users, sales, settings) is untouched - updates keep it and back it up first</li>
-      <li>Settings - Printing: &quot;Print without the print window&quot; switch for counter PCs whose CafeOS Manager opens in an Edge window, with the steps right under it</li>
-      <li>CafeOS Manager prints receipts straight to the printer also when the panel switched to the server&#39;s HTTPS address (before, the print window opened every time)</li>
-      <li>If the print window still opens in CafeOS Manager, a message says why and what to change</li>
-      <li>Stations: new &quot;Restart all PCs&quot; button next to &quot;Turn off all PCs&quot; - restarts every PC that is on (sessions end first, you confirm before)</li>
-      <li>Stations (agent 2.62): if the CafeOS file service is stopped and can&#39;t be started again, the station log says why</li>
-      <li>Stations (agent 2.61): the CafeOS file service no longer stays STOPPED - it starts faster, Windows restarts it after any error, and the station&#39;s CafeOS starts it again by itself if it is stopped</li>
-      <li>Stations whose service is stopped right now get this update after one restart (Stations - Restart)</li>
-      <li>Transactions: opening a document shows the receipt exactly as it prints (your Receipt look from Settings - Printing); &quot;A4 invoice&quot; switches to the full A4 invoice</li>
-      <li>Croatian texts for the new printing options</li>
-      <li>Printing: receipts and roll reports start at the top of the paper - no more blank paper above the header and below the footer on receipt printers</li>
-      <li>CafeOS Manager: the exact receipt length goes straight to the printer, so the receipt is never centred on a longer paper</li>
-      <li>Printing: short receipts (e.g. Transactions - Print receipt with one item) no longer come out in landscape - always the normal upright 80 mm / 58 mm receipt</li>
-      <li>Stations (agent 2.60): CafeOS always starts, even while the previous copy is still closing after an update or restart (it could stop at start before)</li>
-      <li>Stations: if CafeOS hits an error on a PC, it is shown in the panel&#39;s Activity list and written to the station log instead of CafeOS closing silently</li>
-      <li>Stations: no restart loop at start when a virus scanner holds the CafeOS file right after an update</li>
-      <li>Printing: new receipt paper &quot;A4 / Letter sheet (office printer)&quot; - receipts print at the top of the sheet instead of in the middle of the page</li>
-      <li>CafeOS Manager: on an office printer (A4 / Letter) roll printouts start at the top of the sheet</li>
-      <li>Settings - Printing: the previews no longer flicker, and the roll preview is as long as the printout</li>
-      <li>Transactions printed on the receipt roll: a compact list (two short lines per document)</li>
-      <li>Settings → Sounds: choose the voice of the spoken alerts - &quot;AI assistant (British, male)&quot; or &quot;Classic (female)&quot;. ▶ Listen plays a sample; stations switch at once</li>
-      <li>New voice for all spoken alerts (welcome, time warnings, orders, messages, reservations): a calm British male &quot;AI assistant&quot; voice with a soft interface blip, in place of the female voice</li>
-      <li>Stations pick up the new sounds by themselves (no restart needed)</li>
-      <li>Settings → Sounds: the page no longer jumps around while &quot;Speaker on this PC&quot; is shown (the card was redrawn empty on every refresh)</li>
-      <li>Game version checker: each station now reports the version of every game it has (Steam, Epic, Battle.net and other games). When a PC has an older version than the others, or Steam says an update is waiting, the panel warns you: a bar on Stations, a 🔄 badge on that PC, and a list in Catalog → Apps &amp; Games showing each game, the newest version and which PCs need updating</li>
-      <li>Battle.net games are also checked against Blizzard&#39;s own patch server, so you know about a new patch even when all PCs have the same old version</li>
-      <li>On the station screen, a game that needs an update shows &quot;⚠ Update needed&quot;, so players know before they try to play online</li>
-      <li>Adding a game: new 📄 Browse… button next to the program path. Pick the .exe on a connected station (where the games are) or on the server PC, so there&#39;s no need to type the full path</li>
-      <li>The process to close at logout is filled in from the chosen program automatically (you can still type your own)</li>
-      <li>Station agent 2.59</li>
-      <li>Printing on receipt printers: every receipt and report is printed on a page exactly as wide as the roll (80 or 58 mm) and as long as the printout. Without a printer, Save as PDF now makes a narrow 80 mm PDF instead of a big A4 page.</li>
-      <li>Reports, transaction lists and shift reports print on the receipt roll by default (choose A4 in 🖨 Printing → This PC if this PC has an office printer).</li>
-      <li>🖨 Printing → Reports look: the page margin is shown only for A4; on the roll you set the top, bottom and side margins.</li>
-      <li>CafeOS Manager: printing straight to a receipt printer uses the same roll-sized page.</li>
-      <li>Settings → General → 🖨 Printing: one 💾 Save button. Nothing is saved (and no message pops up) while you change things; the previews show every change at once.</li>
-      <li>Printing: administrators set how printouts look for every counter PC: the receipt&#39;s font, sizes, margins, an extra text under the cafe&#39;s name (opening hours, Wi-Fi …) and what is printed on it (address, phone, tax ID, date, unit prices, tax, paid by, balance, customer, station, served by, footer).</li>
-      <li>Printing: a look for reports and shift reports too: font, text size, A4 and roll margins, and which parts of the shift report are printed, with a preview.</li>
-      <li>Printing: paper and printers stay per PC. In CafeOS Manager you choose the receipt printer and the report printer in the same card.</li>
-      <li>Tables: an order is what is tapped within 2 minutes; after that a new order starts with its own time. Each order shows who took it, so a mistake on the bill is easy to find.</li>
-      <li>Test station: a pretend Test game, to try the Games tab and the ▶ Launch button without a gaming PC.</li>
-      <li>Panel: right-click no longer opens the browser&#39;s menu (Back, Reload, Save as …). Text boxes still have it for Cut, Copy and Paste.</li>
-      <li>Full code check of the server, the panel, the station screen and the station agent (panel and station screens in English and Croatian, admin and operator, 40 PCs + 5 panels at once: no errors, memory steady).</li>
-      <li>Stations (agent 2.58): a game tapped just before the session ends no longer starts after the player is logged out. A big game that is still loading is not opened a second time when tapped again.</li>
-      <li>Stations: the launcher icons on the taskbar are read in the background, so the station screen never waits for them. The End maintenance bar stays on the screen after a resolution change.</li>
-      <li>Station screen: tapping a selected game tile a second time starts it (the first tap shows ▶ Launch).</li>
-      <li>Shift report: Turnover no longer counts sales paid from a member&#39;s balance a second time (that money was already counted with the top-up).</li>
-      <li>Operators: the last administrator can&#39;t be changed to an operator by mistake.</li>
-      <li>Reports: tapping the same game many times counts as one start in Most started games.</li>
-      <li>Croatian: more texts translated (game check, vouchers sold at the counter, time offers on bills, table changes in the activity log, HTTPS warning).</li>
+      <li>PC-to-PC game updates: an outdated game is copied from a cafe PC that already has the newest version instead of being downloaded again, with up to 4 copies at once from one PC</li>
+      <li>Game version check: the panel shows which PCs have an older version of a game, and players see &quot;Update needed&quot; on its tile</li>
+      <li>Deploy: much faster with many small files, and it continues after a network break or a restart</li>
+      <li>CafeOS service: a stopped service on a station starts again by itself, and the log says why it stopped</li>
+      <li>Restart and shut down at a PC: only the master password is needed, and the player&#39;s session ends properly first</li>
+      <li>Restart all PCs: a new button next to Turn off all PCs</li>
+      <li>Receipts: printed exactly as wide and long as they are, at the top of the paper, also on office printers</li>
+      <li>Printing settings: the look of receipts, reports and shift reports is set once for every counter PC, with a preview; printers stay per PC</li>
+      <li>Transactions: a document opens exactly as it prints, or as an A4 invoice</li>
+      <li>CafeOS Manager: no longer restarts after every update, and replaces an old window in Edge</li>
+      <li>Tables: a new order starts after 2 minutes and shows who took it, so a mistake is easy to find</li>
+      <li>Catalog: hide or show a game with one click, and browse for a program on a station when adding it</li>
+      <li>Voice alerts: a new British voice, or the classic one</li>
+      <li>Station stability: an old CafeOS copy left on a PC is closed, CafeOS always starts after an update, and errors show in the panel</li>
+      <li>Server: the latest sales are saved before it restarts after an error</li>
+      <li>Shift report: sales paid from a balance are no longer counted twice in the turnover</li>
+      <li>Fixes: no more blinking taskbar, the staff window stays open on every PC, and more Croatian texts</li>
       </ul>
     </article>
     <article class="rel" id="v2026.11.11-2355">
       <span id="v2026.11.11-2346"></span><span id="v2026.11.11-2315"></span><span id="v2026.11.11-2303"></span><span id="v2026.11.11-2255"></span><span id="v2026.11.11-2249"></span><span id="v2026.11.11-2248"></span><span id="v2026.11.11-2225"></span><span id="v2026.11.11-2223"></span><span id="v2026.11.11-2212"></span><span id="v2026.11.11-2204"></span><span id="v2026.11.11-2155"></span><span id="v2026.11.11-2116"></span><span id="v2026.11.11-1533"></span><span id="v2026.11.11-1529"></span><span id="v2026.11.11-1327"></span><span id="v2026.11.11-1320"></span><span id="v2026.11.11-1316"></span><span id="v2026.11.11-1308"></span><span id="v2026.11.11-1303"></span><span id="v2026.11.11-0832"></span><span id="v2026.11.11-0828"></span><span id="v2026.11.11-0815"></span><span id="v2026.11.11-0805"></span><span id="v2026.11.11-0755"></span><span id="v2026.11.11-0748"></span>
       <h2><a href="#v2026.11.11-2355">2026.11.11-2355</a></h2><time datetime="2026-11-11">11 November 2026</time>
       <ul>
-      <li>Stations: players tapping one game many times no longer leave the PC unable to start anything. Each program is started once, even after many taps, and a program that is already running is brought to the front instead of opening again (agent 2.57).</li>
-      <li>Station screen: tapping a game or launcher tile selects it and shows a ▶ Launch button (it also appears on hover). After a tap the button shows Starting… for a few seconds.</li>
-      <li>Station taskbar: launchers and utilities from the library that are running (Steam, Discord, Battle.net, FACEIT …) show their icon on the right. Clicking an icon opens its window.</li>
-      <li>The small End maintenance bar on a station can be dragged anywhere and stays where it was put.</li>
-      <li>Stability check of the whole app: every page, tab and button of the panel (as administrator and as operator, English and Croatian) and every screen of the stations were run through; 40 PCs and 5 panels at once ran for several minutes without an error or memory growth.</li>
-      <li>Operators: Settings → Maintenance no longer shows two error messages, and the game-scan switch they can&#39;t use is hidden.</li>
-      <li>Croatian: the Turn on PC / BIOS help, the updates text, the game-scan explanation, the &#39;Time from&#39; labels and a few other texts are translated.</li>
-      <li>Stations (agent 2.56): the game scan frees what it uses after reading shortcuts; Deploy files waits long enough when comparing very big game files, and the server reads such a file only once for all PCs.</li>
-      <li>Point of Sale → Tables: the open table&#39;s bill is now a side panel, like the cart. At the top you choose who orders (the table, or a person with a separate bill); below, every order is shown with its time (🕒 22:48 &#183; order 1, 🕒 23:14 &#183; order 2) with − / + and its total, then the payment and Pay whole table. The table tiles get smaller while a table is open, so the products stay in view.</li>
-      <li>Stations (agent 2.55): launchers installed in ProgramData, such as the Wargaming Game Center, may start their helpers and updaters again - CafeOS stopped them, so the launcher flashed and closed.</li>
-      <li>Deploy files: new option &#39;Copy only real differences&#39; (on by default) - a file with the same size but another date is compared by its contents first, and identical files are not sent again. Only what really differs is copied.</li>
-      <li>Updates no longer install by themselves. A new version is still downloaded in the background; the ⬆ Update now button on Stations then shows &quot;&lt;version&gt; ready&quot; (administrators also see a note at the top). Press it when it suits the cafe - sessions only pause for a few seconds.</li>
-      <li>Settings → Maintenance → CafeOS updates: &#39;Install automatically&#39; and the update hours are gone; the choices are Download (you press Install), Only check, or Off.</li>
-      <li>Shift report: shows when the shift started and ended (date and time to the second), how long it lasted and who worked it - on the screen and on the printout.</li>
-      <li>Shift &amp; Cash: the open shift shows who works it and since when, and a live report: turnover, sales, top-ups, payouts, the cash in the drawer, totals by payment method and every item sold summed up (e.g. Coca-Cola x 12). 🖨 Print so far prints it at any time.</li>
-      <li>Ending the shift prints the shift report by itself (with the counted cash and the difference). Every shift in the history has 🖨 Report to see and print it again (operators: their own shifts).</li>
-      <li>Point of Sale: the chosen member shows their prepaid time left and their balance under the name (also in the member search list).</li>
-      <li>Receipts: the printed receipt and invoice show a summary - the same product is one line with its total quantity (the rounds stay on the screen only).</li>
-      <li>Point of Sale and Catalog: bigger, easier category buttons. Administrators change their order with ↔ Arrange (the same order in both).</li>
-      <li>Point of Sale: tap the ☆ on a product (administrators) to put it in ⭐ Favorites, the first category.</li>
-      <li>Point of Sale: time offers can go in the cart together with drinks and snacks - one sale and one receipt for the member chosen as customer (also ＋ Cart on the Time offers tab). Reports still count them as time offers.</li>
-      <li>Point of Sale → Tables: administrators set up the cafe&#39;s tables once (✏ Set up tables): the name of each table, their order, shown to staff or not, and an emoji or a picture. Staff tap a table to open its bill; only administrators add, rename, reorder or switch off tables.</li>
-      <li>Tables are coloured by what is happening: green = free, blue = opened, yellow = ordering, red = no new order for 45 minutes.</li>
-      <li>Tap a table and then the products: they go straight on the table&#39;s bill, no customer or name needed. A separate bill for one person (or a member paying from balance) is still possible.</li>
-      <li>Sounds: Settings → Sounds → Speakers on the stations - choose for each PC which speaker or headset plays the sound alerts and voice messages (or set one speaker on every PC that has it). The players&#39; game sound stays where it is. Needs agent 2.54 (stations update by themselves).</li>
-      <li>Library: a PC no longer shows programs it doesn&#39;t have - a desktop shortcut copied to every PC counts only where its program is installed, and programs added by name only (e.g. brave.exe) are checked on each PC (agent 2.54).</li>
-      <li>Printing: CafeOS Manager now updates itself even while it is open (it restarts into the new version within a minute), so receipts print straight to the printer without the print window.</li>
-      <li>Printing: Settings → General → Printing → Receipt look - choose the receipt font, text size, name/total size, line spacing, bold text and margins, with a live preview.</li>
-      <li>Shift &amp; Cash: every shift starts with an empty drawer (0); no cash amount is asked when the shift starts. The drawer amount is no longer shown in the bottom-left corner (it stays on Shift &amp; Cash).</li>
-      <li>Reports: pick an operator to see what they sold; new table Who sold what (operator, item, quantity, total), also in Print and Export.</li>
-      <li>Operators see only their own sales, transactions and shifts. Every operator&#39;s sales and the Activity log are now permissions an administrator gives (Settings → Operators → Permissions).</li>
-      <li>Background picture: upload one for the stations and the panel, only the stations, or only the panel (Settings → General → Background picture).</li>
-      <li>Reports: the payment methods show as Cash, Card and Member balance (in Croatian too) instead of cash/balance.</li>
-      <li>FACEIT now goes under Utilities in Catalog → Apps &amp; Games and on the stations (it was under Launchers); a section you picked by hand stays.</li>
-      <li>Updates install within 3 hours at the latest (was a day): in the update window or after 2 hours when nobody plays, and after 3 hours even during play (sessions only pause for a few seconds, nobody is logged out)</li>
-      <li>Free PC (nobody signed in): Alt+Tab no longer offers programs left open after logout (e.g. FxSound), and any such program that comes in front is minimised - only the sign-in screen stays</li>
-      <li>Station agent 2.53</li>
-      <li>Test station (from the panel): Ctrl+Alt+Shift+A works there too - the master password switches maintenance on, and a small &quot;End maintenance&quot; button ends it</li>
-      <li>Station in maintenance: a small bar in the bottom-right corner shows who is signed in and their time left (it keeps counting) with an &quot;End maintenance&quot; button</li>
-      <li>Station agent 2.52</li>
-      <li>Maintenance is one mode, whether it is switched on from the panel or at the PC with Ctrl+Alt+Shift+A: either way downloads and installers are allowed, Ctrl+Alt+Del is unlocked and no session can start there</li>
-      <li>Fixed: ending maintenance at the PC (Ctrl+Alt+Shift+A) came back by itself when the panel had switched it on</li>
-      <li>A restart always ends maintenance and brings the PC back to the client, also when maintenance came from the panel</li>
-      <li>Station agent 2.51</li>
-      <li>Operators can press Stations → Update now too (the update settings stay with administrators)</li>
-      <li>Updates never wait for ever: a downloaded update installs in the update window when nobody plays, otherwise after 2 hours at any time when nobody plays, and after a day even during play (sessions only pause for a few seconds)</li>
-      <li>CafeOS Manager prints straight to the printer without the print window: receipts to the receipt printer, reports, lists and A4 invoices to the report printer (Settings → General → Printing, per PC; test receipt and test page buttons; &quot;Windows printers&quot; opens Printers &amp; scanners to add or fix one)</li>
-      <li>New operator permission &quot;Printers&quot; (on by default): operators can choose and fix this PC&#39;s printers and paper</li>
-      <li>Fixed: Settings → Maintenance froze the panel when it is in Croatian</li>
-      <li>Fixed: programs added by hand with a short name (e.g. chrome.exe) were hidden in the station libraries</li>
-      <li>Fixed: a new PC that got an old station&#39;s network address took over that station (name, key, history) - it now joins as its own station</li>
-      <li>Clear messages instead of &quot;Server error&quot; for a wrong number or a broken request</li>
-      <li>Station agent 2.50: the taskbar&#39;s screen area is always set right after a session; deployments count a half-copied file left from an earlier attempt</li>
-      <li>About 50 more Croatian texts (several stations at once, Turn off all, Arrange, Apps &amp; Games, drivers, master password help); master password help text matches how it works now</li>
-      <li>The Matrix theme no longer has the falling &quot;digital rain&quot; - it keeps its green colours.</li>
-      <li>New theme &quot;Windows (dark)&quot; (Settings → General → Theme): Windows 11&#39;s dark look - grey panels, its light-blue accent and font, no neon glow.</li>
-      <li>Catalog → Apps &amp; Games → &quot;🧹 Remove games no PC has&quot;: deletes the games no station found in its last scan (shows the list first). A game that is installed again comes back with the next scan.</li>
-      <li>Catalog → Apps &amp; Games → &quot;♻ Clear list &amp; scan again&quot;: removes every game the scan found and lets the stations find them again (they are shown at once); entries added by hand stay. Optionally brings back games that were deleted on purpose.</li>
-      <li>Stations: tick several stations (the box on each row or tile, or &quot;Select all&quot;) and send one action to all of them: turn on, lock, unlock, close apps, maintenance, restart or shut down.</li>
-      <li>Stations: a red &quot;⏻ Turn off all PCs&quot; button next to &quot;⚡ Turn on all PCs&quot; (asks first and names the players whose session ends).</li>
-      <li>Stations → Order: by IP address, by name (PC 2 before PC 10), or your own order with &quot;✏ Arrange&quot;. The order is the same in every panel.</li>
-      <li>Stations list view: column titles, the IP address, and more stations per screen.</li>
-      <li>The station&#39;s top bar shows where the player&#39;s time comes from right now (&quot;Time from&quot;): the time offer they bought (e.g. 4 hours), prepaid time, or their balance at the hourly rate. The Stations page shows the same.</li>
-      <li>Stations run smoother while a player is signed in (no more mouse skipping or slow menu icons): CafeOS no longer runs above the game&#39;s priority during a session, and its taskbar and window checks no longer wait on a busy game.</li>
-      <li>&quot;Close apps&quot; and logout now really close games protected by anti-cheat (Fortnite, PUBG, Valorant …), which stayed open before; closing no longer freezes the station screen for a few seconds.</li>
-      <li>The Matrix theme&#39;s digital rain rests while a player is signed in (it stays on the lock screen).</li>
-      <li>Settings → Stations → &quot;Main keyboard on the stations&quot;: choose Croatian (Standard) or US English. Every station makes it the main keyboard for the players (added to Windows&#39; list, set as the default, new windows start with it); players can still switch with Alt+Shift.</li>
-      <li>Library: each station shows only the games and programs that are really installed on that PC (from its own game scan), not everything the catalog knows.</li>
-      <li>Point of Sale: a product search box (Products, Tables and Open bills).</li>
-      <li>Games started from a store link (Steam, Epic, Riot) start on the first click: if the launcher was still starting, the station sends the game again once it is up. A second click while a game is starting no longer opens it twice.</li>
-      <li>Station staff windows (Ctrl+Alt+Shift+A / S / R): Cancel and Esc close them again.</li>
-      <li>Stations page: &quot;Add time&quot; on a running session shows the time offers first (one click), with &quot;Other amount (minutes)&quot; for any other time.</li>
-      <li>Program windows that end up off the screen during a session are moved back onto it.</li>
-      <li>Alt+Tab out of a full-screen game no longer makes the game stutter or the mouse lag (the CafeOS taskbar stopped changing the screen area on every switch).</li>
-      <li>Deploy files: Fortnite/Epic games - programs still running from the game folder are closed first, files in use are tried again, and very large .pak files that don&#39;t fit next to the old copy replace it (or a clear &quot;not enough disk space&quot; message is shown).</li>
-      <li>New operator permission &quot;Deploy files&quot;: off for every operator until an administrator ticks it (Settings → Operators → Permissions).</li>
-      <li>CafeOS Manager: optional printing without the print window (Settings → General): after the first receipt the chosen printer is used every time.</li>
-      <li>Settings → Sounds: choose which speaker on this PC plays the panel&#39;s sounds (e.g. not the one playing the cafe&#39;s music).</li>
-      <li>The panel reloads itself after the server updated in the background, so it never keeps running old code.</li>
-      <li>Catalog: changing a game&#39;s section works and stays (already in 2026.11.10-1056 - make sure the cafe&#39;s server has updated).</li>
+      <li>Tables: set up the cafe&#39;s tables once, with names, order and pictures. Colours show what is happening, and products go straight on a table&#39;s bill</li>
+      <li>Point of Sale: product search, favorites, bigger category buttons in your own order, and time offers in the same cart as drinks</li>
+      <li>Shifts: a live report of the open shift, and the full report prints by itself at its end. Every shift starts with an empty drawer</li>
+      <li>Reports: what each operator sold, item by item</li>
+      <li>Operators: they see only their own sales and shifts, with new permissions for deploying files, printers, every operator&#39;s sales and the activity log</li>
+      <li>Printing: CafeOS Manager prints straight to the receipt or report printer, and the receipt&#39;s look can be set with a live preview</li>
+      <li>Several stations at once: tick PCs and send one action to all, turn off all PCs, and sort the list in your own order</li>
+      <li>Launching games: a tile shows a Launch button, many taps start a program only once, and store games start on the first click</li>
+      <li>Station library: each PC shows only the games and programs really installed on it, and outdated entries can be removed</li>
+      <li>Smoother play: no mouse skipping during a session, no stutter after Alt+Tab, and protected games really close at logout</li>
+      <li>Maintenance: one mode, whether started from the panel or at the PC, and a restart always ends it</li>
+      <li>Station taskbar: running launchers show their icons, and the top bar says where the player&#39;s time comes from</li>
+      <li>Sound: choose the speaker for the alerts on each station and on the panel&#39;s PC</li>
+      <li>Look: a new Windows (dark) theme, own background pictures, and Matrix without the falling characters</li>
+      <li>Deploy files: only real differences are sent, and very large game files are handled</li>
+      <li>Keyboard: choose the main keyboard language of the stations</li>
+      <li>Updates: a new version is downloaded in the background and installed when you press Update now</li>
+      <li>Fixes: a new PC no longer takes over a station with the same address, clear messages instead of &quot;Server error&quot;, and many more Croatian texts</li>
       </ul>
     </article>
     <article class="rel" id="v2026.11.10-1056">
@@ -844,64 +707,24 @@
       <span id="v2026.11.09-2157"></span><span id="v2026.11.09-2147"></span><span id="v2026.11.09-2129"></span><span id="v2026.11.09-2122"></span><span id="v2026.11.09-1754"></span><span id="v2026.11.09-1749"></span><span id="v2026.11.09-1744"></span><span id="v2026.11.09-1740"></span><span id="v2026.11.09-1737"></span><span id="v2026.11.09-1730"></span><span id="v2026.11.09-1729"></span><span id="v2026.11.09-1727"></span><span id="v2026.11.09-1713"></span><span id="v2026.11.09-1708"></span><span id="v2026.11.09-1639"></span><span id="v2026.11.09-1627"></span><span id="v2026.11.09-1615"></span><span id="v2026.11.09-1608"></span><span id="v2026.11.09-1344"></span><span id="v2026.11.09-1243"></span><span id="v2026.11.09-1220"></span><span id="v2026.11.09-1212"></span><span id="v2026.11.09-1204"></span><span id="v2026.11.09-1156"></span><span id="v2026.11.09-1138"></span><span id="v2026.11.09-1128"></span>
       <h2><a href="#v2026.11.09-2207">2026.11.09-2207</a></h2><time datetime="2026-11-09">9 November 2026</time>
       <ul>
-      <li>Station setup: monitors are set to their highest refresh rate (e.g. 240 Hz) during setup, not only when the option is on</li>
-      <li>Stations: new option in Settings &gt; Stations - &quot;Run each monitor at its highest refresh rate&quot; (e.g. 240 Hz); fixes a monitor Windows left at 60 Hz</li>
-      <li>Catalog &gt; Apps &amp; Games: change a game or app&#39;s section (category) - a 📁 button on each row moves it, and you can type a new section name to create a section</li>
-      <li>Panel: new option in Settings &gt; General &gt; Security - &quot;Sign out when the panel window is closed&quot; (closing the browser tab/window needs a new sign-in; a normal refresh keeps you signed in)</li>
-      <li>Deploy files: a deployment can now send a single file, not only a whole folder - it is copied into the target folder on each station</li>
-      <li>Station uninstaller: the players&#39; Windows account and its profile are removed reliably (files still locked at uninstall time are cleared at the next start-up, so no leftover C:\Users\&lt;player&gt; folder)</li>
-      <li>Stations: the station panel shows why the CafeOS service is missing - not installed, stopped, disabled, or running but not reaching the server; 📄 Log also includes the service&#39;s own log</li>
-      <li>Stations: &quot;⬆ Update now&quot; (administrators) - gets the newest CafeOS at once: the server installs it right away (running sessions only pause for a few seconds) and free PCs update within a minute; PCs in use update after the player logs out</li>
-      <li>The server now looks for new CafeOS versions every 30 minutes (was every 6 hours)</li>
-      <li>Station screen: the PC icon and name in the bottom left are 3x larger</li>
-      <li>Stations: 📄 Log (administrators) - shows the end of that PC&#39;s CafeOS log in the panel, with Copy, to find problems without going to the PC</li>
-      <li>Station screen: a nicer PC icon in the cafe&#39;s theme colour (the dot shows the server connection), and the CafeOS / agent version is back in small text under the PC name</li>
-      <li>Login screen: the same big PC badge bottom left and CafeOS logo bottom right (the old small logo and PC name there are gone)</li>
-      <li>Station screen: bottom left shows a large PC icon with the PC&#39;s name - green while connected to the server, red with &quot;No connection to server&quot; and the time when not (the version text is gone)</li>
-      <li>Station screen: the CafeOS logo and name in the bottom right corner, above MMPC</li>
-      <li>Stations: master password - set by an administrator in Settings &gt; Stations &gt; Master password. When a station can&#39;t reach the server: Ctrl+Alt+Shift+A, leave the username empty, type the master password - Maintenance (and End maintenance), Unlock 15 min and Shut down / Restart work without the server</li>
-      <li>Maintenance started that way stays on until it is ended at the PC or with End maintenance in the panel (&quot;Maintenance (master password at the PC)&quot; on the Stations page); 5 wrong tries pause it for 5 minutes</li>
-      <li>Catalog &gt; Products: &quot;+ New subgroup&quot; button next to &quot;+ Add product&quot;, and &quot;+ New subgroup in &lt;category&gt;&quot; after a category&#39;s subgroups; the Subgroups boxes are open by default</li>
-      <li>Catalog &gt; Products &gt; Subgroups: create, rename and remove subgroups in a box per category; on a product the subgroup is picked from a dropdown of that category&#39;s subgroups (or a new one is added right there)</li>
-      <li>Server PC: Chrome and Edge get a &quot;CafeOS&quot; folder on the bookmarks bar with the CafeOS panel (for every Windows user of the server PC)</li>
-      <li>&quot;Wake&quot; is now &quot;⚡ Turn on PC&quot; everywhere (Stations, the &quot;⚡ Turn on all PCs&quot; button, Settings &gt; Stations, the activity log and the guides)</li>
-      <li>Station screen: the bottom left corner shows whether the station is connected to the server (green), or not (red, with the time since the last contact)</li>
-      <li>Wake-on-LAN: the panel switches stations really off again (Shut down); Sleep is only used when you choose it in Settings &gt; Stations</li>
-      <li>Wake-on-LAN: every station reports whether it is ready to be switched on over the network (network card armed, Fast startup, sleep, board) in Settings &gt; Stations &gt; Wake-on-LAN, with problems marked; the activity log shows how each station was switched off</li>
-      <li>Wake-on-LAN: a 3-step checklist per PC in Settings &gt; Stations (network port light test, BIOS settings for MSI, ASUS, Gigabyte and ASRock)</li>
-      <li>Deploy files &gt; Graphics drivers: download the latest NVIDIA Game Ready driver (or any NVIDIA / AMD driver link) to the server once, then install it silently on the stations you tick - to fix a broken driver on one PC or update all of them; it waits until nobody is playing, can restart the PC afterwards, and shows each station&#39;s progress</li>
-      <li>Stations report their graphics card and driver version (Deploy files &gt; Graphics drivers)</li>
-      <li>Stations: a station that is switched off shows as offline within 15 seconds (was over a minute), and at once when you shut it down or restart it from the panel</li>
-      <li>Wake-on-LAN: new setting in Settings &gt; Stations - &quot;When the panel turns a station off&quot;: Sleep (recommended - waking works without BIOS changes, also with &quot;Wake Up Event By: OS&quot;) or Shut down; each station now reports its board and network card wake status in that card</li>
-      <li>Wake-on-LAN: only the magic packet wakes a station (normal network traffic and a bumped mouse don&#39;t), and it wakes straight into CafeOS</li>
-      <li>View / Control: much less lag (more connections, no network delay, up to 15 pictures per second while controlling)</li>
-      <li>Games: launchers of classic games are allowed (e.g. Red Alert launcher_.exe - Westwood .mix, Blizzard .mpq and similar game data are recognised)</li>
-      <li>Station screen: the price per hour is no longer shown</li>
-      <li>Point of Sale: time offers no longer appear inside a category or subgroup on Open bills / Tables (only under All)</li>
-      <li>Point of Sale &gt; Voucher: Edit vouchers - add, change or remove the voucher buttons and their prices</li>
-      <li>Catalog: search in every list (products, time offers, rewards, apps &amp; games) - every word counts, accents don&#39;t matter (cev finds Ćevapi), matches highlighted; category and subgroup chips with counts, and a Show filter (available, not available, counter only, low stock, combined drinks, new or hidden games)</li>
-      <li>Import from Gizmo: choose what happens to entries CafeOS already has - keep them, replace them with the backup (balance, prepaid time, prices, stock...; passwords stay), or add them again as double entries (a member gets a free username such as marko_2)</li>
-      <li>Products: Hide from customer screen - a product can be sold at the counter only (not shown or orderable on the stations)</li>
-      <li>Products: subgroups inside a category (e.g. Alcohol &gt; Whiskey), in POS and on the stations</li>
-      <li>Settings &gt; Sounds: English voice alerts for important events (5 minutes remaining, 1 minute left, time up, new announcement, message from staff, orders, reservations, time added, welcome), plain tones, or your own uploaded sound; each event can use any sound or be turned off, with test buttons (here and on a station)</li>
-      <li>Stations play the alerts in the background, so players hear them over a game; the panel plays the new order / new message sounds</li>
-      <li>New warning when 1 minute is left</li>
-      <li>Stations: a real CafeOS taskbar along the bottom of the screen - CafeOS, the open programs, time left and the clock; it stays on top of the client and windowed programs and steps aside for full-screen games</li>
-      <li>Library: the Epic Games launcher is found again (newer installs are in Program Files)</li>
-      <li>Stations: CafeOS&#39;s own Alt+Tab - hold Alt and press Tab to see CafeOS and the open programs with their icons; let go of Alt to switch</li>
-      <li>Stations: keys and Alt+Tab react faster (the keyboard filter has its own thread); the station page&#39;s animation pauses while a game is in front</li>
-      <li>Stations: Ctrl+Alt+Del can no longer be pressed - the Delete key and the number pad&#39;s Del key are off on stations, from each station&#39;s next restart (Settings &gt; Stations &gt; Player restrictions, on by default)</li>
-      <li>Stations: programs&#39; hidden helpers (e.g. Razer Synapse starting PowerShell) are no longer stopped; downloaded games run, installers and other downloaded programs stay blocked</li>
-      <li>Library: Razer Synapse starts properly (as its Start-menu shortcut does)</li>
-      <li>Wake / Wake all turn stations on without BIOS changes: CafeOS shuts stations down the Fast startup way, which keeps the network card listening; stations that are on also help send the wake signal</li>
-      <li>Stations: the Ctrl+Alt+Del screen only offers Cancel to players</li>
-      <li>Stations: the client comes back after Maintenance (the reopened window stayed black); the client window also retries by itself while the server does not answer</li>
-      <li>Printed receipts no longer show the invoice number</li>
-      <li>Stations: the Ctrl+Alt+Del screen only offers Cancel to players (no Switch user, Sign out, Lock, Task Manager or power button)</li>
-      <li>Stations: Maintenance from the panel never waits for a staff login on the station; the login is only asked with Ctrl+Alt+Shift+A</li>
-      <li>Maintenance: the station becomes an ordinary Windows PC for staff (all restrictions lifted) and a signed-in player stays signed in - their time keeps counting and their client comes back after maintenance</li>
-      <li>Fix: the mouse pointer disappeared on stations (since the client got its own window)</li>
-      <li>Fix: the start-up screen (Connecting …) no longer stays over the client window or shows in Alt+Tab</li>
+      <li>Turn on PC: stations wake over the network without BIOS changes, every station reports whether it is ready for it, and a 3-step checklist helps with the rest</li>
+      <li>Turning off: stations really shut down again (sleep only when you choose it), and one that is off shows as offline within 15 seconds</li>
+      <li>Station taskbar: CafeOS&#39;s own bar with the open programs, time left and clock, and its own Alt+Tab</li>
+      <li>Station screen: a large PC badge that shows whether the station reaches the server, the logo bottom right, and no hourly price any more</li>
+      <li>Player restrictions: Ctrl+Alt+Del can&#39;t be pressed on stations, installers stay blocked, and games, launchers and their helpers are no longer stopped</li>
+      <li>Maintenance: works like an ordinary Windows PC for staff, keeps a signed-in player signed in, and opens with a master password when the server can&#39;t be reached</li>
+      <li>Sound alerts: voice alerts for time, orders, reservations and messages, also heard over a game, with a new warning at 1 minute</li>
+      <li>Graphics drivers: download an NVIDIA or AMD driver to the server once and install it silently on the stations you tick</li>
+      <li>Deploy files: a single file can be sent too, not only a whole folder</li>
+      <li>Catalog: subgroups in categories, search in every list, own sections for games, and products that are sold at the counter only</li>
+      <li>Vouchers: the voucher buttons and their prices can be edited</li>
+      <li>Gizmo import: choose whether existing entries are kept, replaced or added again</li>
+      <li>Updates: Update now on the Stations page, and a check for new versions every 30 minutes</li>
+      <li>Finding problems: the panel shows a PC&#39;s log and says why its CafeOS service is missing</li>
+      <li>View and control: much less lag, up to 15 pictures per second</li>
+      <li>Station setup: monitors run at their highest refresh rate, and the uninstaller removes the players&#39; account completely</li>
+      <li>Panel security: an option signs you out when the panel window is closed</li>
+      <li>Fixes: the mouse pointer no longer disappears, and the client window comes back after Maintenance</li>
       </ul>
     </article>
     <article class="rel" id="v2026.11.08-2155">
