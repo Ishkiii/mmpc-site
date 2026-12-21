@@ -25,7 +25,9 @@
     '#a11y-panel .g button,#a11y-panel .r{border:1px solid #ddd;border-radius:12px;background:#fff;color:#111;cursor:pointer;padding:12px 6px;min-height:64px;font-size:12.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}' +
     '#a11y-panel .g button[aria-pressed=true]{background:#111;color:#fff;border-color:#111}' +
     '#a11y-panel .r{width:100%;min-height:44px;flex-direction:row;color:#555}' +
-    'html.a11y-dys body,html.a11y-dys body *:not(#a11y-panel):not(#a11y-panel *){font-family:"Comic Sans MS","Comic Neue",Verdana,sans-serif!important}' +
+    // the browser downloads the font file only once text actually uses it, i.e. after the option is switched on
+    '@font-face{font-family:"OpenDyslexic";font-display:swap;src:url(/fonts/opendyslexic-latin.woff2) format("woff2")}' +
+    'html.a11y-dys body,html.a11y-dys body *:not(#a11y-panel):not(#a11y-panel *){font-family:"OpenDyslexic","Comic Sans MS",Verdana,sans-serif!important}' +
     'html.a11y-space body *:not(#a11y-panel):not(#a11y-panel *){letter-spacing:.05em!important;word-spacing:.16em!important;line-height:1.85!important}' +
     'html.a11y-links a:not(#a11y-btn){text-decoration:underline!important;text-underline-offset:3px;background:#ffeb3b!important;color:#000!important;outline:2px solid #000;outline-offset:1px}';
   document.head.appendChild(css);
