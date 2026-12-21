@@ -58,6 +58,7 @@
 .updates .latest a { color: var(--violet-text); }
 .rels { display: grid; gap: 12px; max-width: 900px; }
 .rel { padding: 20px 24px; background: var(--glass); border: 1px solid var(--rule); border-radius: 18px; scroll-margin-top: 110px; transition: border-color .4s; }
+.rel span[id] { scroll-margin-top: 110px; } /* earlier versions of the same day: links to them land on the day */
 .rel:hover, .rel:target { border-color: rgba(69, 180, 255, .45); }
 .rel:target { box-shadow: 0 0 60px -26px rgba(69, 180, 255, .6); }
 .rel h2 { display: inline; margin: 0 14px 0 0; font: 700 19px/1.3 var(--sans); letter-spacing: 0; text-transform: none; }

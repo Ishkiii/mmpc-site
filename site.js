@@ -376,7 +376,7 @@ function track(ev, where) {
   function show() {
     var el = location.hash && document.getElementById(location.hash.slice(1)); // ids are plain ASCII
     var m = el && el.closest && el.closest('details.month');
-    if (m && !m.open) { m.open = true; el.scrollIntoView(); }
+    if (m) { m.open = true; el.scrollIntoView({ behavior: 'instant' }); } // the page's smooth scrolling is cancelled while it loads
   }
   if (document.querySelector('details.month')) { show(); window.addEventListener('hashchange', show); }
 })();
