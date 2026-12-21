@@ -6,11 +6,15 @@ Website of MM PC Servis (https://mmpc.info), served by GitHub Pages from `main`.
 |---|---|
 | `index.html`, `en.html` | home page, Croatian and English |
 | `cafeos/` | CafeOS pages (HR, EN) and release notes (`updates.html`, filled by the CafeOS publish scripts: keep its marker comment) |
+| `popravak-laptopa.html`, `ciscenje-laptopa.html`, `instalacija-windowsa.html`, `ssd-nadogradnja.html`, `spasavanje-podataka.html` | service pages (Croatian), linked to each other |
 | `privatnost.html`, `privacy.html` | privacy policy |
 | `style.css`, `site.js`, `stage.js` | shared look, page behaviour, 3D hero |
+| `a11y.js` | accessibility panel; its looks are the `html.a11y-*` rules at the end of `style.css`, and a one-line script in each `<head>` applies a saved choice |
 | `sw.js` | keeps fonts, pictures and the 3D library on visitors' devices for faster later visits |
 | `projekti/` | CafeOS screenshots (WebP) and teaser videos |
 | `fonts/`, `vendor/three/` | self-hosted fonts and three.js, with their licences |
 
 Change text in both languages. No cookies; visits are counted anonymously (described in the privacy policy).
+Every page has a Content-Security-Policy tag: an inline script runs only if its sha256 is listed there (after editing one, the browser console shows the new hash), and a new outside service must be added too.
+When a page changes, update its date in `sitemap.xml` (the release notes page has none on purpose: it changes with every CafeOS release).
 Keep `googlef48ca4ba920a0d33.html` (Search Console) and `CNAME`.

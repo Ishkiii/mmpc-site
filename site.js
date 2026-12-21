@@ -1,6 +1,12 @@
 // MM PC Servis - page behaviour: header, menu, pointer light, button ripples, scroll reveals, gallery, email buttons and the contact form
 // (the hero's 3D bench is stage.js, a separate module)
-var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// still = no animations: the device asks for less motion, or the visitor stopped them in the accessibility panel; zoomK = its larger text
+var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches, still, zoomK;
+function readA11y() {
+  still = calm || document.documentElement.classList.contains('a11y-still');
+  zoomK = parseFloat(getComputedStyle(document.body).zoom) || 1;
+}
+readA11y(); window.addEventListener('a11y', readA11y);
 var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
 
 // header: see-through over the hero, solid once the page has moved; the hero text drifts up as it leaves
@@ -26,7 +32,7 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
   btn.addEventListener('click', function () { set(!head.classList.contains('open')); });
   head.querySelector('.links').addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && head.classList.contains('open')) { set(false); btn.focus(); } });
-  window.addEventListener('resize', function () { if (window.innerWidth > 1080) set(false); });
+  window.addEventListener('resize', function () { if (!btn.offsetWidth) set(false); }); // wide enough for the links: the button is hidden
 })();
 
 // pointer light: panels light up in blue where the pointer is, and a soft glow follows it across the page
@@ -37,8 +43,8 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
     var el = e.target.closest && e.target.closest(lit);
     if (!el) return;
     var r = el.getBoundingClientRect();
-    el.style.setProperty('--mx', (e.clientX - r.left).toFixed(0) + 'px');
-    el.style.setProperty('--my', (e.clientY - r.top).toFixed(0) + 'px');
+    el.style.setProperty('--mx', ((e.clientX - r.left) / zoomK).toFixed(0) + 'px');
+    el.style.setProperty('--my', ((e.clientY - r.top) / zoomK).toFixed(0) + 'px');
   }, { passive: true });
   if (still) return;
   var glow = document.createElement('div'); glow.className = 'cursor-glow'; glow.setAttribute('aria-hidden', 'true');
@@ -46,10 +52,11 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
   var x = -999, y = -999, tx = x, ty = y, moving = false;
   function step() {
     x += (tx - x) * .14; y += (ty - y) * .14;
-    glow.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+    glow.style.transform = 'translate(' + (x / zoomK).toFixed(1) + 'px,' + (y / zoomK).toFixed(1) + 'px)';
     if (Math.abs(tx - x) + Math.abs(ty - y) > .5) requestAnimationFrame(step); else moving = false;
   }
   document.addEventListener('pointermove', function (e) {
+    if (still) { glow.classList.remove('on'); x = -999; return; }
     tx = e.clientX; ty = e.clientY;
     if (x < -900) { x = tx; y = ty; glow.classList.add('on'); }
     if (!moving) { moving = true; requestAnimationFrame(step); }
@@ -62,10 +69,10 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
   if (still) return;
   document.addEventListener('pointerdown', function (e) {
     var b = e.target.closest && e.target.closest('.btn, .fab, .way');
-    if (!b) return;
+    if (!b || still) return;
     var r = b.getBoundingClientRect(), s = document.createElement('span');
     s.className = 'ripple'; s.setAttribute('aria-hidden', 'true');
-    s.style.left = (e.clientX - r.left) + 'px'; s.style.top = (e.clientY - r.top) + 'px';
+    s.style.left = (e.clientX - r.left) / zoomK + 'px'; s.style.top = (e.clientY - r.top) / zoomK + 'px';
     b.appendChild(s);
     setTimeout(function () { s.remove(); }, 800);
   });
@@ -119,7 +126,7 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
   }
   var pressable = 'a, button, summary, .btn, .stage canvas.hot';
   document.addEventListener('pointermove', function (e) {
-    if (e.pointerType === 'touch') return;
+    if (e.pointerType === 'touch' || still) return;
     var x = e.clientX, y = e.clientY;
     if (lx === null) { lx = x; ly = y; return; }
     var dx = x - lx, dy = y - ly, d = Math.sqrt(dx * dx + dy * dy);
@@ -133,7 +140,7 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
     lx = x; ly = y;
   }, { passive: true });
   document.addEventListener('pointerdown', function (e) {
-    if (e.pointerType === 'touch') return;
+    if (e.pointerType === 'touch' || still) return;
     var set = e.target.closest && e.target.closest(pressable) ? cool : neon;
     for (var i = 0; i < 9; i++) {
       var a = i / 9 * 6.283 + Math.random() * .4, v = 90 + Math.random() * 150;
@@ -174,6 +181,7 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
   var mock = document.querySelector('.mock');
   if (!mock || still || !finePointer) return;
   mock.addEventListener('pointermove', function (e) {
+    if (still) return;
     var r = mock.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
     mock.style.setProperty('--ry', (x * 8).toFixed(2) + 'deg'); mock.style.setProperty('--rx', (-y * 6).toFixed(2) + 'deg');
   });
@@ -188,7 +196,6 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
   function done() { if (--pending === 0 && shown === 0) { document.getElementById('gallery').hidden = true; document.getElementById('gallery-soon').hidden = false; } }
   figs.forEach(function (f) {
     var img = f.querySelector('img'), i = 0;
-    img.alt = f.querySelector('figcaption').textContent;
     img.onload = function () { shown++; done(); };
     img.onerror = function () { if (++i < exts.length) img.src = f.dataset.img + exts[i]; else { f.hidden = true; done(); } };
     img.loading = 'lazy'; img.decoding = 'async'; // far down the page: fetched only when the visitor gets close
@@ -198,7 +205,7 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
   if (!box.showModal) return; // very old browsers: the pictures just show
   var cur = 0;
   function visible() { return figs.filter(function (f) { return !f.hidden; }); }
-  function open(n) { var v = visible(); if (!v.length) return; cur = (n + v.length) % v.length; box.querySelector('img').src = v[cur].querySelector('img').src; box.querySelector('img').alt = v[cur].querySelector('figcaption').textContent; box.querySelector('p').textContent = v[cur].querySelector('figcaption').textContent; if (!box.open) box.showModal(); }
+  function open(n) { var v = visible(); if (!v.length) return; cur = (n + v.length) % v.length; box.querySelector('img').src = v[cur].querySelector('img').src; box.querySelector('p').textContent = v[cur].querySelector('figcaption').textContent; if (!box.open) box.showModal(); }
   figs.forEach(function (f) {
     f.tabIndex = 0; f.setAttribute('role', 'button');
     f.addEventListener('click', function () { open(visible().indexOf(f)); });
@@ -221,24 +228,33 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
   }
   function legacy(text) {
     var t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+    var had = document.activeElement;
     document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(t);
+    if (had && had.focus) had.focus(); // the copy took the keyboard focus
   }
   function link(href, label, blank) {
     var a = document.createElement('a'); a.href = href; a.textContent = label; a.className = 'btn sm';
     if (blank) { a.target = '_blank'; a.rel = 'noopener'; }
     return a;
   }
-  function show(addr) {
-    if (toast) toast.remove();
+  function shut() { clearTimeout(timer); if (toast) toast.remove(); toast = null; }
+  function show(addr, from) { // from = the link, when it was pressed from the keyboard
+    shut();
     toast = document.createElement('div'); toast.className = 'toast'; toast.setAttribute('role', 'status');
     var p = document.createElement('p'); p.innerHTML = '<span class="ok">✓</span> ' + T.copied + ': <b></b>'; p.querySelector('b').textContent = addr;
-    var x = document.createElement('button'); x.className = 'x'; x.setAttribute('aria-label', T.close); x.textContent = '×'; x.onclick = function () { toast.remove(); };
+    var x = document.createElement('button'); x.className = 'x'; x.setAttribute('aria-label', T.close); x.textContent = '×'; x.onclick = function () { shut(); if (from) from.focus(); };
     var row = document.createElement('div'); row.className = 'row';
     row.appendChild(link('https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(addr), 'Gmail', true));
     row.appendChild(link('https://outlook.live.com/mail/0/deeplink/compose?to=' + encodeURIComponent(addr), 'Outlook', true));
     var m = link('mailto:' + addr, T.app, false); m.dataset.direct = '1'; row.appendChild(m);
     toast.appendChild(x); toast.appendChild(p); toast.appendChild(row); document.body.appendChild(toast);
-    clearTimeout(timer); timer = setTimeout(function () { if (toast) toast.remove(); }, 12000);
+    // it goes away by itself, but not while the pointer or the keyboard is in it
+    function wait() { clearTimeout(timer); timer = setTimeout(shut, 12000); }
+    function hold() { clearTimeout(timer); }
+    toast.addEventListener('pointerenter', hold); toast.addEventListener('pointerleave', wait);
+    toast.addEventListener('focusin', hold); toast.addEventListener('focusout', wait);
+    toast.addEventListener('keydown', function (e) { if (e.key === 'Escape') x.onclick(); });
+    wait(); if (from) row.firstChild.focus();
   }
   var phone = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
   document.addEventListener('click', function (e) {
@@ -247,7 +263,7 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
     var addr = a.getAttribute('href').slice(7).split('?')[0];
     copy(addr);
     if (phone) return; // phone: let the mail app open
-    e.preventDefault(); show(addr);
+    e.preventDefault(); show(addr, e.detail === 0 ? a : null);
   });
 })();
 
@@ -257,16 +273,28 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
   if (!f) return;
   var btn = f.querySelector('button[type=submit]'), st = f.querySelector('.cform-status'), label = btn.textContent;
   function say(text, err) { st.hidden = false; st.textContent = text; st.className = 'cform-status' + (err ? ' err' : ''); }
+  // not sent: say so and offer WhatsApp with everything the visitor typed
+  function failed() {
+    say(f.dataset.fail, true);
+    var lines = [].slice.call(f.elements).filter(function (el) { return el.name && el.name[0] !== '_' && el.value.trim(); })
+      .map(function (el) { return el.closest('label').firstChild.textContent.trim() + ': ' + el.value.trim(); });
+    var a = document.createElement('a'); a.className = 'btn sm'; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = document.documentElement.lang === 'en' ? 'Send it by WhatsApp' : 'Pošalji WhatsAppom';
+    a.href = 'https://wa.me/38763568492?text=' + encodeURIComponent(lines.join('\n').slice(0, 1500));
+    st.appendChild(a);
+  }
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     var msg = f.elements.message;
     if (msg.required && !msg.value.trim()) { msg.value = ''; f.reportValidity(); return; } // spaces alone pass "required"
     var d = {}; new FormData(f).forEach(function (v, k) { if (v !== '') d[k] = v; }); // skip empty optional fields
-    if (d._honey) return; // bots fill in the hidden field
+    if (d._honey) { failed(); return; } // bots fill in the hidden field; if a browser filled it for a real visitor, they still see what to do
     delete d._honey;
     d._subject = f.dataset.subject; d._replyto = d.email; d._template = 'table';
     btn.disabled = true; btn.textContent = f.dataset.sending; st.hidden = true;
-    fetch(f.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(d) })
+    var stop = window.AbortController && new AbortController(), late = setTimeout(function () { if (stop) stop.abort(); }, 15000);
+    // without JavaScript the form goes to FormSubmit's normal page; here its quiet /ajax/ address is used
+    fetch(f.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', signal: stop ? stop.signal : undefined, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(d) })
       .then(function (r) {
         return r.text().then(function (t) {
           var j = {}; try { j = JSON.parse(t); } catch (x) {}
@@ -275,17 +303,15 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
       })
       .then(function () { f.reset(); say(f.dataset.ok); track('form'); })
       .catch(function (err) {
-        // show FormSubmit's own reason (e.g. "This form needs Activation") under the error text
-        var why = err && err.message ? err.message : String(err);
-        if (window.console) console.warn('Contact form failed:', err);
-        say(f.dataset.fail + ' (' + why + ')', true);
+        if (window.console) console.warn('Contact form failed:', err); // FormSubmit's own reason, e.g. "This form needs Activation"
+        failed();
       })
-      .then(function () { btn.disabled = false; btn.textContent = label; });
+      .then(function () { clearTimeout(late); btn.disabled = false; btn.textContent = label; });
   });
 })();
 
 // visit counter: one small message per page view and per contact click, sent to the owner's Google Sheet
-// (Google Apps Script web app). No cookies, nothing stored on the visitor's device, no IP address or visitor ID.
+// (Google Apps Script web app). No cookies, no IP address or visitor ID.
 // The owner leaves his own visits out by opening the site once with ?notrack (?track counts them again).
 var STATS_URL = 'https://script.google.com/macros/s/AKfycbzJAEN_QpXDRO0g9Tt-SpTuQIA89j_kCPSIXWFbS0ZtOtm7OSc9WbY2av7azYRCxn18/exec';
 function track(ev, where) {
@@ -322,7 +348,7 @@ function track(ev, where) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a || a.dataset.direct) return;
     var h = a.getAttribute('href');
-    var ev = /^tel:/.test(h) ? 'call' : /wa\.me\//.test(h) ? 'whatsapp' : /^mailto:/.test(h) ? 'email' : /instagram\.com/.test(h) ? 'instagram' : '';
+    var ev = /^tel:/.test(h) ? 'call' : /wa\.me\//.test(h) ? 'whatsapp' : /^mailto:/.test(h) ? 'email' : (/(instagram|facebook|threads|tiktok)\.com/.exec(h) || [])[1] || '';
     if (!ev) return;
     var box = a.closest('section, .topbar, header, .mbar, .fab, footer');
     track(ev, box ? (box.id || box.className.split(' ')[0] || box.tagName.toLowerCase()) : '');
@@ -338,7 +364,7 @@ function track(ev, where) {
   if (window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
     var s = document.createElement('script');
     s.type = 'speculationrules';
-    s.textContent = JSON.stringify({ prefetch: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }] });
+    s.textContent = '{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}'; // its hash is in the pages' Content-Security-Policy
     document.head.appendChild(s);
   }
 })();
@@ -353,7 +379,7 @@ function track(ev, where) {
   var freeText = first.lastChild.textContent, timer = 0, ticks = 0;
   function clock(min) { return Math.floor(min / 60) + ':' + ('0' + min % 60).slice(-2) + ' h'; }
   function tick() {
-    if (document.hidden) return;
+    if (document.hidden || still) return;
     var busy = tiles.filter(function (t) { return t.classList.contains('busy'); });
     busy.forEach(function (t) { var p = t.lastChild.textContent.split(/[: ]/); t.lastChild.textContent = clock(+p[0] * 60 + +p[1] + 1); });
     if (++ticks % 3) return;
@@ -386,11 +412,11 @@ function track(ev, where) {
 (function () {
   var vids = document.querySelectorAll('.teaser video');
   if (!vids.length || !('IntersectionObserver' in window)) return;
-  if ((window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || (navigator.connection && navigator.connection.saveData)) return;
+  if (still || (navigator.connection && navigator.connection.saveData)) return;
   var io = new IntersectionObserver(function (list) {
     list.forEach(function (e) {
       var v = e.target;
-      if (e.isIntersecting && e.intersectionRatio >= 0.5) { if (!v.dataset.stay && v.paused) v.play().catch(function () { v.muted = true; v.play().catch(function () {}); }); }
+      if (e.isIntersecting && e.intersectionRatio >= 0.5) { if (!still && !v.dataset.stay && v.paused) v.play().catch(function () { v.muted = true; v.play().catch(function () {}); }); }
       else if (!v.paused) { v.ours = true; v.pause(); }
     });
   }, { threshold: [0, 0.5] });
@@ -398,4 +424,14 @@ function track(ev, where) {
     v.addEventListener('pause', function () { if (!v.ours) v.dataset.stay = '1'; v.ours = false; });
     io.observe(v);
   });
+  window.addEventListener('a11y', function () { if (still) vids.forEach(function (v) { if (!v.paused) v.pause(); }); });
+})();
+
+// the hero's 3D bench (stage.js): on phones it waits until the page has loaded and the text can be read
+(function () {
+  if (!document.querySelector('.stage canvas')) return;
+  function go() { var s = document.createElement('script'); s.type = 'module'; s.src = 'stage.js'; document.body.appendChild(s); }
+  function calmly() { if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 2000 }); else setTimeout(go, 300); }
+  if (window.innerWidth > 960) requestAnimationFrame(function () { setTimeout(go, 0); });
+  else if (document.readyState === 'complete') calmly(); else window.addEventListener('load', calmly);
 })();

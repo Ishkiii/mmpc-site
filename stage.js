@@ -16,7 +16,9 @@ if (canvas) {
 }
 
 function build() {
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // no animations: the device asks for less motion, or the visitor stopped them in the accessibility panel
+  const isStill = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-still');
+  let still = isStill();
   const fine = matchMedia('(pointer: fine)').matches;
   const wideMq = matchMedia('(min-width: 961px)');
   const hero = host.closest('section') || host;
@@ -352,7 +354,7 @@ function build() {
     if (p.tag) { p.tag.classList.remove('ping'); void p.tag.offsetWidth; p.tag.classList.add('ping'); }
     if (still) frame(performance.now(), true);
   });
-  if (fine && !still) window.addEventListener('pointermove', (e) => { mouse.tx = e.clientX / innerWidth * 2 - 1; mouse.ty = -(e.clientY / innerHeight * 2 - 1); }, { passive: true });
+  if (fine) window.addEventListener('pointermove', (e) => { if (still) return; mouse.tx = e.clientX / innerWidth * 2 - 1; mouse.ty = -(e.clientY / innerHeight * 2 - 1); }, { passive: true });
   let scrollK = 0;
   const onScroll = () => { const r = hero.getBoundingClientRect(); scrollK = Math.min(1, Math.max(0, -r.top / (r.height || 1))); };
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
@@ -445,6 +447,7 @@ function build() {
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else if (onScreen) play(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { labels.forEach((l) => l.userData.redraw()); drawScreen(clock); if (still) frame(performance.now(), true); });
   canvas.addEventListener('webglcontextlost', (ev) => { ev.preventDefault(); pause(); host.classList.remove('ready'); });
+  window.addEventListener('a11y', () => { still = isStill(); if (still) { pause(); intro = 1; mouse.tx = mouse.ty = 0; frame(performance.now(), true); } else if (onScreen && !document.hidden) play(); });
   play();
 
   // reflections: a dark room lit by neon strips, so chrome and glossy plastic pick up the palette

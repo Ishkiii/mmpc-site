@@ -2,11 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-jzL/1/GTulrXmexS7t+xwD6/mcoLbttEH/AZRIOv8OY=' 'sha256-D55y1UlnIZ9kBzLcny5BZTSBE9VGHNnb6UkpXtAvZFQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://formsubmit.co https://script.google.com https://script.googleusercontent.com; form-action 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'">
+<script>(function(){try{var s=JSON.parse(localStorage.getItem('mmpc-a11y'))||{};for(var k in s)if(s[k])document.documentElement.classList.add('a11y-'+k+(k==='size'?s[k]:''))}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CafeOS updates | What's new in each version | MM PC Servis</title>
 <meta name="description" content="What changed in each CafeOS version, newest first. Cafe servers install updates by themselves when nobody is playing.">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#07050d">
+<meta name="theme-color" content="#0a0a0b">
 <meta property="og:title" content="CafeOS updates – what's new in each version">
 <meta property="og:description" content="What changed in each CafeOS version, newest first.">
 <meta property="og:type" content="website">
@@ -15,13 +17,16 @@
 <meta property="og:image" content="https://mmpc.info/cafeos/og-image-en.jpg">
 <link rel="canonical" href="https://mmpc.info/cafeos/updates.html">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='1.5' y='1.5' width='61' height='61' rx='14' fill='%230a0f1a' stroke='%2319e6a4' stroke-width='3'/%3E%3Cpath d='M43 22.5a14 14 0 1 0 0 19' fill='none' stroke='%2319e6a4' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="cafeos.css">
 </head>
 <body id="top">
+<a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-cafeos" viewBox="0 0 64 64"><rect x="1.5" y="1.5" width="61" height="61" rx="14" fill="#0a0f1a" stroke="#19e6a4" stroke-width="3"/><path d="M43 22.5a14 14 0 1 0 0 19" fill="none" stroke="#19e6a4" stroke-width="6" stroke-linecap="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
 </svg>
 
@@ -43,7 +48,7 @@
   </nav>
 </header>
 
-<main>
+<main id="main">
 <section class="updates">
   <div class="wrap">
     <h1>What's new <span class="hl">in CafeOS</span></h1>
@@ -765,6 +770,11 @@
 <a class="fab" href="https://wa.me/38763568492?text=Hi%2C%20I%27m%20interested%20in%20CafeOS." target="_blank" rel="noopener" aria-label="WhatsApp">
   <svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>
 </a>
+
+<div class="mbar">
+  <a class="btn primary" href="en.html#contact"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>Free trial</a>
+  <a class="btn wa" href="https://wa.me/38763568492?text=Hi%2C%20I%27m%20interested%20in%20CafeOS." target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+</div>
 
 <script src="../site.js"></script>
 <script src="/a11y.js" defer></script>

@@ -2,12 +2,13 @@
 <html lang="hr">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-jzL/1/GTulrXmexS7t+xwD6/mcoLbttEH/AZRIOv8OY=' 'sha256-D55y1UlnIZ9kBzLcny5BZTSBE9VGHNnb6UkpXtAvZFQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://formsubmit.co https://script.google.com https://script.googleusercontent.com; form-action 'self' https://formsubmit.co; object-src 'none'; base-uri 'self'">
+<script>(function(){try{var s=JSON.parse(localStorage.getItem('mmpc-a11y'))||{};for(var k in s)if(s[k])document.documentElement.classList.add('a11y-'+k+(k==='size'?s[k]:''))}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CafeOS | Softver za gaming centre i internet kafiće | MM PC Servis</title>
-<meta name="description" content="CafeOS je sustav za gaming centre i internet kafiće: zaključana računala, naplata po vremenu, blagajna, rezervacije, smjene i upravljanje na daljinu. Radi na računalu u igraonici. 10 dana besplatne probe.">
-<meta name="keywords" content="CafeOS, softver za igraonicu, gaming centar softver, internet caffe softver, naplata računala po vremenu, upravljanje igraonicom, MM PC Servis">
+<title>CafeOS | Softver za gaming centre i internet kafiće</title>
+<meta name="description" content="Sustav za gaming centre i internet kafiće: zaključana računala, naplata po vremenu, blagajna, rezervacije i smjene. 10 dana besplatne probe.">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#07050d">
+<meta name="theme-color" content="#0a0a0b">
 <meta property="og:title" content="CafeOS – cijela igraonica s jedne ploče">
 <meta property="og:description" content="Zaključana računala, naplata po vremenu, blagajna, rezervacije i upravljanje na daljinu. 10 dana besplatne probe.">
 <meta property="og:type" content="website">
@@ -23,6 +24,7 @@
 <link rel="alternate" hreflang="en" href="https://mmpc.info/cafeos/en.html">
 <link rel="alternate" hreflang="x-default" href="https://mmpc.info/cafeos/">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='1.5' y='1.5' width='61' height='61' rx='14' fill='%230a0f1a' stroke='%2319e6a4' stroke-width='3'/%3E%3Cpath d='M43 22.5a14 14 0 1 0 0 19' fill='none' stroke='%2319e6a4' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/onest-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
@@ -42,6 +44,7 @@
 <link rel="stylesheet" href="cafeos.css">
 </head>
 <body id="top">
+<a class="skip" href="#main">Preskoči na sadržaj</a>
 <!-- icons are built in here, no external files -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-cafeos" viewBox="0 0 64 64"><rect x="1.5" y="1.5" width="61" height="61" rx="14" fill="#0a0f1a" stroke="#19e6a4" stroke-width="3"/><path d="M43 22.5a14 14 0 1 0 0 19" fill="none" stroke="#19e6a4" stroke-width="6" stroke-linecap="round"/></symbol>
@@ -71,7 +74,7 @@
   </nav>
 </header>
 
-<main>
+<main id="main">
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
@@ -251,7 +254,7 @@
         <a class="way" href="https://wa.me/38763568492?text=Pozdrav%2C%20zanima%20me%20CafeOS." target="_blank" rel="noopener"><b>Brza poruka</b><span>WhatsApp</span></a>
         <a class="way" href="mailto:info@mmpc.info"><b>info@mmpc.info</b><span>Email</span></a>
       </div>
-      <form class="cform" id="cform" action="https://formsubmit.co/ajax/info@mmpc.info" method="post" data-subject="CafeOS – zahtjev za probu" data-sending="Šaljem…" data-ok="Hvala! Zahtjev je poslan, javit ćemo ti se uskoro." data-fail="Slanje nije uspjelo. Pokušaj ponovno ili nas nazovi na +387 63 568 492.">
+      <form class="cform" id="cform" action="https://formsubmit.co/info@mmpc.info" method="post" data-subject="CafeOS – zahtjev za probu" data-sending="Šaljem…" data-ok="Hvala! Zahtjev je poslan, javit ćemo ti se uskoro." data-fail="Slanje nije uspjelo. Pokušaj ponovno ili nas nazovi na +387 63 568 492.">
         <h3>Zahtjev za probu</h3>
         <div class="cform-row">
           <label>Ime i prezime<input name="name" type="text" autocomplete="name" maxlength="100" pattern=".*\S.*" title="Upiši ime i prezime" required></label>
@@ -283,9 +286,6 @@
         <h4>CafeOS</h4>
         <p>Sustav za gaming centre i internet kafiće koji razvija <a href="../">MM PC Servis</a> iz Hercegovine. Pon–pet 09–17 h, vikendom po dogovoru. Telefon i WhatsApp: +387 63 568 492, email: info@mmpc.info.</p>
       </div>
-      <ul class="seo" style="margin-top:0;align-content:flex-start">
-        <li>Softver za igraonicu</li><li>Gaming centar softver</li><li>Internet caffe softver</li><li>Naplata računala po vremenu</li>
-      </ul>
     </div>
     <div class="wordmark">CAFEOS</div>
     <p class="tm">© 2026 MM PC Servis · <a href="../privatnost.html">Politika privatnosti</a></p>
