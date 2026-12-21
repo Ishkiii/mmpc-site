@@ -52,57 +52,27 @@
     <div class="months">
 <!-- releases: newest first, added by CafeOS scripts\website-notes.ps1 -->
     <details class="month" id="m2026-12" open>
-      <summary><span class="m-name">December 2026</span> <span class="m-count">41 versions</span></summary>
+      <summary><span class="m-name">December 2026</span> <span class="m-count">36 versions</span></summary>
       <div class="rels">
     <article class="rel" id="v2026.12.21-2213">
+      <span id="v2026.12.21-2203"></span><span id="v2026.12.21-1412"></span><span id="v2026.12.21-1349"></span><span id="v2026.12.21-1332"></span><span id="v2026.12.21-1312"></span>
       <h2><a href="#v2026.12.21-2213">2026.12.21-2213</a></h2><time datetime="2026-12-21">21 December 2026</time>
       <ul>
-      <li>Loyalty points: a voided sale now takes its points back in full, also when they were already spent on a reward; the member is below zero until new points settle it</li>
-      </ul>
-    </article>
-    <article class="rel" id="v2026.12.21-2203">
-      <h2><a href="#v2026.12.21-2203">2026.12.21-2203</a></h2><time datetime="2026-12-21">21 December 2026</time>
-      <ul>
-      <li>Voids and bonus money: when a reward or voucher top-up is voided before the sale it paid for, the member&#39;s own money can still be paid out in full</li>
-      <li>Loyalty points: a time offer now earns the same points at the till and on a table bill as on the member&#39;s page, and a void takes them back</li>
-      <li>Tables and open bills: an item can be taken off with minus also after its product was deleted from the catalog</li>
-      <li>Graphics drivers: an install set to &quot;only when free&quot; also waits for a player who signed in during the download, and the restart afterwards is cancelled when a customer signs in</li>
+      <li>Bonus money: when a reward or voucher top-up is voided, the member&#39;s own money can still be paid out in full, in whatever order the invoices are voided</li>
+      <li>Loyalty points: a time offer earns the same points at the till, on a table bill and on the member&#39;s page. A void takes them back in full, also when they were already spent; the member is then below zero until new points settle it</li>
+      <li>Vouchers: cashiers sell the cafe&#39;s own vouchers; other values and prices are for administrators</li>
+      <li>Tables and open bills: a product deleted from the catalog can still be taken off a bill, and a bill with only free items can be closed</li>
+      <li>Reservations: only real PCs count, so the last reservation of a full hour always has a PC, and a mistyped date more than a year ahead is refused</li>
+      <li>Safer data: Clear data and the Gizmo import make a backup first, and a missing database starts from the newest backup. Staff accounts stay as they are when a Gizmo customer has the same name</li>
+      <li>Activity log: changes to operators, products, time offers and groups are listed with who made them</li>
+      <li>Password reset: the first password 123 works for 30 minutes after a reset</li>
+      <li>Faster search: searching old transactions no longer holds up the cafe</li>
+      <li>Graphics drivers: &quot;only when free&quot; also waits for a player who signed in during the download, and the restart afterwards is cancelled when a customer signs in</li>
+      <li>Games: for GOG games with DLC the game itself is recorded on each PC, and an EA app game that can&#39;t be registered is refused before it is copied</li>
       <li>Station setup: set up again, it suggests the players&#39; account chosen before, can&#39;t be closed in the middle of the installation, and unticking automatic sign-in turns it off</li>
-      <li>Server installer: it shows the address of the real network card, and remote support can be added later by running it again</li>
-      </ul>
-    </article>
-    <article class="rel" id="v2026.12.21-1412">
-      <h2><a href="#v2026.12.21-1412">2026.12.21-1412</a></h2><time datetime="2026-12-21">21 December 2026</time>
-      <ul>
-      <li>Server setup in 12 languages: the setup window has a language choice (it starts with the language of Windows), and installing, updating and removing CafeOS then speak that language too</li>
-      </ul>
-    </article>
-    <article class="rel" id="v2026.12.21-1349">
-      <h2><a href="#v2026.12.21-1349">2026.12.21-1349</a></h2><time datetime="2026-12-21">21 December 2026</time>
-      <ul>
-      <li>Translations completed: over 100 texts that still showed in English are now translated in all 12 languages - activity log lines, subscription and prepaid code messages, game deployment messages, the Desktop menu on the stations and small status words</li>
-      </ul>
-    </article>
-    <article class="rel" id="v2026.12.21-1332">
-      <h2><a href="#v2026.12.21-1332">2026.12.21-1332</a></h2><time datetime="2026-12-21">21 December 2026</time>
-      <ul>
-      <li>Safer Gizmo import: CafeOS makes a backup before the import changes anything. Staff accounts are left as they are when a Gizmo customer has the same name</li>
-      <li>Reservations count only real PCs: the Test station no longer counts as a free PC, so the last reservation of a full hour always has a PC</li>
-      <li>Mistyped reservation dates: a date more than a year ahead is refused instead of being saved with an error</li>
-      <li>Clean-up: the old &quot;pay later&quot; sessions, switched off for a long time, are gone from billing and the screens. Old sessions keep their mark in the history</li>
-      </ul>
-    </article>
-    <article class="rel" id="v2026.12.21-1312">
-      <h2><a href="#v2026.12.21-1312">2026.12.21-1312</a></h2><time datetime="2026-12-21">21 December 2026</time>
-      <ul>
-      <li>Vouchers: Cashiers sell the cafe&#39;s own vouchers; other values and prices are for administrators.</li>
-      <li>GOG games with DLC: The game itself is now recorded on each PC, not its DLC.</li>
-      <li>Safer data: Clear data makes a backup first, and a missing database starts from the newest backup.</li>
-      <li>Password reset: The first password 123 after a reset now works for 30 minutes.</li>
-      <li>Activity log: Changes to operators, products, time offers and groups are listed with who made them.</li>
-      <li>Tables: A bill with only free items can be closed.</li>
-      <li>Faster search: Searching old transactions no longer holds up the cafe.</li>
-      <li>EA app games: A game folder that can&#39;t be registered on the PCs is refused before it is copied.</li>
+      <li>Server setup: in 12 languages with a language choice, also for updating and removing CafeOS. It shows the address of the real network card, and remote support can be added later</li>
+      <li>Translations: over 100 texts that still showed in English are translated in all 12 languages</li>
+      <li>Clean-up: the old &quot;pay later&quot; sessions are gone from billing and the screens. Old sessions keep their mark in the history</li>
       </ul>
     </article>
     <article class="rel" id="v2026.12.20-1200">
