@@ -16,5 +16,6 @@ Website of MM PC Servis (https://mmpc.info), served by GitHub Pages from `main`.
 
 Change text in both languages. No cookies; visits are counted anonymously (described in the privacy policy).
 Every page has a Content-Security-Policy tag: an inline script runs only if its sha256 is listed there (after editing one, the browser console shows the new hash), and a new outside service must be added too.
+A new page must be added to `sitemap.xml` and to `PAGES` in the visit counter (Google Apps Script "mmpc.info visit counter", then deploy a new version), or its visits are not counted.
 When a page changes, update its date in `sitemap.xml` (the release notes page has none on purpose: it changes with every CafeOS release).
 Keep `googlef48ca4ba920a0d33.html` (Search Console) and `CNAME`.
