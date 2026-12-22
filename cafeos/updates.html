@@ -83,7 +83,7 @@
       <li>Reservations: only real PCs count, so the last reservation of a full hour always has a PC, and a mistyped date more than a year ahead is refused</li>
       <li>Safer data: Clear data and the Gizmo import make a backup first, and a missing database starts from the newest backup. Staff accounts stay as they are when a Gizmo customer has the same name</li>
       <li>Activity log: changes to operators, products, time offers and groups are listed with who made them</li>
-      <li>Password reset: the first password 123 works for 30 minutes after a reset</li>
+      <li>Password reset: the first password works for 30 minutes after a reset</li>
       <li>Faster search: searching old transactions no longer holds up the cafe</li>
       <li>Graphics drivers: &quot;only when free&quot; also waits for a player who signed in during the download, the restart afterwards is cancelled when a customer signs in, and an install waiting for a PC survives restarts</li>
       <li>Games: for GOG games with DLC the game itself is recorded on each PC, and an EA app game that can&#39;t be registered is refused before it is copied</li>
@@ -100,7 +100,7 @@
       <li>Trial check: The 10-day trial is now counted per PC through the CafeOS update service, so it can&#39;t be started again.</li>
       <li>GOG games in Deploy files: Choose &quot;GOG game&quot;: each PC gets the game&#39;s GOG record for its own folder, and GOG games start straight from the CafeOS library.</li>
       <li>EA app games in Deploy files: Choose &quot;EA app game&quot;: each PC gets the game&#39;s install folder record, so the EA app and the game find the copy instead of downloading it.</li>
-      <li>Simpler password reset: After Reset password a member signs in at a station with 123 and then chooses their own password. Staff accounts still get a one-time code.</li>
+      <li>Simpler password reset: After Reset password a member signs in at a station with a first password from the counter and then chooses their own. Staff accounts still get a one-time code.</li>
       <li>All languages: The new texts of the last two updates are translated into all 12 languages.</li>
       <li>Start and add time from the list: A free PC has Start and Guest side by side; a PC in use has &quot;+ time&quot; and a menu with Move, Maintenance and End session on its own row.</li>
       <li>Station panel in a new order: The session and its buttons come first; PC health folds away; Network, Log, Restart and Shut down sit under &quot;PC&quot;.</li>
@@ -147,7 +147,7 @@
       <li>Backups: copies saved away from the server PC no longer contain secret keys.</li>
       <li>Security: many fixes from a full check of the panel, the stations and the installer.</li>
       <li>Translations: the new sign-in, password and money messages from the last update are now in all languages.</li>
-      <li>First passwords: a new member or a password reset now gets a random 6-digit first password, valid 7 days, instead of 123. Earlier 123 passwords stop working after 7 days.</li>
+      <li>First passwords: a new member or a password reset now gets a random 6-digit first password, valid 7 days. Earlier first passwords stop working after 7 days.</li>
       <li>Member passwords: new passwords need at least 6 characters; repeated wrong tries lock that username for a while. Members from Gizmo need Reset password at the counter.</li>
       <li>Added time: sold at the standard price (with the member group&#39;s discount and price zone), not the happy-hour price. Only an administrator can give time that costs nothing.</li>
       <li>Guest voids: voiding a guest&#39;s time that was already played needs an administrator.</li>
@@ -219,7 +219,7 @@
       <li>Operator panel: the next operator no longer sees what the last one had open.</li>
       <li>Panel font: choose the panel&#39;s font and text size in Settings → General (Inter, Noto Sans, DejaVu Sans and Windows fonts, with every letter and sign).</li>
       <li>Vouchers: selling a voucher prints the same receipt, with its code, that Transactions shows; Catalog → Vouchers prints the same slips.</li>
-      <li>Staff accounts: a new or reset staff account gets its own first password, shown to the administrator, instead of 123.</li>
+      <li>Staff accounts: a new or reset staff account gets its own first password, shown to the administrator.</li>
       <li>Security: tighter operator permissions, station clean-up after logout and driver download checks.</li>
       <li>Stations: agent 3.24, installed automatically.</li>
       </ul>
@@ -482,7 +482,7 @@
       <li>Security (agent 2.97): a gaming PC that looks for a moved server only switches to one that proves it knows the PC&#39;s own key - a fake &quot;server&quot; on the cafe network can no longer take over the PCs or collect their keys.</li>
       <li>Security: the CafeOS service on the gaming PCs only trusts an HTTPS certificate that can vouch for nothing but the CafeOS server (no websites, can&#39;t sign other certificates). The server makes such a certificate once by itself; counter PCs or phones that trusted the old one by hand download cafeos-server.cer again.</li>
       <li>Security: adding PCs gives a station key only to the PC that asked for it. A PC that copies an online station&#39;s network address now waits for approval on the Stations page.</li>
-      <li>Security: the panel sign-in no longer tells which staff accounts still use the first password 123; wrong tries count toward the lockout as usual.</li>
+      <li>Security: the panel sign-in no longer tells which staff accounts still use the first password; wrong tries count toward the lockout as usual.</li>
       <li>Fix: a money reward&#39;s receipt shows the real balance before (10.00 → 15.00 instead of 15.00 → 15.00).</li>
       <li>Update the server and the gaming PCs together (Stations → Update now): 2.97 PCs follow a moved server only when it runs this version.</li>
       </ul>
