@@ -38,3 +38,18 @@ Politika privatnosti, točka 4, i novi datum na vrhu:
 
 - HR: "**Google** (Google Apps Script i Gmail, SAD/EU): šalje poruku iz obrasca na naš email, a kopija ostaje u poslanim porukama našeg računa. U našoj Google tablici sprema se anonimna statistika posjeta." i "**FormSubmit** (formsubmit.co): rezervni put ako Google ne odgovori."
 - EN: "**Google** (Google Apps Script and Gmail, USA/EU): sends the form message to our email, and a copy stays in our account's sent mail. The anonymous visit statistics are kept in our Google spreadsheet." and "**FormSubmit** (formsubmit.co): the backup route when Google does not answer."
+
+## Usput: brojač posjeta (dvije minute)
+
+Brojač prima samo stranice sa svog popisa, pa posjete novim engleskim stranicama ne broji dok ih ne dodaš:
+
+1. Na https://script.google.com otvori **mmpc.info visit counter** i nađi `var PAGES`.
+2. Iza `'/spasavanje-podataka.html': 1` dodaj:
+
+```
+,
+              '/laptop-repair.html': 1, '/laptop-cleaning.html': 1, '/windows-installation.html': 1,
+              '/ssd-upgrade.html': 1, '/data-recovery.html': 1
+```
+
+3. Spremi, pa **Deploy > Manage deployments**, olovka, **New version**, **Deploy**.
