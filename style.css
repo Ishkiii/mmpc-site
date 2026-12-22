@@ -96,6 +96,8 @@ h2.flank::before { margin-inline: auto; transform-origin: center; }
 .topbar p .i { color: var(--pink-text); }
 .topbar a { display: inline-flex; align-items: center; gap: 7px; padding: 6px 0; text-decoration: none; transition: color .2s; }
 .topbar a .i { color: var(--violet-text); transition: color .2s; }
+/* CafeOS pages: back to the MM PC Servis site, also on phones */
+.topbar .back { margin-right: auto; color: var(--ink); }
 .topbar a:hover, .topbar a:hover .i { color: var(--blue-text); }
 
 /* header: clear over the hero, glass once the page moves; the links sit in one pill */
@@ -486,7 +488,7 @@ h2.rv:not(.in)::before { transform: scaleX(0); }
   .wrap { width: calc(100% - 32px); }
   .topbar-in { justify-content: center; min-height: 34px; font-size: 11.5px; }
   .topbar p { margin: 0; }
-  .topbar a { display: none; }
+  .topbar a:not(.back) { display: none; }
   .nav { gap: 10px; }
   .brand > span { font-size: 14.5px; }
   .brand small { font-size: 11px; letter-spacing: .08em; }

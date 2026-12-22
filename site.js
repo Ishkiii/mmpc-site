@@ -272,14 +272,24 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
   var f = document.getElementById('cform');
   if (!f) return;
   var btn = f.querySelector('button[type=submit]'), st = f.querySelector('.cform-status'), label = btn.textContent;
+  var T = document.documentElement.lang === 'en' ? {
+    wa: 'Send it by WhatsApp',
+    slow: 'Still sending. This can take a minute or two, please keep the page open.',
+    unsure: 'Your message was sent, but we got no confirmation. If you want to be sure, send it by WhatsApp too.'
+  } : {
+    wa: 'Pošalji WhatsAppom',
+    slow: 'Još se šalje. Može potrajati minutu-dvije, ostavi stranicu otvorenu.',
+    unsure: 'Upit je poslan, ali nismo dobili potvrdu. Ako želiš biti siguran, pošalji ga i WhatsAppom.'
+  };
   function say(text, err) { st.hidden = false; st.textContent = text; st.className = 'cform-status' + (err ? ' err' : ''); }
-  // not sent: say so and offer WhatsApp with everything the visitor typed
-  function failed() {
-    say(f.dataset.fail, true);
+  // not sent (or no answer): say so and offer WhatsApp with everything the visitor typed
+  function failed(text) {
+    say(text || f.dataset.fail, !text);
     var lines = [].slice.call(f.elements).filter(function (el) { return el.name && el.name[0] !== '_' && el.value.trim(); })
       .map(function (el) { return el.closest('label').firstChild.textContent.trim() + ': ' + el.value.trim(); });
+    if (f.dataset.kind) lines.unshift(f.dataset.kind);
     var a = document.createElement('a'); a.className = 'btn sm'; a.target = '_blank'; a.rel = 'noopener';
-    a.textContent = document.documentElement.lang === 'en' ? 'Send it by WhatsApp' : 'Pošalji WhatsAppom';
+    a.textContent = T.wa;
     a.href = 'https://wa.me/38763568492?text=' + encodeURIComponent(lines.join('\n').slice(0, 1500));
     st.appendChild(a);
   }
@@ -287,26 +297,31 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
     e.preventDefault();
     var msg = f.elements.message;
     if (msg.required && !msg.value.trim()) { msg.value = ''; f.reportValidity(); return; } // spaces alone pass "required"
-    var d = {}; new FormData(f).forEach(function (v, k) { if (v !== '') d[k] = v; }); // skip empty optional fields
+    var d = {}; if (f.dataset.kind) d.REQUEST = f.dataset.kind; // CafeOS trial: the first line of the mail
+    new FormData(f).forEach(function (v, k) { if (v !== '') d[k] = v; }); // skip empty optional fields
     if (d._honey) { failed(); return; } // bots fill in the hidden field; if a browser filled it for a real visitor, they still see what to do
     delete d._honey;
-    d._subject = f.dataset.subject; d._replyto = d.email; d._template = 'table';
+    d._subject = [f.dataset.subject, d.cafe || d.igraonica, d.city || d.grad].filter(Boolean).join(' - '); d._replyto = d.email; d._template = 'table';
     btn.disabled = true; btn.textContent = f.dataset.sending; st.hidden = true;
-    var stop = window.AbortController && new AbortController(), late = setTimeout(function () { if (stop) stop.abort(); }, 15000);
+    // FormSubmit can need a minute to answer although the mail gets through (56 s measured on 22 Dec 2026):
+    // so say that it is still sending, and never call a missing answer a failure
+    var stop = window.AbortController && new AbortController(), noAnswer = false;
+    var slow = setTimeout(function () { say(T.slow); }, 6000);
+    var late = setTimeout(function () { noAnswer = true; if (stop) stop.abort(); }, 150000);
     // without JavaScript the form goes to FormSubmit's normal page; here its quiet /ajax/ address is used
-    fetch(f.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', signal: stop ? stop.signal : undefined, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(d) })
+    fetch(f.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', keepalive: true, signal: stop ? stop.signal : undefined, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(d) })
       .then(function (r) {
         return r.text().then(function (t) {
           var j = {}; try { j = JSON.parse(t); } catch (x) {}
           if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || ('HTTP ' + r.status + (t ? ': ' + t.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160) : '')));
         });
       })
-      .then(function () { f.reset(); say(f.dataset.ok); track('form'); })
+      .then(function () { clearTimeout(slow); f.reset(); say(f.dataset.ok); track('form'); })
       .catch(function (err) {
         if (window.console) console.warn('Contact form failed:', err); // FormSubmit's own reason, e.g. "This form needs Activation"
-        failed();
+        failed(noAnswer ? T.unsure : '');
       })
-      .then(function () { clearTimeout(late); btn.disabled = false; btn.textContent = label; });
+      .then(function () { clearTimeout(slow); clearTimeout(late); btn.disabled = false; btn.textContent = label; });
   });
 })();
 
