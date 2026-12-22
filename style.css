@@ -688,3 +688,7 @@ html.a11y-still, html.a11y-still *, html.a11y-still *::before, html.a11y-still *
 html.a11y-still .rv:not(.in), html.a11y-still .rv:not(.in)::before, html.a11y-still .rv:not(.in)::after { opacity: 1 !important; transform: none !important; filter: none !important; }
 html.a11y-still .bench-copy { transform: none !important; opacity: 1 !important; }
 html.a11y-dys .grad { padding-top: .18em; } /* room for the mark on a capital Č, which the colour would cut off */
+
+/* INTRO (intro.js): black until it starts; if it never does, the page shows by itself after 2.5 s */
+html.intro:not(.intro-on)::before { content: ""; position: fixed; inset: 0; z-index: 1000; background: #0a0a0b; animation: intro-off 0s 2.5s forwards; }
+@keyframes intro-off { to { visibility: hidden; } }

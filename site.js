@@ -461,7 +461,10 @@ function track(ev, where) {
 // the hero's 3D bench (stage.js): on phones it waits until the page has loaded and the text can be read
 (function () {
   if (!document.querySelector('.stage canvas')) return;
-  function go() { var s = document.createElement('script'); s.type = 'module'; s.src = 'stage.js'; document.body.appendChild(s); }
+  function go() {
+    if (document.documentElement.classList.contains('intro')) { window.addEventListener('introend', go, { once: true }); return; } // after the intro (intro.js)
+    var s = document.createElement('script'); s.type = 'module'; s.src = 'stage.js'; document.body.appendChild(s);
+  }
   function calmly() { if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 2000 }); else setTimeout(go, 300); }
   if (window.innerWidth > 960) requestAnimationFrame(function () { setTimeout(go, 0); });
   else if (document.readyState === 'complete') calmly(); else window.addEventListener('load', calmly);
