@@ -10,6 +10,7 @@ Website of MM PC Servis (https://mmpc.info), served by GitHub Pages from `main`.
 | `laptop-repair.html`, `laptop-cleaning.html`, `windows-installation.html`, `ssd-upgrade.html`, `data-recovery.html` | the same service pages in English |
 | `privatnost.html`, `privacy.html` | privacy policy |
 | `style.css`, `site.js`, `stage.js` | shared look, page behaviour, 3D hero |
+| `intro.js` | the loading percentage intro on the home pages (first visit only); a one-line script in the `<head>` of `index.html` and `en.html` decides if it shows and names the intro, `?intro=vijci`, `ekran`, `rendgen` or `dijagnostika` in the address always shows that one |
 | `a11y.js` | accessibility panel; its looks are the `html.a11y-*` rules at the end of `style.css`, and a one-line script in each `<head>` applies a saved choice |
 | `sw.js` | keeps fonts, pictures and the 3D library on visitors' devices for faster later visits |
 | `_google-forma/` | the owner's own form script for Google Apps Script and its steps (off until its address is in `FORM_URL` in `site.js`; not published, because of the `_`) |
