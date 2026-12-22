@@ -17,7 +17,7 @@
   function size(n) { return '<button type="button" data-k="size" data-v="' + n + '" aria-label="' + T.sizes[n] + '" style="font-size:' + (14 + n * 4) + 'px">A</button>'; }
   var btn = document.createElement('button');
   btn.id = 'a11y-btn'; btn.type = 'button'; btn.setAttribute('aria-label', T.open); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'a11y-panel');
-  btn.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2.2"/><path d="M5 8.2c0-.5.4-.9.9-.9h12.2c.5 0 .9.4.9.9s-.4.9-.9.9H14v3.6l1.6 6.3c.1.5-.2 1-.7 1.1-.5.1-1-.2-1.1-.7L12 14.3l-1.8 4.4c-.1.5-.6.8-1.1.7-.5-.1-.8-.6-.7-1.1L10 12.7V9.1H5.9c-.5 0-.9-.4-.9-.9z"/></svg>';
+  btn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2.2"/><path d="M5 8.2c0-.5.4-.9.9-.9h12.2c.5 0 .9.4.9.9s-.4.9-.9.9H14v3.6l1.6 6.3c.1.5-.2 1-.7 1.1-.5.1-1-.2-1.1-.7L12 14.3l-1.8 4.4c-.1.5-.6.8-1.1.7-.5-.1-.8-.6-.7-1.1L10 12.7V9.1H5.9c-.5 0-.9-.4-.9-.9z"/></svg>';
   var panel = document.createElement('div');
   panel.id = 'a11y-panel'; panel.hidden = true; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', T.title);
   panel.innerHTML =
