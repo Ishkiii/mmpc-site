@@ -35,6 +35,10 @@ const CSS=`.in{position:absolute;inset:0;overflow:hidden;color:#fff;font-family:
 .k .sh{inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.92) 62%)}
 .k .n{left:5cqmin;bottom:13cqmin;font-size:42cqmin}.k .n i{position:static;font-style:normal;font-size:.5em;letter-spacing:0}
 .k .st{left:5cqmin;bottom:52cqmin;background:#fff;color:#0a0a0b;padding:.3em .7em .35em;font:800 clamp(19px,5.6cqmin,52px)/1.1 var(--sans);letter-spacing:-.01em;transform:rotate(-2deg);box-shadow:0 8px 30px rgba(0,0,0,.6)}
+/* phones: a page-wide filter is slow there, so only the coloured headline turns grey */
+@container (max-aspect-ratio:1/1){.k .g{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(10,10,11,.3)}}
+html.intro-on[data-intro=ekran] .bench .grad{filter:grayscale(1)}
+html.intro-on.lit .bench .grad{filter:none!important;transition:filter .35s}
 /* 3 x-ray */
 .x .l{inset:0;background:#fff;color:#0a0a0b}.x .b{background:#0a0a0b;color:#fff}
 .x svg{width:min(56cqw,96cqh);right:5cqw;top:50%;transform:translateY(-50%);overflow:visible}
@@ -93,7 +97,7 @@ const crack=()=>{
     lines=[[.11,2,.9,.5],[.125,1,.9,.5],[.83,14,1,.38],[.862,1,.8,.62],[.9,3,.5,.3]];
   };
   return[e,t=>{
-    const w=e.clientWidth,h=e.clientHeight,r=Math.min(2,devicePixelRatio||1);
+    const w=e.clientWidth,h=e.clientHeight,up=h>=w,r=Math.min(up?1.25:2,devicePixelRatio||1);
     if(w!==W||h!==H){W=w;H=h;cv.width=w*r;cv.height=h*r;plan()}
     const p=C(t/1750),x=cv.getContext('2d');x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,W,H);x.lineJoin='round';
     for(const l of lines)if(p<l[3]){x.fillStyle=l[1]>9?'#000':`rgba(255,255,255,${l[2]})`;x.fillRect(W*l[0],0,l[1],H)}
@@ -103,7 +107,7 @@ const crack=()=>{
       x.lineWidth=1.5;x.strokeStyle=`rgba(255,255,255,${.8*(1-u)})`;x.stroke();
       if(!u){x.save();x.translate(c.dx,1.6);x.lineWidth=.7;x.strokeStyle='rgba(0,0,0,.7)';x.stroke();x.restore()}}
     const rad=130*(1-p*p),mk=`radial-gradient(circle at 60% 36%,#000 ${rad}%,transparent ${rad+6}%)`;
-    g.style.webkitMaskImage=mk;g.style.maskImage=mk;g.style.display=p>=1?'none':'';
+    if(up)g.style.opacity=1-p*p;else{g.style.webkitMaskImage=mk;g.style.maskImage=mk}g.style.display=p>=1?'none':'';if(p>.72&&e.isConnected)document.documentElement.classList.add('lit');
     n.textContent=Math.round(100*p);st.textContent=p<1?T.fix:T.fixed;
     const o=1-C((t-1950)/250);e.style.opacity=o;
   }]};
@@ -155,7 +159,7 @@ try{localStorage.setItem('mmpc-intro','1')}catch(e){}
 let on=true,t=0,last=0;
 function end(){
   if(!on)return;on=false;
-  root.classList.remove('intro','intro-on');box.remove();css.remove();
+  root.classList.remove('intro','intro-on','lit');box.remove();css.remove();
   ['wheel','touchmove','keydown'].forEach(n=>removeEventListener(n,skip));
   if(self.performance&&performance.mark)performance.mark('introend');
   dispatchEvent(new Event('introend')); // site.js starts the 3D bench now, so it does not make the intro stutter
