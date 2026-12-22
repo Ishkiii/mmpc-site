@@ -13,6 +13,7 @@
 <meta property="og:description" content="Locked PCs, time billing, point of sale, reservations and remote control. 10-day free trial.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="hr_HR">
 <meta property="og:url" content="https://mmpc.info/cafeos/en.html">
 <meta property="og:site_name" content="CafeOS · MM PC Servis">
 <meta property="og:image" content="https://mmpc.info/cafeos/og-image-en.jpg">
@@ -76,7 +77,7 @@
       <a href="#contact">Contact</a>
     </div>
     <button class="menu" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Main menu"><span></span><span></span></button>
-    <div class="lang" aria-label="Jezik / Language"><a href="index.html" hreflang="hr" lang="hr">HR</a><a href="en.html" aria-current="true" hreflang="en">EN</a></div>
+    <div class="lang" role="group" aria-label="Jezik / Language"><a href="./" hreflang="hr" lang="hr">HR</a><a href="en.html" aria-current="true" hreflang="en">EN</a></div>
     <a class="btn primary sm call" href="#contact" aria-label="Free trial"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span>Free trial</span></a>
   </nav>
 </header>
@@ -149,7 +150,7 @@
     </div>
     <p class="note" id="gallery-soon" hidden><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg>Screenshots coming soon.</p>
   </div>
-  <dialog class="lightbox" id="lightbox"><button class="x" aria-label="Close">×</button><img alt=""><p></p></dialog>
+  <dialog class="lightbox" id="lightbox" aria-label="Picture"><button class="x" aria-label="Close">×</button><img alt=""><p></p></dialog>
 </section>
 
 <!-- HOW IT WORKS -->
@@ -226,7 +227,7 @@
       <li><div><b>Full SSD speed</b><span>Games load from the PC's own disk, with no waiting on the network, even when every PC is playing.</span></div></li>
       <li><div><b>No expensive server</b><span>No server with big disks and no 10-gigabit network. The server can be the counter PC.</span></div></li>
       <li><div><b>Your PCs and games stay</b><span>CafeOS installs on the PCs you already have and finds the games on them by itself.</span></div></li>
-      <li><div><b>Update a game once</b><span>Copy a game or an update to all PCs at once, PC to PC, even at night while the café is closed.</span></div></li>
+      <li><div><b>Update a game once</b><span>Copy a game or an update to all PCs at once, PC to PC, even at night while the cafe is closed.</span></div></li>
     </ul>
   </div>
 </section>
@@ -265,10 +266,10 @@
         <h3>Trial request</h3>
         <div class="cform-row">
           <label>Full name<input name="name" type="text" autocomplete="name" maxlength="100" pattern=".*\S.*" title="Enter your full name" required></label>
-          <label>Cafe name<input name="cafe" type="text" autocomplete="organization" maxlength="120" required></label>
+          <label>Cafe name<input name="cafe" type="text" autocomplete="organization" maxlength="120" pattern=".*\S.*" title="Enter the cafe name" required></label>
         </div>
         <div class="cform-row">
-          <label>City<input name="city" type="text" autocomplete="address-level2" maxlength="80" required></label>
+          <label>City<input name="city" type="text" autocomplete="address-level2" maxlength="80" pattern=".*\S.*" title="Enter the city" required></label>
           <label>Number of gaming PCs<input name="pcs" type="number" min="1" max="500" inputmode="numeric" required></label>
         </div>
         <div class="cform-row">
@@ -276,10 +277,11 @@
           <label>Phone<input name="phone" type="tel" autocomplete="tel" maxlength="40" pattern="(?=(.*[0-9]){6})[0-9+ .\/\(\)\-]+" title="Enter a phone number, e.g. +387 63 123 456" required></label>
         </div>
         <label>Message (optional)<textarea name="message" rows="4" maxlength="3000"></textarea></label>
+        <input type="hidden" name="_subject" value="CafeOS TRIAL (EN)"><input type="hidden" name="_template" value="table">
         <input class="cform-hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn primary" type="submit">Send request</button>
         <p class="cform-note">We only use your details to reply to your request. The message is delivered through FormSubmit. More in our <a href="../privacy.html">privacy policy</a>.</p>
-        <p class="cform-status" role="status" hidden></p>
+        <p class="cform-status" role="status"></p>
       </form>
     </div>
   </div>
@@ -291,10 +293,10 @@
     <div class="foot">
       <div>
         <h4>CafeOS</h4>
-        <p>Management software for gaming centers and internet cafes, built by <a href="../en.html">MM PC Servis</a> in Herzegovina. Mon–Fri 09–17, weekends by arrangement. Phone and WhatsApp: +387 63 568 492, email: info@mmpc.info.</p>
+        <p>Management software for gaming centers and internet cafes, built by <a href="../en.html">MM PC Servis</a> in Herzegovina. Mon–Fri 09–17, weekends by appointment. Phone and WhatsApp: +387 63 568 492, email: info@mmpc.info.</p>
       </div>
     </div>
-    <div class="wordmark">CAFEOS</div>
+    <div class="wordmark" aria-hidden="true">CAFEOS</div>
     <p class="tm">© 2026 MM PC Servis · <a href="../privacy.html">Privacy policy</a></p>
   </div>
 </footer>

@@ -8,7 +8,7 @@
     dys: 'Dyslexia font', space: 'More spacing', links: 'Mark links', contrast: 'Contrast', invert: 'Invert', gray: 'Black & white', still: 'Stop animations'
   } : {
     title: 'Pristupačnost', open: 'Opcije pristupačnosti', close: 'Zatvori', size: 'Veličina fonta', sizes: ['Normalan font', 'Veći font', 'Najveći font'], reset: 'Poništi sve',
-    dys: 'Disleksija font', space: 'Veći razmak', links: 'Označi poveznice', contrast: 'Kontrast', invert: 'Invert', gray: 'Crno/bijelo', still: 'Zaustavi animacije'
+    dys: 'Font za disleksiju', space: 'Veći razmak', links: 'Označi poveznice', contrast: 'Jači kontrast', invert: 'Obrnute boje', gray: 'Crno/bijelo', still: 'Zaustavi animacije'
   };
   var KEY = 'mmpc-a11y', root = document.documentElement, st = { size: 0, dys: 0, space: 0, links: 0, contrast: 0, invert: 0, gray: 0, still: 0 };
   try { var saved = JSON.parse(localStorage.getItem(KEY)) || {}; for (var k in st) if (typeof saved[k] === 'number') st[k] = saved[k]; } catch (e) {}
@@ -50,6 +50,8 @@
   }
   btn.addEventListener('click', function () { open(panel.hidden); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) open(false); });
+  // a press outside the panel closes it and leaves the focus where the visitor pressed
+  document.addEventListener('pointerdown', function (e) { if (!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target)) { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); } });
   panel.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     if (b.classList.contains('x')) { open(false); return; }

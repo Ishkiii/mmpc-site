@@ -13,6 +13,7 @@
 <meta property="og:description" content="Zaključana računala, naplata po vremenu, blagajna, rezervacije i upravljanje na daljinu. 10 dana besplatne probe.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="hr_HR">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://mmpc.info/cafeos/">
 <meta property="og:site_name" content="CafeOS · MM PC Servis">
 <meta property="og:image" content="https://mmpc.info/cafeos/og-image.jpg">
@@ -76,7 +77,7 @@
       <a href="#kontakt">Kontakt</a>
     </div>
     <button class="menu" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Glavni izbornik"><span></span><span></span></button>
-    <div class="lang" aria-label="Jezik / Language"><a href="index.html" aria-current="true" hreflang="hr">HR</a><a href="en.html" hreflang="en" lang="en">EN</a></div>
+    <div class="lang" role="group" aria-label="Jezik / Language"><a href="./" aria-current="true" hreflang="hr">HR</a><a href="en.html" hreflang="en" lang="en">EN</a></div>
     <a class="btn primary sm call" href="#kontakt" aria-label="Besplatna proba"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span>Besplatna proba</span></a>
   </nav>
 </header>
@@ -149,7 +150,7 @@
     </div>
     <p class="note" id="gallery-soon" hidden><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg>Snimke zaslona uskoro.</p>
   </div>
-  <dialog class="lightbox" id="lightbox"><button class="x" aria-label="Zatvori">×</button><img alt=""><p></p></dialog>
+  <dialog class="lightbox" id="lightbox" aria-label="Slika"><button class="x" aria-label="Zatvori">×</button><img alt=""><p></p></dialog>
 </section>
 
 <!-- HOW IT WORKS -->
@@ -265,10 +266,10 @@
         <h3>Zahtjev za probu</h3>
         <div class="cform-row">
           <label>Ime i prezime<input name="name" type="text" autocomplete="name" maxlength="100" pattern=".*\S.*" title="Upiši ime i prezime" required></label>
-          <label>Naziv igraonice<input name="igraonica" type="text" autocomplete="organization" maxlength="120" required></label>
+          <label>Naziv igraonice<input name="igraonica" type="text" autocomplete="organization" maxlength="120" pattern=".*\S.*" title="Upiši naziv igraonice" required></label>
         </div>
         <div class="cform-row">
-          <label>Grad<input name="grad" type="text" autocomplete="address-level2" maxlength="80" required></label>
+          <label>Grad<input name="grad" type="text" autocomplete="address-level2" maxlength="80" pattern=".*\S.*" title="Upiši grad" required></label>
           <label>Broj računala za igru<input name="racunala" type="number" min="1" max="500" inputmode="numeric" required></label>
         </div>
         <div class="cform-row">
@@ -276,10 +277,11 @@
           <label>Telefon<input name="phone" type="tel" autocomplete="tel" maxlength="40" pattern="(?=(.*[0-9]){6})[0-9+ .\/\(\)\-]+" title="Upiši broj telefona, npr. 063 123 456" required></label>
         </div>
         <label>Poruka (neobavezno)<textarea name="message" rows="4" maxlength="3000"></textarea></label>
+        <input type="hidden" name="_subject" value="CafeOS TRIAL (HR)"><input type="hidden" name="_template" value="table">
         <input class="cform-hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn primary" type="submit">Pošalji zahtjev</button>
         <p class="cform-note">Podatke koristimo samo za odgovor na tvoj zahtjev. Poruka se dostavlja preko usluge FormSubmit. Više u <a href="../privatnost.html">politici privatnosti</a>.</p>
-        <p class="cform-status" role="status" hidden></p>
+        <p class="cform-status" role="status"></p>
       </form>
     </div>
   </div>
@@ -294,7 +296,7 @@
         <p>Sustav za gaming centre i internet kafiće koji razvija <a href="../">MM PC Servis</a> iz Hercegovine. Pon–pet 09–17 h, vikendom po dogovoru. Telefon i WhatsApp: +387 63 568 492, email: info@mmpc.info.</p>
       </div>
     </div>
-    <div class="wordmark">CAFEOS</div>
+    <div class="wordmark" aria-hidden="true">CAFEOS</div>
     <p class="tm">© 2026 MM PC Servis · <a href="../privatnost.html">Politika privatnosti</a></p>
   </div>
 </footer>

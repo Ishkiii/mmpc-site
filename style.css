@@ -262,6 +262,7 @@ header.top.open .links a { padding: 15px 16px; font-size: 16px; border-radius: 1
 .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 60px; }
 .gallery figure { margin: 0; overflow: hidden; cursor: zoom-in; background: var(--deep); }
 .gallery img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; filter: brightness(.97); transition: transform 1s var(--ease), filter .5s; }
+.gallery figure:has(img:focus-visible) { outline: 2px solid var(--blue-text); outline-offset: 3px; }
 .gallery figcaption { padding: 13px 16px; font: 500 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); border-top: 1px solid var(--rule); }
 /* CafeOS teaser video above the screenshots */
 .teaser { position: relative; margin: 60px 0 0; overflow: hidden; border: 1px solid var(--rule-2); border-radius: var(--r); background: #000; box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .9), 0 0 90px -30px rgba(69, 180, 255, .45); }
@@ -298,8 +299,9 @@ header.top.open .links a { padding: 15px 16px; font-size: 16px; border-radius: 1
 .places li:hover { border-color: rgba(69, 180, 255, .6); color: var(--blue-text); }
 .area h3 { margin: 0 0 10px; }
 .area p { margin: 0; color: var(--ink-2); font-size: 15.5px; max-width: 62ch; }
+.seo a { display: inline-block; padding: 6px 0; }
 .seo a:hover { color: var(--blue-text); }
-.seo { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; margin: 22px 0 0; padding: 0; font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.seo { display: flex; flex-wrap: wrap; gap: 2px 18px; list-style: none; margin: 22px 0 0; padding: 0; font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
 .radar { padding: 20px; }
 .radar svg { display: block; width: 100%; height: auto; overflow: visible; }
 .radar .rings { fill: none; stroke: rgba(191, 161, 255, .2); stroke-width: 1; }
@@ -367,6 +369,7 @@ header.top.open .links a { padding: 15px 16px; font-size: 16px; border-radius: 1
 .cform-note { margin: 14px 0 0; font-size: 12.5px; color: var(--ink-3); }
 .cform-note a { color: var(--pink-text); }
 .cform-status { margin: 14px 0 0; padding: 12px 14px; font-size: 14.5px; color: var(--ice); border: 1px solid rgba(69, 180, 255, .5); border-radius: 12px; }
+.cform-status:empty { margin: 0; padding: 0; border: 0; }
 .cform-status.err { color: #ffc2d0; border-color: rgba(255, 90, 122, .6); }
 .cform-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
@@ -473,7 +476,7 @@ h2.rv:not(.in)::before { transform: scaleX(0); }
   .bench { display: flex; flex-direction: column; align-items: stretch; min-height: 0; }
   .bench-in { order: 1; padding: calc(var(--head) + 36px) 0 8px; }
   .bench-copy { max-width: 640px; opacity: 1; transform: none; }
-  .bench h1 > span, .tagline, .bench .lead { animation: none; } /* phones: the text shows at once */
+  .bench h1 > span, .tagline, .bench .lead, .bench .cta { animation: none; } /* phones: the text and the call button show at once */
   .bench h1 > .grad { animation: sheen 9s linear infinite; }
   .stage { order: 2; position: relative; inset: auto; z-index: 0; height: clamp(330px, 86vw, 560px); background:
     radial-gradient(ellipse 12% 4% at 18% 78%, rgba(255, 63, 209, .45), transparent 70%), radial-gradient(ellipse 15% 5% at 50% 72%, rgba(255, 63, 209, .5), transparent 70%),
@@ -639,7 +642,8 @@ html:is(.a11y-size1, .a11y-size2) :is(#a11y-btn, #a11y-panel) { zoom: calc(1 / v
 /* the browser fetches these two files only when the option is on; the font draws a small š as a capital one, so U+161 comes from the next font */
 @font-face { font-family: "OpenDyslexic"; font-weight: 100 500; font-display: swap; src: url(fonts/opendyslexic-latin.woff2) format("woff2"); unicode-range: U+0-160, U+162-24F, U+2000-2BFF; }
 @font-face { font-family: "OpenDyslexic"; font-weight: 600 900; font-display: swap; src: url(fonts/opendyslexic-latin-700.woff2) format("woff2"); unicode-range: U+0-160, U+162-24F, U+2000-2BFF; }
-html.a11y-dys body :not(#a11y-panel, #a11y-panel *, header.top, header.top *) { /* the header has no room for wider letters */ font-family: "OpenDyslexic", "Comic Sans MS", Verdana, sans-serif !important; letter-spacing: normal !important; }
+html.a11y-dys body :not(#a11y-panel, #a11y-panel *, header.top, header.top *) { /* the header has no room for wider letters */ font-family: "OpenDyslexic", "Comic Sans MS", Verdana, sans-serif !important; }
+html.a11y-dys:not(.a11y-space) body :not(#a11y-panel, #a11y-panel *, header.top, header.top *) { letter-spacing: normal !important; } /* not with "More spacing": it would undo it */
 html.a11y-dys :is(h1, h2) { font-size: clamp(26px, 3.2vw, 46px); line-height: 1.3; }
 html.a11y-space :is(main, footer) :is(p, li, h1, h2, h3, summary, label, figcaption, .card, .way) { letter-spacing: .05em !important; word-spacing: .16em !important; line-height: 1.85 !important; }
 html.a11y-space :is(h1, h2) { line-height: 1.4 !important; }
@@ -664,7 +668,7 @@ html.a11y-contrast {
   --rule: rgba(255, 255, 255, .65); --rule-2: #fff; --ink: #fff; --ink-2: #fff; --ink-3: #f0f0f0; --violet-text: #fff;
 }
 html.a11y-contrast .btn { border-color: #fff; }
-html.a11y-contrast .btn.primary { background: #fff; color: #000; }
+html.a11y-contrast .btn.primary, html.a11y-contrast .legal .cta a.primary:hover { background: #fff; color: #000; }
 html.a11y-contrast :is(.cform, .mock, .shot, .tile, .topbar, .mbar, header.top, .links, .menu, .trust li, .credits li, .why, .hero, .faq details[open]) { background: #000; }
 html.a11y-contrast :is(.cform input, .cform textarea, .cform select) { background-color: #000; border-color: #fff; }
 html.a11y-contrast .grad, html.a11y-contrast .hl { background: none; -webkit-text-fill-color: #fff; }

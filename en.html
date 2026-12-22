@@ -31,12 +31,12 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ComputerRepair",
+  "@type": "LocalBusiness",
   "@id": "https://mmpc.info/#business",
   "name": "MM PC Servis",
   "telephone": "+38763568492",
   "email": "info@mmpc.info",
-  "url": "https://mmpc.info/en.html",
+  "url": "https://mmpc.info/",
   "image": "https://mmpc.info/og-image.png?v=2",
   "logo": "https://mmpc.info/logo.png",
   "sameAs": ["https://www.facebook.com/mmpcservis", "https://www.instagram.com/mmpcservis", "https://www.threads.com/@mmpcservis", "https://www.tiktok.com/@mmpcservis"],
@@ -44,7 +44,15 @@
   "areaServed": [{ "@type": "AdministrativeArea", "name": "Herzegovina" }, "Čitluk", "Mostar", "Međugorje", "Čapljina", "Široki Brijeg"],
   "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "17:00" }],
   "description": "Computer and laptop repair without a fixed workshop: device pickup and return or a meetup by arrangement, anywhere in Herzegovina. Mon–Fri 09:00–17:00, weekends by appointment.",
-  "serviceType": ["Computer repair", "Laptop repair", "Windows installation", "SSD upgrade", "Laptop cleaning", "Virus removal", "Data recovery", "Device pickup and return"]
+  "makesOffer": [
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Windows installation" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Virus removal" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SSD upgrade" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Laptop cleaning" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Data recovery" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Computer and laptop repair" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Device pickup and return" } }
+  ]
 }
 </script>
 <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }</script>
@@ -98,7 +106,7 @@
       <a href="#contact">Contact</a>
     </div>
     <button class="menu" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Main menu"><span></span><span></span></button>
-    <div class="lang" aria-label="Jezik / Language"><a href="index.html" hreflang="hr" lang="hr">HR</a><a href="en.html" aria-current="true" hreflang="en">EN</a></div>
+    <div class="lang" role="group" aria-label="Jezik / Language"><a href="./" hreflang="hr" lang="hr">HR</a><a href="en.html" aria-current="true" hreflang="en">EN</a></div>
     <a class="btn primary sm call" href="tel:+38763568492" aria-label="Call"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span>Call</span></a>
   </nav>
 </header>
@@ -161,7 +169,7 @@
       <li><span class="glyph"><svg class="i" aria-hidden="true"><use href="#i-bug"/></svg></span><h3>Virus or malware</h3><p><b class="fix">Fix:</b> Malware removal and a system tidy-up for safer use.</p></li>
       <li><span class="glyph"><svg class="i" aria-hidden="true"><use href="#i-gauge"/></svg></span><h3>Old computer is too slow</h3><p><b class="fix">Fix:</b> Very often it can be sped up noticeably without buying a brand-new computer.</p></li>
     </ul>
-    <div class="after"><a class="btn primary" href="tel:+38763568492"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call the shop</a></div>
+    <div class="after"><a class="btn primary" href="tel:+38763568492"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call us</a></div>
   </div>
 </section>
 
@@ -255,7 +263,7 @@
         <p class="note">10-day free trial with every feature.</p>
       </div>
 
-      <div class="hud mock" aria-label="Preview of the CafeOS dashboard">
+      <div class="hud mock" role="img" aria-label="Preview of the CafeOS dashboard">
         <span class="badge">Demo</span>
         <div class="mock-top"><span class="dots"><i></i><i></i><i></i></span><b>CafeOS</b> · stations<span class="live"><span class="led"></span>live</span></div>
         <div class="tiles">
@@ -303,7 +311,7 @@
     </div>
     <p class="note" id="gallery-soon" hidden><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg>Screenshots coming soon.</p>
   </div>
-  <dialog class="lightbox" id="lightbox"><button class="x" aria-label="Close">×</button><img alt=""><p></p></dialog>
+  <dialog class="lightbox" id="lightbox" aria-label="Picture"><button class="x" aria-label="Close">×</button><img alt=""><p></p></dialog>
 </section>
 
 <!-- FAQ -->
@@ -353,10 +361,11 @@
         </div>
         <label>Brand and model <span class="opt">(optional)</span><input name="model" type="text" maxlength="100" placeholder="e.g. Lenovo IdeaPad 3"></label>
         <label>Message<textarea name="message" rows="5" maxlength="3000" placeholder="Briefly describe what happens and since when." required></textarea></label>
+        <input type="hidden" name="_subject" value="New enquiry from mmpc.info"><input type="hidden" name="_template" value="table">
         <input class="cform-hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn primary" type="submit">Send enquiry</button>
         <p class="cform-note">We only use your details to reply to your enquiry. The message is delivered through the FormSubmit service. More in our <a href="privacy.html">privacy policy</a>.</p>
-        <p class="cform-status" role="status" hidden></p>
+        <p class="cform-status" role="status"></p>
       </form>
     </div>
   </div>

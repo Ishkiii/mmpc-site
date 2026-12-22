@@ -207,7 +207,8 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
   function visible() { return figs.filter(function (f) { return !f.hidden; }); }
   function open(n) { var v = visible(); if (!v.length) return; cur = (n + v.length) % v.length; box.querySelector('img').src = v[cur].querySelector('img').src; box.querySelector('p').textContent = v[cur].querySelector('figcaption').textContent; if (!box.open) box.showModal(); }
   figs.forEach(function (f) {
-    f.tabIndex = 0; f.setAttribute('role', 'button');
+    var img = f.querySelector('img'); // the picture is the button, its caption is the name
+    img.tabIndex = 0; img.setAttribute('role', 'button'); img.alt = f.querySelector('figcaption').textContent;
     f.addEventListener('click', function () { open(visible().indexOf(f)); });
     f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(visible().indexOf(f)); } });
   });
@@ -275,13 +276,14 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
   var T = document.documentElement.lang === 'en' ? {
     wa: 'Send it by WhatsApp',
     slow: 'Still sending. This can take a minute or two, please keep the page open.',
-    unsure: 'Your message was sent, but we got no confirmation. If you want to be sure, send it by WhatsApp too.'
+    unsure: 'We got no confirmation that your message arrived. To be safe, please send it by WhatsApp too.'
   } : {
     wa: 'Pošalji WhatsAppom',
     slow: 'Još se šalje. Može potrajati minutu-dvije, ostavi stranicu otvorenu.',
-    unsure: 'Upit je poslan, ali nismo dobili potvrdu. Ako želiš biti siguran, pošalji ga i WhatsAppom.'
+    unsure: 'Nismo dobili potvrdu da je poruka stigla. Za svaki slučaj pošalji je i WhatsAppom.'
   };
-  function say(text, err) { st.hidden = false; st.textContent = text; st.className = 'cform-status' + (err ? ' err' : ''); }
+  // the line is always in the page (empty = invisible), so screen readers read out each change
+  function say(text, err) { st.textContent = text; st.className = 'cform-status' + (err ? ' err' : ''); }
   // not sent (or no answer): say so and offer WhatsApp with everything the visitor typed
   function failed(text) {
     say(text || f.dataset.fail, !text);
@@ -302,7 +304,7 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
     if (d._honey) { failed(); return; } // bots fill in the hidden field; if a browser filled it for a real visitor, they still see what to do
     delete d._honey;
     d._subject = [f.dataset.subject, d.cafe || d.igraonica, d.city || d.grad].filter(Boolean).join(' - '); d._replyto = d.email; d._template = 'table';
-    btn.disabled = true; btn.textContent = f.dataset.sending; st.hidden = true;
+    btn.disabled = true; btn.textContent = f.dataset.sending; say('');
     // FormSubmit can need a minute to answer although the mail gets through (56 s measured on 22 Dec 2026):
     // so say that it is still sending, and never call a missing answer a failure
     var stop = window.AbortController && new AbortController(), noAnswer = false;
@@ -321,7 +323,8 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
         if (window.console) console.warn('Contact form failed:', err); // FormSubmit's own reason, e.g. "This form needs Activation"
         failed(noAnswer ? T.unsure : '');
       })
-      .then(function () { clearTimeout(slow); clearTimeout(late); btn.disabled = false; btn.textContent = label; });
+      .then(function () { clearTimeout(slow); clearTimeout(late); btn.disabled = false; btn.textContent = label;
+        if (document.activeElement === document.body) btn.focus({ preventScroll: true }); }); // the disabled button lost the keyboard focus
   });
 })();
 

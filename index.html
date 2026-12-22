@@ -13,6 +13,7 @@
 <meta property="og:description" content="Popravak računala i laptopa. Nazovi: +387 63 568 492">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="hr_HR">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://mmpc.info/">
 <meta property="og:site_name" content="MM PC Servis">
 <meta property="og:image" content="https://mmpc.info/og-image.png?v=2">
@@ -30,12 +31,12 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ComputerRepair",
+  "@type": "LocalBusiness",
   "@id": "https://mmpc.info/#business",
   "name": "MM PC Servis",
   "telephone": "+38763568492",
   "email": "info@mmpc.info",
-  "url": "https://mmpc.info",
+  "url": "https://mmpc.info/",
   "image": "https://mmpc.info/og-image.png?v=2",
   "logo": "https://mmpc.info/logo.png",
   "sameAs": ["https://www.facebook.com/mmpcservis", "https://www.instagram.com/mmpcservis", "https://www.threads.com/@mmpcservis", "https://www.tiktok.com/@mmpcservis"],
@@ -43,7 +44,15 @@
   "areaServed": [{ "@type": "AdministrativeArea", "name": "Hercegovina" }, "Čitluk", "Mostar", "Međugorje", "Čapljina", "Široki Brijeg"],
   "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "17:00" }],
   "description": "Servis računala i laptopa bez stalne radionice: preuzimanje i povrat uređaja ili susret po dogovoru, u cijeloj Hercegovini. Pon–pet 09–17 h, vikendom po dogovoru.",
-  "serviceType": ["Popravak računala", "Popravak laptopa", "Instalacija Windowsa", "SSD upgrade", "Čišćenje laptopa", "Uklanjanje virusa", "Spašavanje podataka", "Preuzimanje i povrat uređaja"]
+  "makesOffer": [
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Instalacija Windowsa", "url": "https://mmpc.info/instalacija-windowsa.html" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Uklanjanje virusa", "url": "https://mmpc.info/instalacija-windowsa.html#virusi" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SSD upgrade", "url": "https://mmpc.info/ssd-nadogradnja.html" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Čišćenje laptopa", "url": "https://mmpc.info/ciscenje-laptopa.html" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Spašavanje podataka", "url": "https://mmpc.info/spasavanje-podataka.html" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Popravak računala i laptopa", "url": "https://mmpc.info/popravak-laptopa.html" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Preuzimanje i povrat uređaja", "url": "https://mmpc.info/#kako-radimo" } }
+  ]
 }
 </script>
 <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }</script>
@@ -97,7 +106,7 @@
       <a href="#kontakt">Kontakt</a>
     </div>
     <button class="menu" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Glavni izbornik"><span></span><span></span></button>
-    <div class="lang" aria-label="Jezik / Language"><a href="index.html" aria-current="true" hreflang="hr">HR</a><a href="en.html" hreflang="en" lang="en">EN</a></div>
+    <div class="lang" role="group" aria-label="Jezik / Language"><a href="./" aria-current="true" hreflang="hr">HR</a><a href="en.html" hreflang="en" lang="en">EN</a></div>
     <a class="btn primary sm call" href="tel:+38763568492" aria-label="Pozovi"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span>Pozovi</span></a>
   </nav>
 </header>
@@ -257,7 +266,7 @@
         <p class="note">10 dana besplatne probe, sa svim mogućnostima.</p>
       </div>
 
-      <div class="hud mock" aria-label="Prikaz CafeOS upravljačke ploče">
+      <div class="hud mock" role="img" aria-label="Prikaz CafeOS upravljačke ploče">
         <span class="badge">Demo</span>
         <div class="mock-top"><span class="dots"><i></i><i></i><i></i></span><b>CafeOS</b> · računala<span class="live"><span class="led"></span>uživo</span></div>
         <div class="tiles">
@@ -305,7 +314,7 @@
     </div>
     <p class="note" id="gallery-soon" hidden><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg>Snimke zaslona uskoro.</p>
   </div>
-  <dialog class="lightbox" id="lightbox"><button class="x" aria-label="Zatvori">×</button><img alt=""><p></p></dialog>
+  <dialog class="lightbox" id="lightbox" aria-label="Slika"><button class="x" aria-label="Zatvori">×</button><img alt=""><p></p></dialog>
 </section>
 
 <!-- FAQ -->
@@ -355,10 +364,11 @@
         </div>
         <label>Marka i model <span class="opt">(neobavezno)</span><input name="model" type="text" maxlength="100" placeholder="npr. Lenovo IdeaPad 3"></label>
         <label>Poruka<textarea name="message" rows="5" maxlength="3000" placeholder="Ukratko opiši što se događa i od kada." required></textarea></label>
+        <input type="hidden" name="_subject" value="Novi upit s mmpc.info"><input type="hidden" name="_template" value="table">
         <input class="cform-hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn primary" type="submit">Pošalji upit</button>
         <p class="cform-note">Podatke koristimo samo za odgovor na tvoj upit. Poruka se dostavlja preko usluge FormSubmit. Više u <a href="privatnost.html">politici privatnosti</a>.</p>
-        <p class="cform-status" role="status" hidden></p>
+        <p class="cform-status" role="status"></p>
       </form>
     </div>
   </div>

@@ -6,7 +6,7 @@
 <script>(function(){try{var s=JSON.parse(localStorage.getItem('mmpc-a11y'))||{};for(var k in s)if(s[k])document.documentElement.classList.add('a11y-'+k+(k==='size'?s[k]:''))}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Politika privatnosti | MM PC Servis</title>
-<meta name="description" content="Kako MM PC Servis (mmpc.info) obrađuje lične podatke iz kontakt obrasca. Bez kolačića; posjete se broje anonimno.">
+<meta name="description" content="Kako MM PC Servis (mmpc.info) obrađuje osobne podatke iz kontakt obrasca. Bez kolačića; posjete se broje anonimno.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0a0a0b">
 <link rel="canonical" href="https://mmpc.info/privatnost.html">
@@ -16,6 +16,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3ClinearGradient id='g' x1='0' y1='0' x2='64' y2='64' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='1' stop-color='%23a9aeb9'/%3E%3C/linearGradient%3E%3Crect x='1.5' y='1.5' width='61' height='61' rx='14' fill='%23101012' stroke='%232e2e33' stroke-width='3'/%3E%3Cg fill='none' stroke='url(%23g)' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='10' y='12' width='44' height='30' rx='4'/%3E%3Cpath d='M26 51h12M32 42v9M17 35V20l5.5 8 5.5-8v15M36 35V20l5.5 8 5.5-8v15'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/onest-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -30,14 +31,14 @@
 
 <header class="top">
   <nav class="wrap nav" aria-label="Glavni izbornik">
-    <a class="brand" href="index.html">
+    <a class="brand" href="./">
       <svg class="logo" width="36" height="36" role="img" aria-label="MM PC Servis logo"><use href="#i-logo"/></svg>
       <span>MM PC Servis<small>SERVIS RAČUNALA</small></span>
     </a>
     <div class="links one">
-      <a href="index.html">Početna</a>
+      <a href="./">Početna</a>
     </div>
-    <div class="lang" aria-label="Jezik / Language"><a href="privatnost.html" aria-current="true" hreflang="hr" lang="hr">HR</a><a href="privacy.html" hreflang="en" lang="en">EN</a></div>
+    <div class="lang" role="group" aria-label="Jezik / Language"><a href="privatnost.html" aria-current="true" hreflang="hr" lang="hr">HR</a><a href="privacy.html" hreflang="en" lang="en">EN</a></div>
     <a class="btn primary sm call" href="tel:+38763568492" aria-label="Pozovi"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span>Pozovi</span></a>
   </nav>
 </header>
@@ -100,8 +101,8 @@ Email: <a href="mailto:info@mmpc.info">info@mmpc.info</a> · Telefon i WhatsApp:
 
 <footer>
   <div class="wrap">
-    <div class="wordmark">MM PC SERVIS</div>
-    <p class="tm">© 2026 MM PC Servis · <a href="index.html">Početna</a></p>
+    <div class="wordmark" aria-hidden="true">MM PC SERVIS</div>
+    <p class="tm">© 2026 MM PC Servis · <a href="./">Početna</a></p>
   </div>
 </footer>
 
