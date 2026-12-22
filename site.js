@@ -271,7 +271,7 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
 // contact form: sends the enquiry to info@mmpc.info without leaving the page.
 // FORM_URL = the owner's own Google Apps Script (_google-forma/upiti.gs, steps in UPUTE.md there). Empty = FormSubmit does it.
 // When it is set and the script fails or is silent for 25 seconds, the enquiry goes through FormSubmit, so none is lost.
-var FORM_URL = '';
+var FORM_URL = 'https://script.google.com/macros/s/AKfycbz6EaS5iyCNn0jFyrpnCrKfLs7L1IVqUM-_GPUDM1VKrKCvIGXp_IXRBXSGpUk8b8Vy/exec';
 (function () {
   var f = document.getElementById('cform');
   if (!f) return;
