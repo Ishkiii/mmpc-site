@@ -6,7 +6,8 @@ Website of MM PC Servis (https://mmpc.info), served by GitHub Pages from `main`.
 |---|---|
 | `index.html`, `en.html` | home page, Croatian and English |
 | `cafeos/` | CafeOS pages (HR, EN) and release notes (`updates.html`, filled by the CafeOS publish scripts: keep its marker comment) |
-| `popravak-laptopa.html`, `ciscenje-laptopa.html`, `instalacija-windowsa.html`, `ssd-nadogradnja.html`, `spasavanje-podataka.html` | service pages (Croatian), linked to each other |
+| `popravak-laptopa.html`, `ciscenje-laptopa.html`, `instalacija-windowsa.html`, `ssd-nadogradnja.html`, `spasavanje-podataka.html` | service pages in Croatian, linked to each other |
+| `laptop-repair.html`, `laptop-cleaning.html`, `windows-installation.html`, `ssd-upgrade.html`, `data-recovery.html` | the same service pages in English |
 | `privatnost.html`, `privacy.html` | privacy policy |
 | `style.css`, `site.js`, `stage.js` | shared look, page behaviour, 3D hero |
 | `a11y.js` | accessibility panel; its looks are the `html.a11y-*` rules at the end of `style.css`, and a one-line script in each `<head>` applies a saved choice |

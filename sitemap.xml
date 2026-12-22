@@ -47,22 +47,72 @@
   </url>
   <url>
     <loc>https://mmpc.info/popravak-laptopa.html</loc>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://mmpc.info/popravak-laptopa.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mmpc.info/laptop-repair.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mmpc.info/popravak-laptopa.html"/>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://mmpc.info/laptop-repair.html</loc>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://mmpc.info/popravak-laptopa.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mmpc.info/laptop-repair.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mmpc.info/popravak-laptopa.html"/>
     <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://mmpc.info/spasavanje-podataka.html</loc>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://mmpc.info/spasavanje-podataka.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mmpc.info/data-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mmpc.info/spasavanje-podataka.html"/>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://mmpc.info/data-recovery.html</loc>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://mmpc.info/spasavanje-podataka.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mmpc.info/data-recovery.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mmpc.info/spasavanje-podataka.html"/>
     <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://mmpc.info/ciscenje-laptopa.html</loc>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://mmpc.info/ciscenje-laptopa.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mmpc.info/laptop-cleaning.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mmpc.info/ciscenje-laptopa.html"/>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://mmpc.info/laptop-cleaning.html</loc>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://mmpc.info/ciscenje-laptopa.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mmpc.info/laptop-cleaning.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mmpc.info/ciscenje-laptopa.html"/>
     <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://mmpc.info/instalacija-windowsa.html</loc>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://mmpc.info/instalacija-windowsa.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mmpc.info/windows-installation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mmpc.info/instalacija-windowsa.html"/>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://mmpc.info/windows-installation.html</loc>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://mmpc.info/instalacija-windowsa.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mmpc.info/windows-installation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mmpc.info/instalacija-windowsa.html"/>
     <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://mmpc.info/ssd-nadogradnja.html</loc>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://mmpc.info/ssd-nadogradnja.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mmpc.info/ssd-upgrade.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mmpc.info/ssd-nadogradnja.html"/>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://mmpc.info/ssd-upgrade.html</loc>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://mmpc.info/ssd-nadogradnja.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mmpc.info/ssd-upgrade.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mmpc.info/ssd-nadogradnja.html"/>
     <lastmod>2026-12-22</lastmod>
   </url>
 </urlset>
