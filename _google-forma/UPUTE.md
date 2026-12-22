@@ -10,13 +10,12 @@ Dok ovo ne napraviš, obrasci rade kao i dosad, preko FormSubmita. Ništa se ne 
 4. Provjeri je li na info@mmpc.info stigao probni upit "Novi upit s mmpc.info - Proba" (pogledaj i spam).
 5. Klikni **Deploy > New deployment**, kotačić, **Web app**. Postavi **Execute as: Me** i **Who has access: Anyone**, pa **Deploy**.
 6. Kopiraj adresu **Web app URL** (završava na `/exec`). Otvori je u pregledniku: mora pisati "mmpc.info upiti: radi".
-7. Pošalji tu adresu Claudeu.
+7. Tu adresu upiši u `site.js`, u `FORM_URL`.
 
-## Što onda radi Claude
+## Što još treba na stranici
 
-- Upisuje adresu u `site.js`, u `FORM_URL`.
-- Usklađuje tekst ispod obrazaca i politiku privatnosti, jer upiti tada idu i preko Googlea (tekst je dolje).
-- Pošalje jedan probni upit na tvoj znak i provjeri da je stigao.
+- Uskladi tekst ispod obrazaca i politiku privatnosti, jer upiti tada idu i preko Googlea (tekst je dolje).
+- Pošalji jedan probni upit i provjeri da je stigao.
 
 ## Kako radi
 
