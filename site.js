@@ -268,7 +268,10 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
   });
 })();
 
-// contact form: sends the enquiry through FormSubmit to info@mmpc.info without leaving the page
+// contact form: sends the enquiry to info@mmpc.info without leaving the page.
+// FORM_URL = the owner's own Google Apps Script (_google-forma/upiti.gs, steps in UPUTE.md there). Empty = FormSubmit does it.
+// When it is set and the script fails or is silent for 25 seconds, the enquiry goes through FormSubmit, so none is lost.
+var FORM_URL = '';
 (function () {
   var f = document.getElementById('cform');
   if (!f) return;
@@ -295,6 +298,13 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
     a.href = 'https://wa.me/38763568492?text=' + encodeURIComponent(lines.join('\n').slice(0, 1500));
     st.appendChild(a);
   }
+  // both services answer {"success":"true"}; anything else is an error with their own reason
+  function answer(r) {
+    return r.text().then(function (t) {
+      var j = {}; try { j = JSON.parse(t); } catch (x) {}
+      if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || ('HTTP ' + r.status + (t ? ': ' + t.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160) : '')));
+    });
+  }
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     var msg = f.elements.message;
@@ -310,14 +320,17 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
     var stop = window.AbortController && new AbortController(), noAnswer = false;
     var slow = setTimeout(function () { say(T.slow); }, 6000);
     var late = setTimeout(function () { noAnswer = true; if (stop) stop.abort(); }, 150000);
+    // the script sends the mail once per _id; plain text, because Apps Script does not answer the browser's check before a JSON request
+    var own = FORM_URL ? new Promise(function (yes, no) {
+      var g = Object.assign({}, d, { _id: Date.now().toString(36) + Math.random().toString(36).slice(2, 10), _kind: f.dataset.kind ? 'trial' : '', _lang: document.documentElement.lang });
+      setTimeout(function () { no(new Error('no answer in 25 s')); }, 25000);
+      fetch(FORM_URL, { method: 'POST', keepalive: true, credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(g) }).then(answer).then(yes, no);
+    }) : Promise.reject();
     // without JavaScript the form goes to FormSubmit's normal page; here its quiet /ajax/ address is used
-    fetch(f.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', keepalive: true, signal: stop ? stop.signal : undefined, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(d) })
-      .then(function (r) {
-        return r.text().then(function (t) {
-          var j = {}; try { j = JSON.parse(t); } catch (x) {}
-          if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || ('HTTP ' + r.status + (t ? ': ' + t.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160) : '')));
-        });
-      })
+    own.catch(function (err) {
+      if (err && window.console) console.warn('Own form script failed, using FormSubmit:', err);
+      return fetch(f.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', keepalive: true, signal: stop ? stop.signal : undefined, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(d) }).then(answer);
+    })
       .then(function () { clearTimeout(slow); f.reset(); say(f.dataset.ok); track('form'); })
       .catch(function (err) {
         if (window.console) console.warn('Contact form failed:', err); // FormSubmit's own reason, e.g. "This form needs Activation"

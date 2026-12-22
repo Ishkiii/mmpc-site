@@ -12,6 +12,7 @@ Website of MM PC Servis (https://mmpc.info), served by GitHub Pages from `main`.
 | `style.css`, `site.js`, `stage.js` | shared look, page behaviour, 3D hero |
 | `a11y.js` | accessibility panel; its looks are the `html.a11y-*` rules at the end of `style.css`, and a one-line script in each `<head>` applies a saved choice |
 | `sw.js` | keeps fonts, pictures and the 3D library on visitors' devices for faster later visits |
+| `_google-forma/` | the owner's own form script for Google Apps Script and its steps (off until its address is in `FORM_URL` in `site.js`; not published, because of the `_`) |
 | `projekti/` | CafeOS screenshots (WebP) and teaser videos |
 | `fonts/`, `vendor/three/` | self-hosted fonts and three.js, with their licences |
 
