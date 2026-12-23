@@ -1,6 +1,6 @@
 // MM PC Servis - the intro on the home page: a black and white loading percentage in a repair shop's style, about two seconds long.
-// Loaded only when it will be shown: a one-line script in the <head> of index.html and en.html decides that (first visit, no #part in the
-// address, not coming from another page of the site, animations allowed). The page loads and stays readable underneath.
+// Loaded only when it will be shown: a one-line script in the <head> of index.html and en.html decides that (every time someone comes
+// to the page; not with a #part in the address, from another page of the site or with the Back button, and only if animations are allowed). The page loads and stays readable underneath.
 // A press, a key or scrolling skips it. The percentage follows the intro's own time. mmpc.info/?intro always shows it.
 (function(){
 'use strict';
@@ -55,7 +55,7 @@ if(!root.classList.contains('intro'))return;
 const box=document.createElement('div');box.id='intro';box.setAttribute('aria-hidden','true');
 const cur=screws(),sk=document.createElement('div');sk.className='sk';sk.textContent=T.skip;
 box.append(cur[0],sk);root.appendChild(box);root.classList.add('intro-on');
-try{localStorage.setItem('mmpc-intro','1')}catch(e){}
+try{localStorage.removeItem('mmpc-intro')}catch(e){} // the old "already shown" mark, no longer used
 let on=true,t=0,last=0;
 function end(){
   if(!on)return;on=false;
