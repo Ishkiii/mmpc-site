@@ -78,57 +78,49 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
   });
 })();
 
-// network: faint dots around the pointer join up with soft lines, like PCs in a network; a press sends out a ring.
-// Mouse and pen only, off with reduced motion; it fades and sleeps when the pointer rests.
+// solder sparks: small hot sparks fall off the pointer, as from a soldering iron; a press throws a burst.
+// Thin and short-lived, so text stays readable. Mouse and pen only, off with reduced motion; it sleeps when nothing glows.
 (function () {
   if (!finePointer || still) return;
   var cv = document.createElement('canvas'), ctx = cv.getContext && cv.getContext('2d');
   if (!ctx) return;
-  cv.className = 'net'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
-  var REACH = 105, LINK = 90, REST = 2500, dots = [], rings = [], mx = 0, my = 0, seen = -1e9, show = 0, running = false, last = 0;
+  cv.className = 'sparks'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
+  var parts = [], running = false, last = 0, lx = null, ly = 0, way = 0;
   function size() {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    dots = [];
-    for (var n = Math.min(900, innerWidth * innerHeight / 3900); n > 0; n--) dots.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, vx: (Math.random() - .5) * 24, vy: (Math.random() - .5) * 24, a: 0 });
+    ctx.lineCap = 'round'; ctx.lineWidth = 1.8;
   }
-  // a wide faint stroke under a narrow one: a blurred line without the cost of a blur filter
-  function line(a, b, rgb, k) {
-    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
-    for (var w = 6; w > 0; w -= 2) { ctx.lineWidth = w; ctx.strokeStyle = 'rgba(' + rgb + ',' + (k * .16).toFixed(3) + ')'; ctx.stroke(); }
+  function add(x, y, speed) {
+    var a = Math.random() * 6.283, v = speed * (.3 + Math.random() * .7);
+    if (parts.length >= 90) parts.shift();
+    parts.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40, t: 0, life: .45 + Math.random() * .5 });
+    if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
   }
   function frame(now) {
-    var dt = Math.max(0, Math.min(.05, (now - last) / 1000)), W = innerWidth, H = innerHeight, near = [], me = { x: mx, y: my }, i, j; last = now;
-    show = Math.max(0, Math.min(1, show + (now - seen < REST ? dt * 4 : -dt * 2)));
-    ctx.clearRect(0, 0, W, H);
-    if (still) { seen = -1e9; show = 0; rings = []; }
-    if (!show && now - seen >= REST && !rings.length) { running = false; return; }
-    dots.forEach(function (p) {
-      p.x = (p.x + p.vx * dt + W) % W; p.y = (p.y + p.vy * dt + H) % H;
-      p.a = show * (1 - Math.sqrt((p.x - mx) * (p.x - mx) + (p.y - my) * (p.y - my)) / REACH);
-      if (p.a > 0) near.push(p);
+    var dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now;
+    ctx.clearRect(0, 0, innerWidth + 1, innerHeight + 1); // +1: at 125% scaling the last column is half a pixel
+    if (still) parts = [];
+    parts = parts.filter(function (p) { return (p.t += dt) < p.life; });
+    parts.forEach(function (p) {
+      var k = 1 - p.t / p.life; // white-hot at first, then orange, then gone
+      p.vy += 420 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      ctx.strokeStyle = 'rgba(255,' + Math.round(120 + 120 * k) + ',' + Math.round(40 + 150 * k * k) + ',' + k.toFixed(3) + ')';
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * .035, p.y - p.vy * .035); ctx.stroke();
     });
-    for (i = 0; i < near.length; i++) {
-      line(me, near[i], '255,63,209', near[i].a * .7);
-      for (j = i + 1; j < near.length; j++) {
-        var dx = near[i].x - near[j].x, dy = near[i].y - near[j].y;
-        if (dx * dx + dy * dy < LINK * LINK) line(near[i], near[j], '139,77,255', Math.min(near[i].a, near[j].a));
-      }
-    }
-    near.forEach(function (p) { ctx.fillStyle = 'rgba(69,180,255,' + p.a.toFixed(3) + ')'; ctx.beginPath(); ctx.arc(p.x, p.y, 2.4, 0, 6.3); ctx.fill(); });
-    rings = rings.filter(function (r) { return (r.t += dt / .7) < 1; });
-    rings.forEach(function (r) { ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(69,180,255,' + (1 - r.t).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(r.x, r.y, 8 + r.t * 60, 0, 6.3); ctx.stroke(); });
-    requestAnimationFrame(frame);
+    if (parts.length) requestAnimationFrame(frame); else running = false;
   }
-  function wake(e) {
+  document.addEventListener('pointermove', function (e) {
     if (e.pointerType === 'touch' || still) return;
-    mx = e.clientX; my = e.clientY; seen = performance.now();
-    if (e.type === 'pointerdown') rings.push({ x: mx, y: my, t: 0 });
-    if (!running) { running = true; last = seen; requestAnimationFrame(frame); }
-  }
-  document.addEventListener('pointermove', wake, { passive: true });
-  document.addEventListener('pointerdown', wake);
-  document.documentElement.addEventListener('pointerleave', function () { seen = -1e9; });
+    if (lx !== null) way += Math.abs(e.clientX - lx) + Math.abs(e.clientY - ly);
+    lx = e.clientX; ly = e.clientY;
+    if (way > 16) { way = 0; add(lx, ly, 90); }
+  }, { passive: true });
+  document.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'touch' || still) return;
+    for (var i = 0; i < 24; i++) add(e.clientX, e.clientY, 260);
+  });
+  document.documentElement.addEventListener('pointerleave', function () { lx = null; });
   window.addEventListener('resize', size);
   size();
 })();

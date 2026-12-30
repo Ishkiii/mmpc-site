@@ -395,8 +395,8 @@ footer::before { content: ""; position: absolute; top: -1px; left: 50%; width: m
 /* the glow that follows the pointer (site.js adds it on desktops) */
 .cursor-glow { position: fixed; left: 0; top: 0; z-index: -1; width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .6s; background: radial-gradient(circle, rgba(69, 180, 255, .1), rgba(139, 77, 255, .06) 40%, transparent 68%); }
 .cursor-glow.on { opacity: 1; }
-/* the network around the pointer (site.js draws it on mouse and pen screens) */
-.net { position: fixed; inset: 0; z-index: 80; width: 100%; height: 100%; pointer-events: none; }
+/* the solder sparks (site.js draws them on mouse and pen screens) */
+.sparks { position: fixed; inset: 0; z-index: 80; width: 100%; height: 100%; pointer-events: none; }
 .stage canvas.hot { cursor: pointer; }
 /* themed cursors on mouse and pen screens: a neon arrow, and a precision screwdriver over anything you can press (tip = hot spot) */
 @media (pointer: fine) {
