@@ -92,3 +92,17 @@
 .plan.hot { border-color: rgba(255, 255, 255, .55); box-shadow: 0 0 70px -28px rgba(255, 255, 255, .45), inset 0 0 0 1px rgba(255, 255, 255, .12); }
 .month[open] { border-color: rgba(255, 255, 255, .3); background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .01) 260px); }
 .month[open] > summary::after { border-color: rgba(255, 255, 255, .5); }
+
+/* articles (update-games.html, azuriranje-igara.html): pictures, and the YouTube video that loads only on click */
+.article h1 { font-size: clamp(32px, 4.2vw, 52px); }
+.article h3 { margin: 24px 0 6px; font-size: 17px; }
+.article ol { padding-left: 22px; }
+.article .teaser { margin: 32px 0 14px; }
+.article .fine { margin-top: 32px; font-size: 13px; }
+.shot-in { margin: 22px 0; }
+.shot-in img { display: block; width: 100%; height: auto; border: 1px solid var(--rule-2); border-radius: 14px; }
+.yt { position: relative; display: block; aspect-ratio: 16 / 9; }
+.yt img, .yt iframe { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.yt[data-yt]::after { content: ""; position: absolute; left: 50%; top: 50%; width: 96px; height: 68px; margin: -34px 0 0 -48px; border-radius: 18px; background: #f00; box-shadow: 0 10px 40px #000a; transition: transform .2s; }
+.yt[data-yt]::before { content: ""; position: absolute; z-index: 1; left: 50%; top: 50%; margin: -15px 0 0 -10px; border: solid transparent; border-width: 15px 0 15px 25px; border-left-color: #fff; }
+.yt[data-yt]:hover::after, .yt[data-yt]:focus-visible::after { transform: scale(1.1); }

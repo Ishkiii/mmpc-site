@@ -458,6 +458,19 @@ function track(ev, where) {
   window.addEventListener('a11y', function () { if (still) vids.forEach(function (v) { if (!v.paused) v.pause(); }); });
 })();
 
+// YouTube videos load only when the visitor presses play, from the address that sets no cookies before that; without script the link opens YouTube
+document.querySelectorAll('a[data-yt]').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement('iframe'), box = document.createElement('div');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1&rel=0';
+    f.title = a.getAttribute('aria-label'); f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    box.className = 'yt'; box.appendChild(f); a.replaceWith(box); f.focus();
+  });
+});
+
 // the hero's 3D bench (stage.js): on phones it waits until the page has loaded and the text can be read
 (function () {
   if (!document.querySelector('.stage canvas')) return;
