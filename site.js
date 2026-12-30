@@ -85,7 +85,7 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
   var cv = document.createElement('canvas'), ctx = cv.getContext && cv.getContext('2d');
   if (!ctx) return;
   cv.className = 'net'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
-  var REACH = 150, LINK = 90, REST = 2500, dots = [], rings = [], mx = 0, my = 0, seen = -1e9, show = 0, running = false, last = 0;
+  var REACH = 125, LINK = 90, REST = 2500, dots = [], rings = [], mx = 0, my = 0, seen = -1e9, show = 0, running = false, last = 0;
   function size() {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
