@@ -78,76 +78,57 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
   });
 })();
 
-// sparkle trail: little neon stars fall off the pointer and fade (blue over things you can press);
-// a press throws a small burst. Mouse and pen only, off with reduced motion; it sleeps when nothing sparkles.
+// network: faint dots around the pointer join up with soft lines, like PCs in a network; a press sends out a ring.
+// Mouse and pen only, off with reduced motion; it fades and sleeps when the pointer rests.
 (function () {
   if (!finePointer || still) return;
   var cv = document.createElement('canvas'), ctx = cv.getContext && cv.getContext('2d');
   if (!ctx) return;
-  cv.className = 'sparks'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
-  var dpr = 1, parts = [], running = false, last = 0, lx = null, ly = null, MAX = 80, skip = 0;
-  // one pre-drawn sprite per colour: a soft glow with a white four-point star in it
-  function sprite(rgb) {
-    var s = document.createElement('canvas'); s.width = s.height = 64;
-    var x = s.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32), c = rgb.join(',');
-    g.addColorStop(0, 'rgba(' + c + ',1)'); g.addColorStop(.34, 'rgba(' + c + ',.6)'); g.addColorStop(1, 'rgba(' + c + ',0)');
-    x.fillStyle = g; x.fillRect(0, 0, 64, 64);
-    x.fillStyle = '#fff'; x.beginPath(); x.moveTo(32, 8);
-    x.quadraticCurveTo(34, 30, 56, 32); x.quadraticCurveTo(34, 34, 32, 56); x.quadraticCurveTo(30, 34, 8, 32); x.quadraticCurveTo(30, 30, 32, 8); x.fill();
-    return s;
-  }
-  var neon = [sprite([255, 63, 209]), sprite([176, 75, 255]), sprite([255, 63, 209]), sprite([139, 77, 255])];
-  var cool = [sprite([69, 180, 255]), sprite([120, 160, 255]), sprite([69, 180, 255]), sprite([200, 225, 255])];
+  cv.className = 'net'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
+  var REACH = 150, LINK = 90, REST = 2500, dots = [], rings = [], mx = 0, my = 0, seen = -1e9, show = 0, running = false, last = 0;
   function size() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr);
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    dots = [];
+    for (var n = Math.min(900, innerWidth * innerHeight / 3900); n > 0; n--) dots.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, vx: (Math.random() - .5) * 24, vy: (Math.random() - .5) * 24, a: 0 });
   }
-  function add(x, y, vx, vy, set, big) {
-    if (parts.length >= MAX) parts.shift();
-    parts.push({ x: x, y: y, vx: vx, vy: vy, t: 0, life: .65 + Math.random() * .6, s: (big ? 16 : 10) + Math.random() * (big ? 18 : 14),
-      r: Math.random() * 6.3, spin: (Math.random() - .5) * 6, img: set[(Math.random() * set.length) | 0], tw: 8 + Math.random() * 14 });
-    if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
+  // a wide faint stroke under a narrow one: a blurred line without the cost of a blur filter
+  function line(a, b, rgb, k) {
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+    for (var w = 6; w > 0; w -= 2) { ctx.lineWidth = w; ctx.strokeStyle = 'rgba(' + rgb + ',' + (k * .16).toFixed(3) + ')'; ctx.stroke(); }
   }
   function frame(now) {
-    var dt = Math.min(.05, (now - last) / 1000); last = now;
-    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
-    ctx.globalCompositeOperation = 'lighter';
-    for (var i = parts.length - 1; i >= 0; i--) {
-      var p = parts[i]; p.t += dt;
-      if (p.t >= p.life) { parts.splice(i, 1); continue; }
-      p.vx *= .94; p.vy = p.vy * .94 + 28 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.spin * dt;
-      var k = 1 - p.t / p.life, s = p.s * (.35 + .65 * k) * (.8 + .2 * Math.sin(p.t * p.tw)) * dpr;
-      ctx.globalAlpha = k * k;
-      ctx.setTransform(Math.cos(p.r), Math.sin(p.r), -Math.sin(p.r), Math.cos(p.r), p.x * dpr, p.y * dpr);
-      ctx.drawImage(p.img, -s / 2, -s / 2, s, s);
+    var dt = Math.max(0, Math.min(.05, (now - last) / 1000)), W = innerWidth, H = innerHeight, near = [], me = { x: mx, y: my }, i, j; last = now;
+    show = Math.max(0, Math.min(1, show + (now - seen < REST ? dt * 4 : -dt * 2)));
+    ctx.clearRect(0, 0, W, H);
+    if (still) { seen = -1e9; show = 0; rings = []; }
+    if (!show && now - seen >= REST && !rings.length) { running = false; return; }
+    dots.forEach(function (p) {
+      p.x = (p.x + p.vx * dt + W) % W; p.y = (p.y + p.vy * dt + H) % H;
+      p.a = show * (1 - Math.sqrt((p.x - mx) * (p.x - mx) + (p.y - my) * (p.y - my)) / REACH);
+      if (p.a > 0) near.push(p);
+    });
+    for (i = 0; i < near.length; i++) {
+      line(me, near[i], '255,63,209', near[i].a * .7);
+      for (j = i + 1; j < near.length; j++) {
+        var dx = near[i].x - near[j].x, dy = near[i].y - near[j].y;
+        if (dx * dx + dy * dy < LINK * LINK) line(near[i], near[j], '139,77,255', Math.min(near[i].a, near[j].a));
+      }
     }
-    if (parts.length) requestAnimationFrame(frame);
-    else { running = false; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); }
+    near.forEach(function (p) { ctx.fillStyle = 'rgba(69,180,255,' + p.a.toFixed(3) + ')'; ctx.beginPath(); ctx.arc(p.x, p.y, 2.4, 0, 6.3); ctx.fill(); });
+    rings = rings.filter(function (r) { return (r.t += dt / .7) < 1; });
+    rings.forEach(function (r) { ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(69,180,255,' + (1 - r.t).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(r.x, r.y, 8 + r.t * 60, 0, 6.3); ctx.stroke(); });
+    requestAnimationFrame(frame);
   }
-  var pressable = 'a, button, summary, .btn, .stage canvas.hot';
-  document.addEventListener('pointermove', function (e) {
+  function wake(e) {
     if (e.pointerType === 'touch' || still) return;
-    var x = e.clientX, y = e.clientY;
-    if (lx === null) { lx = x; ly = y; return; }
-    var dx = x - lx, dy = y - ly, d = Math.sqrt(dx * dx + dy * dy);
-    if (d < 6) return;
-    var set = e.target.closest && e.target.closest(pressable) ? cool : neon, n = Math.min(5, Math.floor(d / 10) + 1);
-    for (var i = 0; i < n; i++) {
-      if (skip++ % 2) continue; // the owner asked for half as many
-      var f = (i + Math.random()) / n;
-      add(lx + dx * f + (Math.random() - .5) * 6, ly + dy * f + (Math.random() - .5) * 6, (Math.random() - .5) * 50 - dx * .4, (Math.random() - .5) * 50 - dy * .4, set, false);
-    }
-    lx = x; ly = y;
-  }, { passive: true });
-  document.addEventListener('pointerdown', function (e) {
-    if (e.pointerType === 'touch' || still) return;
-    var set = e.target.closest && e.target.closest(pressable) ? cool : neon;
-    for (var i = 0; i < 9; i++) {
-      var a = i / 9 * 6.283 + Math.random() * .4, v = 90 + Math.random() * 150;
-      add(e.clientX, e.clientY, Math.cos(a) * v, Math.sin(a) * v - 30, set, true);
-    }
-  });
-  document.documentElement.addEventListener('pointerleave', function () { lx = null; });
+    mx = e.clientX; my = e.clientY; seen = performance.now();
+    if (e.type === 'pointerdown') rings.push({ x: mx, y: my, t: 0 });
+    if (!running) { running = true; last = seen; requestAnimationFrame(frame); }
+  }
+  document.addEventListener('pointermove', wake, { passive: true });
+  document.addEventListener('pointerdown', wake);
+  document.documentElement.addEventListener('pointerleave', function () { seen = -1e9; });
   window.addEventListener('resize', size);
   size();
 })();
