@@ -9,7 +9,9 @@
 @media (min-width: 1081px) and (max-width: 1180px) { .nav { gap: 12px; } .links a { padding: 8px 8px; font-size: 13px; white-space: nowrap; } }
 
 /* features: glass cards in three columns */
-#mogucnosti .grid, #features .grid { margin-top: 34px; }
+#mogucnosti .grid, #features .grid, #online-rezervacije .grid, #online-reservations .grid { margin-top: 34px; }
+#online-rezervacije .badge, #online-reservations .badge { margin-bottom: 18px; }
+#online-rezervacije .cta, #online-reservations .cta { margin-top: 22px; }
 
 /* 3 steps */
 .steps { counter-reset: s; list-style: none; padding: 0; margin: 34px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
