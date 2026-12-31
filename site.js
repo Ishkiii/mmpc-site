@@ -24,6 +24,12 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
   update();
 })();
 
+// the year in the footer turns by itself
+(function () {
+  var y = document.querySelector('footer .yr'), now = new Date().getFullYear();
+  if (y && now > +y.textContent) y.textContent = now;
+})();
+
 // tablet and phone menu: the button opens the section links under the header
 (function () {
   var head = document.querySelector('header.top'), btn = head && head.querySelector('.menu');
