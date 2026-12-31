@@ -28,7 +28,8 @@ async function one(s){const [w,h]=s.split('x').map(Number),d=document.createElem
  });
  out.push(s+' sw='+D.documentElement.scrollWidth+'/'+vw+' h='+D.documentElement.scrollHeight+'\n   '+[...new Set(bad)].slice(0,40).join('\n   '));
  W.scrollTo({top:sel?D.querySelector(sel).getBoundingClientRect().top+W.scrollY-(+q.get('off')||0):Y,behavior:'instant'});await wait(+q.get('w')||3500);
- if(sel==='.stage'){out.push('   labels '+[...D.querySelectorAll('.plabel')].map(e=>{const x=e.getBoundingClientRect(),y=D.querySelector('.stage').getBoundingClientRect();return x.left.toFixed(0)+'..'+x.right.toFixed(0)+' y'+(x.top-y.top).toFixed(0)+'..'+(x.bottom-y.top).toFixed(0)+'/'+y.height.toFixed(0)}).join(' | ')+' ready='+D.querySelector('.stage').className)}
+ if(q.get('px')){const im=new W.Image();im.src='_shots/'+q.get('px').split(',')[S.indexOf(s)];await im.decode();const st=D.querySelector('.stage'),c=st.querySelector('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);const t=q.get('tag').split('_')[S.indexOf(s)].split(',').map(Number);[...st.querySelectorAll('.plabel')].forEach((e,i)=>e.style.transform='translate('+t[i*2]+'px,'+t[i*2+1]+'px) translate(-50%, 0)');st.classList.add('ready');await wait(1500)}
+ if(sel==='.stage'||q.get('px')){out.push('   labels '+[...D.querySelectorAll('.plabel')].map(e=>{const x=e.getBoundingClientRect(),y=D.querySelector('.stage').getBoundingClientRect();return x.left.toFixed(0)+'..'+x.right.toFixed(0)+' y'+(x.top-y.top).toFixed(0)+'..'+(x.bottom-y.top).toFixed(0)+'/'+y.height.toFixed(0)}).join(' | ')+' ready='+D.querySelector('.stage').className)}
 }
 (async()=>{await wait(3000);for(const s of S){try{await one(s)}catch(e){out.push(s+' ERR '+e)}}O.innerHTML='';out.map(l=>"RES "+l.replace(/\n/g,"\nRES ")).concat("DONE").join('\n').split('\n').forEach(l=>{const p=document.createElement('p');p.textContent=l;O.append(p)});if(q.has('nolog'))O.className='h'})();
 </script></body></html>
