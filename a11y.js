@@ -61,3 +61,9 @@
   });
   show();
 })();
+
+// the year in the footer turns by itself (here, because every page with a footer loads this file)
+(function () {
+  var y = document.querySelector('footer .yr'), now = new Date().getFullYear();
+  if (y && now > +y.textContent) y.textContent = now;
+})();
