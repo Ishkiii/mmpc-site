@@ -478,10 +478,11 @@ h2.rv:not(.in)::before { transform: scaleX(0); }
   .bench-copy { max-width: 640px; opacity: 1; transform: none; }
   .bench h1 > span, .tagline, .bench .lead, .bench .cta { animation: none; } /* phones: the text and the call button show at once */
   .bench h1 > .grad { animation: sheen 9s linear infinite; }
-  .stage { order: 2; position: relative; inset: auto; z-index: 0; height: clamp(330px, 86vw, 560px); background:
+  /* never taller than the screen under the header, so the whole bench is in view on a phone held sideways too */
+  .stage { order: 2; position: relative; inset: auto; z-index: 0; height: clamp(280px, calc(100vh - var(--head) - 24px), min(86vw, 560px)); height: clamp(280px, calc(100svh - var(--head) - 24px), min(86vw, 560px)); background:
     radial-gradient(ellipse 12% 4% at 18% 78%, rgba(255, 63, 209, .45), transparent 70%), radial-gradient(ellipse 15% 5% at 50% 72%, rgba(255, 63, 209, .5), transparent 70%),
     radial-gradient(ellipse 12% 4% at 82% 78%, rgba(255, 63, 209, .45), transparent 70%), radial-gradient(ellipse 55% 50% at 50% 38%, rgba(139, 77, 255, .3), transparent 70%), var(--ground); }
-  .stage::before { left: 50%; top: 16%; width: min(52vw, 300px); }
+  .stage::before { left: 50%; top: 34%; width: auto; height: min(42vw, 57%); transform: translate(-50%, -50%); } /* the same place and size as in the 3D picture */
   .stage::after { background: linear-gradient(180deg, var(--ground), transparent 16%, transparent 84%, var(--ground)); }
   .plabel { top: 82%; max-width: 30vw; } .plabel:nth-of-type(1) { --fx: 18%; } .plabel:nth-of-type(2) { --fx: 50%; top: 76%; } .plabel:nth-of-type(3) { --fx: 82%; }
 }
@@ -500,7 +501,14 @@ h2.rv:not(.in)::before { transform: scaleX(0); }
   .bench .cta { flex-direction: column; }
   .trust { gap: 8px; }
   .trust li { padding: 7px 12px; font-size: 12.5px; }
-  .plabel span { font-size: 12px; } .plabel b { font-size: 10px; letter-spacing: .1em; }
+  .plabel { padding-top: 6px; } .plabel span { font-size: 12px; } .plabel b { font-size: 11px; letter-spacing: .06em; }
+  /* the bench comes right under the headline and fits above the bottom bar, so it is in view as soon as the page opens; the text and the buttons follow */
+  .bench-in, .bench-copy { display: contents; }
+  .bench-copy > * { order: 3; margin-inline: 16px; }
+  .bench h1 { order: 0; margin: calc(var(--head) + 22px) 16px 12px; }
+  .bench .tagline { order: 1; margin: 0 16px; }
+  .stage { height: clamp(280px, calc(100vh - 380px), min(86vw, 560px)); height: clamp(280px, calc(100svh - 380px), min(86vw, 560px)); }
+  .bench .lead { margin: 14px 16px 26px; }
   .reasons, .feat, .svc, .gallery, .g3, .cform-row { grid-template-columns: minmax(0, 1fr); }
   .svc li { padding: 26px 22px 24px; }
   .diag li { grid-template-columns: 44px minmax(0, 1fr); column-gap: 16px; padding: 20px 18px; }
@@ -521,6 +529,8 @@ h2.rv:not(.in)::before { transform: scaleX(0); }
   .hero .credits li { font-size: 12.5px; }
   .toast { bottom: 86px; }
 }
+/* phones held sideways: smaller labels, so all three stay inside the lower bench */
+@media (max-width: 960px) and (max-height: 500px) { .plabel { gap: 2px; padding-top: 2px; line-height: 1.35; } .plabel b { font-size: 11px; line-height: 1.35; } .plabel span { font-size: 12.5px; } }
 /* 320px phones: "Besplatna proba" filled its bottom-bar button edge to edge */
 @media (max-width: 360px) {
   .mbar .btn { font-size: 13px; gap: 6px; padding: 0 4px; }

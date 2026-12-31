@@ -21,7 +21,7 @@ const CSS=`.in{position:absolute;inset:0;overflow:hidden;color:#fff;font-family:
 .v .rim{inset:3.4cqmin;border-radius:4cqmin;border:1px solid #000;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.16),0 1.5px 0 rgba(255,255,255,.14),inset 0 0 8cqmin rgba(0,0,0,.45)}
 .v .vent{left:26cqw;right:26cqw;height:9cqmin;background:repeating-linear-gradient(90deg,#000 0 1.1cqmin,transparent 1.1cqmin 2.7cqmin);-webkit-mask:linear-gradient(#000,#000);filter:drop-shadow(0 1px 0 rgba(255,255,255,.2))}
 .v .vent.a{top:8.5cqmin}.v .vent.b{bottom:12cqmin;height:4cqmin}
-.v .n{left:0;right:0;top:50%;transform:translateY(-54%);text-align:center;font-size:min(44cqmin,60cqh)}
+.v .n{left:0;right:0;top:50%;transform:translateY(-54%);text-align:center;font-size:min(38cqw,44cqmin,60cqh)}
 .v .n i{position:static;font-style:normal;font-size:.42em;letter-spacing:0;vertical-align:.78em;margin-left:.06em}
 .v .st{left:0;right:0;text-align:center;top:calc(50% + 24cqmin);color:#c9cad0}
 .v .hole{width:9cqmin;height:9cqmin;border-radius:50%;background:radial-gradient(circle,#000 38%,#0b0b0c 40%,#2b2b2f 62%,#111 66%);box-shadow:0 1px 0 rgba(255,255,255,.18)}
@@ -32,7 +32,7 @@ const mk=(h,c)=>{const e=document.createElement('div');e.className='in '+c;e.inn
 
 // a laptop's bottom cover with four screws: one comes out at every 25%, then the cover drops. Returns the element and a function that draws moment t (ms)
 const screws=()=>{
-  const S=430,D=[-1,1,1,-1];
+  const S=430,D=[-1,1,1,-1]; // D = to which side a screw drifts: only a little, so it stays on a narrow screen, and it falls out at the bottom however tall the phone is
   const scr=i=>`<svg class="scr p${i}" viewBox="0 0 100 100"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#b9bac0"/><stop offset="1" stop-color="#5d5e66"/></linearGradient></defs><circle cx="50" cy="50" r="48" fill="url(#sg)" stroke="#0a0a0b" stroke-width="2"/><circle cx="50" cy="50" r="38" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M42 18h16v24h24v16H58v24H42V58H18V42h24z" fill="#0d0d0f"/></svg>`;
   const e=mk(`<div class="plate"><div class="rim"></div><div class="vent a"></div><div class="vent b"></div>${[0,1,2,3].map(i=>`<div class="hole p${i}"></div>`).join('')}<div class="n"><span style="position:static"></span><i>%</i></div><div class="st"></div></div>${[0,1,2,3].map(scr).join('')}`,'v');
   const pl=e.querySelector('.plate'),n=e.querySelector('.n span'),st=e.querySelector('.st'),sc=[...e.querySelectorAll('.scr')];
@@ -41,7 +41,7 @@ const screws=()=>{
     n.textContent=Math.round(C(q+(q<4?io(f):0),0,4)*25);
     st.textContent=q<4?T.screw[0]+(q+1)+T.screw[1]:T.open;
     sc.forEach((s,i)=>{const u=C((t-i*S)/(S*.74)),w=C((t-i*S-S*.62)/(S*1.25));
-      s.style.transform=`translate(${D[i]*w*9}cqmin,${(-26*w+150*w*w)}cqmin) rotate(${-820*io(u)-260*w}deg) scale(${1+.32*u+.5*w})`;
+      s.style.transform=`translate(${D[i]*w*3}cqmin,calc(${-26*w}cqmin + ${w*w}*(100cqh + 40cqmin))) rotate(${-820*io(u)-260*w}deg) scale(${1+.32*u+.5*w})`;
       s.style.filter=`drop-shadow(0 ${1+u*7}px ${2+u*8}px rgba(0,0,0,.8))`;s.style.visibility=w>=1?'hidden':''});
     const x=C((t-4*S-110)/430);pl.style.transform=`translateY(${118*x*x}%) rotate(${-7*x*x}deg)`;
   }]};
