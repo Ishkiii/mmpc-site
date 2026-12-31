@@ -30,5 +30,5 @@ async function one(s){const [w,h]=s.split('x').map(Number),d=document.createElem
  W.scrollTo({top:sel?D.querySelector(sel).getBoundingClientRect().top+W.scrollY-(+q.get('off')||0):Y,behavior:'instant'});await wait(+q.get('w')||3500);
  if(sel==='.stage'){out.push('   labels '+[...D.querySelectorAll('.plabel')].map(e=>{const x=e.getBoundingClientRect(),y=D.querySelector('.stage').getBoundingClientRect();return x.left.toFixed(0)+'..'+x.right.toFixed(0)+' y'+(x.top-y.top).toFixed(0)+'..'+(x.bottom-y.top).toFixed(0)+'/'+y.height.toFixed(0)}).join(' | ')+' ready='+D.querySelector('.stage').className)}
 }
-(async()=>{for(const s of S){try{await one(s)}catch(e){out.push(s+' ERR '+e)}}O.innerHTML='';out.concat('DONE').join('\n').split('\n').forEach(l=>{const p=document.createElement('p');p.textContent=l;O.append(p)});if(q.has('nolog'))O.className='h'})();
+(async()=>{await wait(3000);for(const s of S){try{await one(s)}catch(e){out.push(s+' ERR '+e)}}O.innerHTML='';out.map(l=>"RES "+l.replace(/\n/g,"\nRES ")).concat("DONE").join('\n').split('\n').forEach(l=>{const p=document.createElement('p');p.textContent=l;O.append(p)});if(q.has('nolog'))O.className='h'})();
 </script></body></html>
