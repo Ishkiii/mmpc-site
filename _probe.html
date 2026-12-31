@@ -1,8 +1,12 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>probe</title><style>body{margin:0;background:#777;font:12px monospace;color:#000}#r{display:flex;gap:10px;align-items:flex-start;padding:6px}.f{background:#fff}iframe{border:0;display:block}pre{white-space:pre-wrap;margin:6px;background:#fff;padding:6px}</style></head><body><div id="r"></div><pre id="o">wait</pre><script>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>probe</title><style>body{margin:0;background:#777;font:12px monospace;color:#000}#r{display:flex;gap:10px;align-items:flex-start;padding:6px}.f{background:#fff}iframe{border:0;display:block}#o{background:#fff}#o p{margin:0;white-space:pre-wrap}#o.h{display:none}</style></head><body><div id="o"><p>wait</p></div><div id="r" aria-hidden="true"></div><script>
 const q=new URLSearchParams(location.search),P=q.get('p')||'index.html',S=(q.get('s')||'320x568,360x640,390x844').split(','),T=q.get('t'),Y=+q.get('y')||0,A=q.get('a')||'',full=q.has('full'),sel=q.get('sel'),z=+q.get('z')||1;
 try{localStorage.setItem('mmpc-notrack','1');const o={};A.split(',').filter(Boolean).forEach(k=>{const m=k.match(/^size(\d)$/);if(m)o.size=+m[1];else o[k]=true});localStorage.setItem('mmpc-a11y',JSON.stringify(o))}catch(e){}
 const out=[],R=document.getElementById('r'),O=document.getElementById('o'),wait=ms=>new Promise(r=>setTimeout(r,ms));
-async function one(s){const [w,h]=s.split('x').map(Number),d=document.createElement('div');d.className='f';const f=document.createElement('iframe');f.width=w;f.height=h;f.src=P+(T!==null?'?intro':(P.includes('#')?'':'?notrack'));d.innerHTML='<b>'+s+'</b>';d.append(f);if(z!==1){f.style.zoom=z}R.append(d);
+function phone(f){let n=0;const old=f.contentWindow&&f.contentWindow.document;(function g(){let W,D;try{W=f.contentWindow;D=W.document}catch(e){}
+ if(D&&D!==old&&D.documentElement&&D.head&&!W.__p){W.__p=1;const mm=W.matchMedia.bind(W);if(!q.has('mouse'))W.matchMedia=m=>{const r=mm(m);if(/pointer: fine/.test(m))return{matches:false,addEventListener(){}};if(/pointer: coarse/.test(m))return{matches:true,addEventListener(){}};return r};
+  const st=D.createElement('style');st.textContent='html{scrollbar-width:none}::-webkit-scrollbar{display:none}';D.head.append(st);return}
+ if(n++<4000)setTimeout(g,1)})()}
+async function one(s){const [w,h]=s.split('x').map(Number),d=document.createElement('div');d.className='f';const f=document.createElement('iframe');f.width=w;f.height=h;f.src=P+(T!==null?'?intro':(P.includes('#')?'':'?notrack'));d.innerHTML='<b>'+s+'</b>';d.append(f);if(z!==1){f.style.zoom=z}R.append(d);phone(f);
  if(T!==null){let W,D;for(let i=0;i<2000;i++){W=f.contentWindow;D=W&&W.document;if(D&&D.getElementById('intro'))break;await new Promise(r=>requestAnimationFrame(r))}
   let cb=null;W.requestAnimationFrame=c=>{cb=c;return 1};await wait(120);let now=W.performance.now(),n=0;if(cb){const g=()=>{const c=cb;cb=null;c&&c(now)};
    for(let t=0;t<+T&&cb;t+=40){now+=40;g();n++}}
@@ -26,5 +30,5 @@ async function one(s){const [w,h]=s.split('x').map(Number),d=document.createElem
  W.scrollTo({top:sel?D.querySelector(sel).getBoundingClientRect().top+W.scrollY-(+q.get('off')||0):Y,behavior:'instant'});await wait(+q.get('w')||3500);
  if(sel==='.stage'){out.push('   labels '+[...D.querySelectorAll('.plabel')].map(e=>{const x=e.getBoundingClientRect(),y=D.querySelector('.stage').getBoundingClientRect();return x.left.toFixed(0)+'..'+x.right.toFixed(0)+' y'+(x.top-y.top).toFixed(0)+'..'+(x.bottom-y.top).toFixed(0)+'/'+y.height.toFixed(0)}).join(' | ')+' ready='+D.querySelector('.stage').className)}
 }
-(async()=>{for(const s of S){try{await one(s)}catch(e){out.push(s+' ERR '+e)}O.textContent=out.join('\n')}O.textContent=out.join('\n')+'\nDONE'})();
+(async()=>{for(const s of S){try{await one(s)}catch(e){out.push(s+' ERR '+e)}}O.innerHTML='';out.concat('DONE').join('\n').split('\n').forEach(l=>{const p=document.createElement('p');p.textContent=l;O.append(p)});if(q.has('nolog'))O.className='h'})();
 </script></body></html>
