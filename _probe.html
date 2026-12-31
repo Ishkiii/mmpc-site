@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>probe</title><style>body{margin:0;background:#777;font:12px monospace;color:#000}#r{display:flex;gap:10px;align-items:flex-start;padding:6px}.f{background:#fff}iframe{border:0;display:block}pre{white-space:pre-wrap;margin:6px;background:#fff;padding:6px}</style></head><body><div id="r"></div><pre id="o">wait</pre><script>
+const q=new URLSearchParams(location.search),P=q.get('p')||'index.html',S=(q.get('s')||'320x568,360x640,390x844').split(','),T=q.get('t'),Y=+q.get('y')||0,A=q.get('a')||'',full=q.has('full'),sel=q.get('sel'),z=+q.get('z')||1;
+try{localStorage.setItem('mmpc-notrack','1');const o={};A.split(',').filter(Boolean).forEach(k=>{const m=k.match(/^size(\d)$/);if(m)o.size=+m[1];else o[k]=true});localStorage.setItem('mmpc-a11y',JSON.stringify(o))}catch(e){}
+const out=[],R=document.getElementById('r'),O=document.getElementById('o'),wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function one(s){const [w,h]=s.split('x').map(Number),d=document.createElement('div');d.className='f';const f=document.createElement('iframe');f.width=w;f.height=h;f.src=P+(T!==null?'?intro':(P.includes('#')?'':'?notrack'));d.innerHTML='<b>'+s+'</b>';d.append(f);if(z!==1){f.style.zoom=z}R.append(d);
+ if(T!==null){let W,D;for(let i=0;i<2000;i++){W=f.contentWindow;D=W&&W.document;if(D&&D.getElementById('intro'))break;await new Promise(r=>requestAnimationFrame(r))}
+  let cb=null;W.requestAnimationFrame=c=>{cb=c;return 1};await wait(120);let now=W.performance.now(),n=0;if(cb){const g=()=>{const c=cb;cb=null;c&&c(now)};
+   for(let t=0;t<+T&&cb;t+=40){now+=40;g();n++}}
+  await wait(700);const b=D.getElementById('intro');if(!b){out.push(s+' intro gone');return}
+  const r=e=>{const x=e.getBoundingClientRect();return [x.left,x.top,x.right,x.bottom].map(v=>v.toFixed(0)).join(',')};
+  const rg=D.createRange();rg.selectNodeContents(b.querySelector('.n'));const n1=[...rg.getClientRects()];
+  out.push(s+' ver='+[...b.querySelectorAll('.n *')].map(e=>e.textContent).join('')+' text='+Math.min(...n1.map(x=>x.left)).toFixed(0)+'..'+Math.max(...n1.map(x=>x.right)).toFixed(0)+' st='+r(b.querySelector('.st'))+' '+b.querySelector('.st').scrollWidth+' vent='+[...b.querySelectorAll('.vent')].map(r).join(' | ')+' scr='+[...b.querySelectorAll('.scr')].map(r).join(' | ')+' sk='+r(b.querySelector('.sk')));return}
+ await new Promise(r=>f.onload=r);const W=f.contentWindow,D=W.document;await D.fonts.ready;await wait(300);
+ const vw=D.documentElement.clientWidth;
+ for(let y=0;y<D.documentElement.scrollHeight;y+=h*.8){W.scrollTo({top:y,behavior:'instant'});await wait(60)}
+ D.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
+ if(full){f.height=D.documentElement.scrollHeight;}
+ const bad=[];D.querySelectorAll('body *').forEach(e=>{if(e.closest('svg')&&e.tagName!=='svg')return;const cs=W.getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden')return;const x=e.getBoundingClientRect();if(!x.width||!x.height)return;const id=e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(typeof e.className==='string'&&e.className?'.'+e.className.trim().split(/\s+/).join('.'):'');
+  if(x.right>vw+1||x.left<-1)bad.push('OUT '+id+' '+x.left.toFixed(0)+'..'+x.right.toFixed(0));
+  const own=[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());
+  if(own&&(e.scrollWidth>e.clientWidth+1&&cs.display!=='inline'))bad.push('CLIP '+id+' '+e.scrollWidth+'>'+e.clientWidth+' "'+e.textContent.trim().slice(0,40)+'"');
+  if(own){const fs=parseFloat(cs.fontSize);if(fs<11)bad.push('SMALL '+id+' '+fs)}
+  if(own&&e.matches('a,button')||e.matches('button,.btn')){if((x.height<24||x.width<24)&&cs.display!=='inline')bad.push('TAP '+id+' '+x.width.toFixed(0)+'x'+x.height.toFixed(0))}
+ });
+ out.push(s+' sw='+D.documentElement.scrollWidth+'/'+vw+' h='+D.documentElement.scrollHeight+'\n   '+[...new Set(bad)].slice(0,40).join('\n   '));
+ W.scrollTo({top:sel?D.querySelector(sel).getBoundingClientRect().top+W.scrollY-(+q.get('off')||0):Y,behavior:'instant'});await wait(+q.get('w')||3500);
+ if(sel==='.stage'){out.push('   labels '+[...D.querySelectorAll('.plabel')].map(e=>{const x=e.getBoundingClientRect(),y=D.querySelector('.stage').getBoundingClientRect();return x.left.toFixed(0)+'..'+x.right.toFixed(0)+' y'+(x.top-y.top).toFixed(0)+'..'+(x.bottom-y.top).toFixed(0)+'/'+y.height.toFixed(0)}).join(' | ')+' ready='+D.querySelector('.stage').className)}
+}
+(async()=>{for(const s of S){try{await one(s)}catch(e){out.push(s+' ERR '+e)}O.textContent=out.join('\n')}O.textContent=out.join('\n')+'\nDONE'})();
+</script></body></html>
