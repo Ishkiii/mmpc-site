@@ -32,6 +32,7 @@ async function one(s,P0,IX){const P=q.get('pp')?(q.get('pp').split(',')[IX]==='o
  const SW=D.documentElement.scrollWidth;if(PL.length>1||q.has('drop')){W.scrollTo(0,0);d.remove()}out.push(P+' '+s+' sw='+SW+'/'+vw+' '+[...new Set(bad)].slice(0,12).join(' ; '));
  if(PL.length>1||q.has('drop'))return;
  W.scrollTo({top:sel?D.querySelector(sel).getBoundingClientRect().top+W.scrollY-(+q.get('off')||0):Y,behavior:'instant'});await wait(+q.get('w')||3500);
+ if(q.get('click')){D.querySelector(q.get('click')).click();await wait(700)}
  if(q.get('px')){const im=new Image();im.src='_shots/'+q.get('px').split(',')[IX];await im.decode();const st=D.querySelector('.stage'),c=st.querySelector('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);const t=q.get('tag').split('_')[IX].split(',').map(Number);[...st.querySelectorAll('.plabel')].forEach((e,i)=>e.style.transform='translate('+t[i*2]+'px,'+t[i*2+1]+'px) translate(-50%, 0)');st.classList.add('ready');await wait(1500)}
  if(sel==='.stage'||q.get('px')){out.push('   labels '+[...D.querySelectorAll('.plabel')].map(e=>{const x=e.getBoundingClientRect(),y=D.querySelector('.stage').getBoundingClientRect();return x.left.toFixed(0)+'..'+x.right.toFixed(0)+' y'+(x.top-y.top).toFixed(0)+'..'+(x.bottom-y.top).toFixed(0)+'/'+y.height.toFixed(0)}).join(' | ')+' ready='+D.querySelector('.stage').className)}
 }
