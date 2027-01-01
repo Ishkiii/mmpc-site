@@ -699,9 +699,12 @@ html:is(.a11y-size1, .a11y-size2, .a11y-dys, .a11y-space) :is(main, footer) { ov
   html.a11y-dys .topbar { font-size: 10px; line-height: 1.5; }
   /* the headline keeps its three lines and the bench stays above the bottom bar */
   html:is(.a11y-size1, .a11y-size2) .bench h1 { font-size: clamp(28px, calc(11vw / var(--z)), 54px); }
+  html[lang=en]:is(.a11y-size1, .a11y-size2) .bench h1 { font-size: clamp(25px, calc(10vw / var(--z)), 54px); }
   html.a11y-space .bench h1 { font-size: clamp(25px, calc(9.5vw / var(--z, 1)), 50px); }
+  html.a11y-dys.a11y-dys:is(.a11y-size1, .a11y-size2) .bench h1 { font-size: calc(26px / var(--z)); }
+  html[lang=en].a11y-space:is(.a11y-size1, .a11y-size2) .bench h1 { font-size: clamp(23px, calc(8.8vw / var(--z)), 50px); }
   html:is(.a11y-size1, .a11y-size2) .stage { height: clamp(240px, calc(100svh / var(--z) - 340px), min(calc(86vw / var(--z)), 560px)); }
-  html:is(.a11y-size1, .a11y-size2) .plabel { max-width: calc(25vw / var(--z)); }
+  html:is(.a11y-size1, .a11y-size2) .plabel { max-width: calc(26vw / var(--z)); overflow-wrap: normal; } html.a11y-size2 .plabel b { font-size: 9.5px; letter-spacing: .02em; }
   html.a11y-dys .plabel { overflow-wrap: normal; } html.a11y-dys .plabel b { font-size: 9px; } html.a11y-dys .plabel span { font-size: 11px; }
   html:is(.a11y-size2, .a11y-dys, .a11y-space) .diag li, html:is(.a11y-size2, .a11y-dys, .a11y-space) .route li { grid-template-columns: minmax(0, 1fr); }
   html:is(.a11y-size2, .a11y-dys, .a11y-space) .route::before { display: none; }
