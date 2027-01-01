@@ -690,6 +690,8 @@ html.a11y-contrast :is(.cform, .mock, .shot, .tile, .topbar, .mbar, header.top, 
 html.a11y-contrast :is(.cform input, .cform textarea, .cform select) { background-color: #000; border-color: #fff; }
 html.a11y-contrast .grad, html.a11y-contrast .hl { background: none; -webkit-text-fill-color: #fff; }
 html.a11y-contrast .stage::after { background: linear-gradient(90deg, #000 25%, transparent 60%); }
+/* phones and tablets: the headline is above the bench, not on its left, so the whole bench stays visible; only its top edge and the labels' floor go dark */
+@media (max-width: 960px) { html.a11y-contrast .stage::after { background: linear-gradient(180deg, #000 16px, transparent 72px, transparent 70%, rgba(0, 0, 0, .75) 80%, #000); } }
 html:is(.a11y-invert, .a11y-gray) { filter: var(--inv,) var(--gry,); }
 html.a11y-invert { --inv: invert(1) hue-rotate(180deg); }
 html.a11y-gray { --gry: grayscale(1); }
