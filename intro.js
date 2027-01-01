@@ -9,10 +9,11 @@ const T=document.documentElement.lang==='en'?{
 }:{
   skip:'Preskoči',screw:['Odvijam vijak ',' od 4'],open:'Otvoreno'
 };
-const CSS=`.in{position:absolute;inset:0;overflow:hidden;color:#fff;font-family:var(--sans)}
-.in *{position:absolute;box-sizing:border-box}
-.in .st{font:500 clamp(13px,3.1cqmin,26px)/1.3 var(--mono);white-space:nowrap}
-.in .n{font-weight:800;line-height:.8;letter-spacing:-.03em;white-space:nowrap}
+// .iv, not .in: site.js marks everything it has revealed with .in, and the intro must not touch the page under it
+const CSS=`.iv{position:absolute;inset:0;overflow:hidden;color:#fff;font-family:var(--sans)}
+.iv *{position:absolute;box-sizing:border-box}
+.iv .st{font:500 clamp(13px,3.1cqmin,26px)/1.3 var(--mono);white-space:nowrap}
+.iv .n{font-weight:800;line-height:.8;letter-spacing:-.03em;white-space:nowrap}
 .sk{position:absolute;left:0;right:0;bottom:max(12px,2.4cqh);text-align:center;font:500 13px/1.3 var(--mono);color:#fff;mix-blend-mode:difference;opacity:.75;pointer-events:none;z-index:9}
 #intro{position:fixed;inset:0;z-index:1000;container-type:size;overflow:hidden;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #intro.off{opacity:0;transition:opacity .15s}
@@ -28,7 +29,7 @@ const CSS=`.in{position:absolute;inset:0;overflow:hidden;color:#fff;font-family:
 .v .scr{width:9cqmin;height:9cqmin;will-change:transform;overflow:visible}
 .p0{left:7.5cqmin;top:7.5cqmin}.p1{right:7.5cqmin;bottom:7.5cqmin}.p2{right:7.5cqmin;top:7.5cqmin}.p3{left:7.5cqmin;bottom:7.5cqmin}`;
 const C=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),io=u=>u<.5?2*u*u:1-2*(1-u)*(1-u);
-const mk=(h,c)=>{const e=document.createElement('div');e.className='in '+c;e.innerHTML=h;return e};
+const mk=(h,c)=>{const e=document.createElement('div');e.className='iv '+c;e.innerHTML=h;return e};
 
 // a laptop's bottom cover with four screws: one comes out at every 25%, then the cover drops. Returns the element and a function that draws moment t (ms)
 const screws=()=>{

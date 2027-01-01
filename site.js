@@ -32,6 +32,7 @@ var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matc
   btn.addEventListener('click', function () { set(!head.classList.contains('open')); });
   head.querySelector('.links').addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && head.classList.contains('open')) { set(false); btn.focus(); } });
+  document.addEventListener('pointerdown', function (e) { if (head.classList.contains('open') && !head.contains(e.target)) set(false); }); // a press beside the menu closes it
   window.addEventListener('resize', function () { if (!btn.offsetWidth) set(false); }); // wide enough for the links: the button is hidden
 })();
 

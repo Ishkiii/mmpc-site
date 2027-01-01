@@ -55,7 +55,7 @@ h3 { font-weight: 700; font-size: 18px; line-height: 1.3; letter-spacing: -.005e
 h4, .foot h3 { font: 500 12px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--violet-text); }
 .sub { color: var(--ink-2); font-size: 17.5px; max-width: 60ch; margin: 0; }
 .sub a { color: var(--pink-text); }
-.center { text-align: center; margin-inline: auto; }
+.center { text-align: center; margin-inline: auto; text-wrap: balance; }
 .lead { font-size: clamp(17px, 1.3vw, 19px); line-height: 1.65; color: var(--ink-2); max-width: 54ch; margin: 0; }
 .note { display: flex; align-items: center; gap: 8px; color: var(--ink-2); font-size: 14px; margin: 16px 0 0; }
 .grad, .hl { color: var(--pink-text); background: linear-gradient(90deg, #ff3fd1, #b04bff 35%, #7a5cff 60%, #45b4ff 80%, #ff3fd1) 0 0 / 220% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: sheen 9s linear infinite; }
@@ -85,6 +85,12 @@ h2.flank::before { margin-inline: auto; transform-origin: center; }
 .btn.wa .i { color: #3ddc84; }
 .btn.sm { min-height: 42px; padding: 0 18px; font-size: 14px; }
 .btn:disabled { opacity: .55; cursor: progress; }
+/* the call button: "Pozovi odmah" on phones, the number itself on computers, where a press on it rarely starts a call */
+.btn .word, .btn .num { margin-left: -5px; }
+.btn.call .word, .btn.call .num { margin-left: 0; }
+.btn .num { display: none; }
+@media (min-width: 961px) { .btn:not(.call) .num { display: inline; } .btn:not(.call):has(.num) .word { display: none; } }
+body:not(:has(.topbar)) .btn.call .num { display: inline; } body:not(:has(.topbar)) .btn.call .word { display: none; } /* in the header only where the top bar does not already show the number */
 .cta { display: flex; flex-wrap: wrap; gap: 12px; }
 .ripple { position: absolute; z-index: -1; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; border: 2px solid rgba(147, 211, 255, .95); box-shadow: 0 0 16px rgba(69, 180, 255, .9); pointer-events: none; animation: ripple .75s var(--ease) forwards; }
 @keyframes ripple { from { transform: scale(0); opacity: 1; } to { transform: scale(26); opacity: 0; } }
@@ -221,6 +227,7 @@ header.top.open .links a { padding: 15px 16px; font-size: 16px; border-radius: 1
 .svc li::before { content: ""; position: absolute; left: 24px; right: 24px; top: 0; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, #ff3fd1, #8b4dff, transparent); opacity: .7; transition: background .4s, opacity .4s; }
 .svc li:hover::before { background: linear-gradient(90deg, transparent, #8b4dff, #45b4ff, transparent); opacity: 1; }
 .svc h3 { margin: 0 0 10px; font-size: 20px; }
+.svc h3 a::after { content: ""; position: absolute; inset: 0; } /* the whole card opens the service, not only its title */
 .svc p { margin: 0; color: var(--ink-2); font-size: 15.5px; }
 .adv-head { margin: clamp(56px, 7vw, 88px) 0 0; font-size: clamp(22px, 2.2vw, 28px); }
 .svc.adv { margin-top: 22px; }
@@ -377,7 +384,10 @@ header.top.open .links a { padding: 15px 16px; font-size: 16px; border-radius: 1
 footer { position: relative; padding: 64px 0 40px; background: var(--ground); border-top: 1px solid var(--rule); }
 footer::before { content: ""; position: absolute; top: -1px; left: 50%; width: min(720px, 80%); height: 1px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, #ff3fd1, #8b4dff, transparent); box-shadow: 0 0 16px rgba(255, 63, 209, .7); }
 .foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 20px 40px; }
+.foot > div { grid-column: 1 / -1; } .foot > div :is(h3, h4) { margin-bottom: 12px; } /* CafeOS pages: one column */
 .foot p { margin: 0; max-width: 72ch; color: var(--ink-2); font-size: 14.5px; }
+.foot p a { color: var(--ink); white-space: nowrap; }
+.foot p a:hover { color: var(--blue-text); }
 .wordmark { margin: 56px 0 22px; overflow: hidden; white-space: nowrap; font-weight: 800; font-size: clamp(40px, 10.4vw, 150px); line-height: .95; letter-spacing: -.04em; -webkit-text-fill-color: transparent; background: linear-gradient(90deg, #ff3fd1, #8b4dff, #45b4ff) 0 0 / 0% 100% no-repeat, linear-gradient(rgba(205, 170, 255, .1), rgba(205, 170, 255, .1)); -webkit-background-clip: text; background-clip: text; transition: background-size 1.4s var(--ease); user-select: none; }
 .wordmark:hover { background-size: 100% 100%, auto; }
 .tm { margin: 0; font: 500 11.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
@@ -491,7 +501,7 @@ h2.rv:not(.in)::before { transform: scaleX(0); }
   body { font-size: 16px; padding-bottom: 76px; }
   .wrap { width: calc(100% - 32px); }
   .topbar-in { justify-content: center; min-height: 34px; font-size: 11.5px; }
-  .topbar p { margin: 0; }
+  .topbar p { margin: 0; padding: 4px 0; } /* room when it takes two lines */
   .topbar a:not(.back) { display: none; }
   .nav { gap: 10px; }
   .brand > span { font-size: 14.5px; }
@@ -521,6 +531,12 @@ h2.rv:not(.in)::before { transform: scaleX(0); }
   .route .node { grid-row: span 2; margin: 0; }
   .route p { margin: 0; }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .radar text { font-size: 17px; letter-spacing: .02em; } /* the radar is drawn smaller here: 12 would end up as 7 */
+  /* an enlarged screenshot fills the height of the phone and is moved sideways with a finger; it used to be smaller than in the page */
+  .lightbox { width: 100vw; max-width: 100vw; padding: 0 0 14px; border-inline: 0; border-radius: 0; overscroll-behavior: contain; }
+  .lightbox img { max-width: none; width: auto; height: min(66vh, 620px); height: min(66svh, 620px); max-height: none; border-radius: 0; }
+  .lightbox p { position: sticky; left: 0; width: 100vw; padding: 0 16px; }
+  .lightbox .x { position: fixed; top: 14px; right: 14px; z-index: 1; width: 44px; height: 44px; color: #fff; background: #0a0a0b; border: 1px solid rgba(255, 255, 255, .3); border-radius: 50%; }
   .cform { padding: 26px 18px 22px; }
   .way { padding: 18px 20px; }
   .fab { display: none; }
@@ -532,6 +548,7 @@ h2.rv:not(.in)::before { transform: scaleX(0); }
 /* phones held sideways: smaller labels, so all three stay inside the lower bench */
 @media (max-width: 960px) and (max-height: 500px) { .plabel { gap: 2px; padding-top: 2px; line-height: 1.35; } .plabel b { font-size: 11px; line-height: 1.35; } .plabel span { font-size: 12.5px; } }
 /* 320px phones: "Besplatna proba" filled its bottom-bar button edge to edge */
+@media (max-width: 370px) { .topbar-in { font-size: 11px; } }
 @media (max-width: 360px) {
   .mbar .btn { font-size: 13px; gap: 6px; padding: 0 4px; }
   .brand small { font-size: 10px; letter-spacing: 0; } /* keeps the line under the logo on one line */
@@ -549,7 +566,7 @@ h2.rv:not(.in)::before { transform: scaleX(0); }
 
 /* 404 page */
 .notfound { min-height: 100vh; display: grid; align-items: center; padding: 80px 0; }
-.notfound h1 { margin: 22px 0 12px; font-size: clamp(36px, 6vw, 72px); }
+.notfound h1 { margin: 22px 0 16px; font-weight: 800; font-size: clamp(36px, 6vw, 72px); line-height: 1.05; letter-spacing: -.03em; text-transform: uppercase; }
 .notfound .cta { margin-top: 28px; }
 
 /* BLACK AND WHITE: what sits still is black, white and grey. Neon stays on what moves or lights up under the pointer (3D bench,
@@ -643,6 +660,11 @@ footer::before { background: linear-gradient(90deg, transparent, #fff, #9a9ea8, 
   #a11y-btn { left: auto; right: calc(31px * var(--z, 1)); width: 40px; height: 40px; } body:has(.fab) #a11y-btn { bottom: calc(92px * var(--z, 1)); }
   #a11y-panel { left: auto; right: 18px; } body:has(.fab) #a11y-panel { bottom: calc(92px * var(--z, 1) + 50px); max-height: calc(100vh - 92px * var(--z, 1) - 66px); max-height: calc(100dvh - 92px * var(--z, 1) - 66px); }
 }
+@media (min-width: 1341px) and (max-width: 1700px) { /* larger text takes the free margin on the left away here too */
+  html:is(.a11y-size1, .a11y-size2) body:has(.fab) #a11y-btn { left: auto; right: calc(31px * var(--z)); bottom: calc(92px * var(--z)); width: 40px; height: 40px; }
+  html:is(.a11y-size1, .a11y-size2) body:has(.fab) #a11y-panel { left: auto; right: 18px; bottom: calc(92px * var(--z) + 50px); max-height: calc(100vh - 92px * var(--z) - 66px); max-height: calc(100dvh - 92px * var(--z) - 66px); }
+}
+@media (max-width: 720px) { body:not(:has(.mbar)) #a11y-btn { left: auto; right: 12px; } } /* pages without the bottom bar: on the right, where lines of text end */
 @media (max-width: 720px) { /* phones: the button sits in the bottom bar, left of the call button, so it never covers the text; --z = larger text zooms the bar but not the button */
   .mbar { padding-left: calc(62px / var(--z, 1)); }
   body:has(.mbar) #a11y-btn { left: 9px; bottom: calc(34px * var(--z, 1) - 22px + env(safe-area-inset-bottom)); width: 44px; height: 44px; box-shadow: none; }
@@ -663,7 +685,7 @@ html.a11y-dys body :not(#a11y-panel, #a11y-panel *, header.top, header.top *) { 
 html.a11y-dys:not(.a11y-space) body :not(#a11y-panel, #a11y-panel *, header.top, header.top *) { letter-spacing: normal !important; } /* not with "More spacing": it would undo it */
 html.a11y-dys :is(h1, h2) { font-size: clamp(26px, 3.2vw, 46px); line-height: 1.3; }
 html.a11y-space :is(main, footer) :is(p, li, h1, h2, h3, summary, label, figcaption, .card, .way) { letter-spacing: .05em !important; word-spacing: .16em !important; line-height: 1.85 !important; }
-html.a11y-space :is(h1, h2) { line-height: 1.4 !important; }
+html.a11y-space.a11y-space :is(main, footer) :is(h1, h2) { line-height: 1.3 !important; } /* twice the class: it has to win over the line above */
 /* wider letters need room: the links go behind the menu button earlier, buttons and long words may wrap */
 @media (max-width: 1500px) {
   html:is(.a11y-size1, .a11y-size2, .a11y-dys, .a11y-space) .links:not(.one) { display: none; }
@@ -674,7 +696,13 @@ html:is(.a11y-size1, .a11y-size2, .a11y-dys, .a11y-space) .btn { white-space: no
 html:is(.a11y-size1, .a11y-size2, .a11y-dys, .a11y-space) :is(main, footer) { overflow-wrap: anywhere; }
 @media (max-width: 720px) {
   html:is(.a11y-size1, .a11y-size2) header.top { zoom: calc(1 / var(--z)); } /* no room for a larger header on a phone */
-  html.a11y-dys .topbar { font-size: 10px; }
+  html.a11y-dys .topbar { font-size: 10px; line-height: 1.5; }
+  /* the headline keeps its three lines and the bench stays above the bottom bar */
+  html:is(.a11y-size1, .a11y-size2) .bench h1 { font-size: clamp(28px, calc(11vw / var(--z)), 54px); }
+  html.a11y-space .bench h1 { font-size: clamp(25px, calc(9.5vw / var(--z, 1)), 50px); }
+  html:is(.a11y-size1, .a11y-size2) .stage { height: clamp(240px, calc(100svh / var(--z) - 340px), min(calc(86vw / var(--z)), 560px)); }
+  html:is(.a11y-size1, .a11y-size2) .plabel { max-width: calc(25vw / var(--z)); }
+  html.a11y-dys .plabel { overflow-wrap: normal; } html.a11y-dys .plabel b { font-size: 9px; } html.a11y-dys .plabel span { font-size: 11px; }
   html:is(.a11y-size2, .a11y-dys, .a11y-space) .diag li, html:is(.a11y-size2, .a11y-dys, .a11y-space) .route li { grid-template-columns: minmax(0, 1fr); }
   html:is(.a11y-size2, .a11y-dys, .a11y-space) .route::before { display: none; }
 }
@@ -699,6 +727,7 @@ html.a11y-gray { --gry: grayscale(1); }
 html.a11y-still, html.a11y-still *, html.a11y-still *::before, html.a11y-still *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 html.a11y-still .rv:not(.in), html.a11y-still .rv:not(.in)::before, html.a11y-still .rv:not(.in)::after { opacity: 1 !important; transform: none !important; filter: none !important; }
 html.a11y-still .bench-copy { transform: none !important; opacity: 1 !important; }
+html:is(.a11y-dys, .a11y-space) .wordmark { font-size: clamp(26px, 6.6vw, 96px); } /* wider letters: the name was cut off */
 html.a11y-dys .grad { padding-top: .18em; } /* room for the mark on a capital Č, which the colour would cut off */
 
 /* INTRO (intro.js): black until it starts; if it never does, the page shows by itself after 2.5 s */
