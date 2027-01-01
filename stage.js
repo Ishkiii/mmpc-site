@@ -366,7 +366,7 @@ function build() {
   const v = new THREE.Vector3(), col = new THREE.Color(), target = new THREE.Vector3();
   let clock = still ? 6 : 0, intro = still ? 1 : 0, last = 0, running = false, raf = 0, shown = false, screenAt = -1;
   function frame(now, once) {
-    const dt = once ? 0 : Math.min(.05, (now - last) / 1000 || 0); last = now;
+    const dt = once ? 0 : Math.min(.05, Math.max(0, now - last) / 1000 || 0); last = now; // never negative: a busy start can hand over an older time, and the camera would fly off
     if (!still) { clock += dt; intro = Math.min(1, intro + dt / 2.6); }
     const t = clock, e = 1 - Math.pow(1 - intro, 3);
     mouse.x += (mouse.tx - mouse.x) * damp(2.5, dt); mouse.y += (mouse.ty - mouse.y) * damp(2.5, dt);

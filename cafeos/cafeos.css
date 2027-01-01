@@ -42,7 +42,7 @@
 .plan ul li::before { content: ""; position: absolute; left: 0; top: .55em; width: 8px; height: 8px; border-radius: 50%; background: var(--grad); }
 .plan .btn { margin-top: auto; align-self: flex-start; }
 .plan .badge { align-self: flex-start; }
-.req { margin-top: 22px; }
+.note.req { display: block; margin-top: 22px; } /* one running text, not two columns */
 
 /* contact */
 #kontakt .split, #contact .split { margin-top: 44px; }
