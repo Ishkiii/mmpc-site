@@ -308,12 +308,15 @@ function build() {
     bloomOn = true;
   }
 
+  // phones: pixels drawn per page pixel. It starts at 1.5 and gets sharper only while the phone keeps up (see the loop)
+  const SHARP = [1.05, 1.5, 2, 2.5];
+  let sharp = 1, tried = false, settled = false;
   let W = 0, H = 0, fitD = 16;
   function resize() {
     const w = host.clientWidth, h = host.clientHeight;
     if (!w || !h) return;
     W = w; H = h;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5) * quality;
+    const dpr = fine ? Math.min(window.devicePixelRatio || 1, 1.5) * quality : Math.min(window.devicePixelRatio || 1, SHARP[still ? 3 : sharp], Math.max(1.5, Math.sqrt(1.8e6 / (w * h)))); // large tablets stay at 1.5
     renderer.setPixelRatio(dpr); renderer.setSize(w, h, false);
     if (composer) { composer.setPixelRatio(dpr); composer.setSize(w, h); }
     // wide screens keep the text on the left, so the bench moves to the right part of the picture
@@ -402,7 +405,7 @@ function build() {
       for (let i = 0; i < N; i++) { const y = dust[i * 3 + 1] + speed[i] * dt; dust[i * 3 + 1] = y > 7 ? 0 : y; }
       dustGeo.attributes.position.needsUpdate = true;
     }
-    if (t - screenAt > 1 / 30 || once) { screenAt = t; drawScreen(t); }
+    if (t - screenAt > (fine ? 1 / 30 : 1 / 16) || once) { screenAt = t; drawScreen(t); }
     for (let i = 0; i < pairs.length; i++) { const a = pairs[i][0], b = pairs[i][1]; b.position.copy(a.position); b.quaternion.copy(a.quaternion); b.scale.copy(a.scale); }
 
     if (bloomOn) composer.render(); else renderer.render(scene, camera);
@@ -416,7 +419,8 @@ function build() {
     if (!shown) { shown = true; host.classList.add('ready'); }
   }
 
-  // slow frames: drop the bloom first, then draw fewer pixels
+  // slow frames: drop the bloom first, then draw fewer pixels. Phones: one step sharper after each smooth check; a step that slows
+  // the phone down is taken back and not tried again
   let acc = 0, cnt = 0, windowSize = 30; // the first check comes quickly, so a slow GPU does not stutter through the intro
   const budget = fine ? 1000 / 60 : 1000 / 30;
   function loop(now) {
@@ -427,11 +431,15 @@ function build() {
     if (last && gap < 250) {
       acc += gap; cnt++;
       if (cnt === windowSize) {
-        if (acc / cnt > budget * 1.45) {
+        const slow = acc / cnt / budget;
+        if (!fine) {
+          if (sharp > 0 && (slow > 1.45 || (tried && !settled && slow > 1.15))) { sharp--; settled = tried; resize(); }
+          else if (!settled && slow < 1.15 && SHARP[sharp] < (window.devicePixelRatio || 1) && sharp < SHARP.length - 1) { sharp++; tried = true; resize(); }
+        } else if (slow > 1.45) {
           if (bloomOn) bloomOn = false;
           else if (quality > .7) { quality = .7; resize(); }
         }
-        acc = cnt = 0; windowSize = 90;
+        acc = cnt = 0; windowSize = !fine && !settled ? 45 : 90;
       }
     }
     frame(now);
