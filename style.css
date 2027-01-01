@@ -500,6 +500,7 @@ h2.rv:not(.in)::before { transform: scaleX(0); }
   :root { --head: 66px; --r: 18px; }
   body { font-size: 16px; padding-bottom: 76px; }
   .wrap { width: calc(100% - 32px); }
+  section:not(.bench) { padding-block: 56px; }
   .topbar-in { justify-content: center; min-height: 34px; font-size: 11.5px; }
   .topbar p { margin: 0; padding: 4px 0; } /* room when it takes two lines */
   .topbar a:not(.back) { display: none; }
